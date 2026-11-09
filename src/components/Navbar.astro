@@ -1,0 +1,91 @@
+---
+import Logo from './Logo.astro';
+import { ThemeToggle } from './ThemeToggle';
+import { LanguageSwitcher } from './LanguageSwitcher';
+import { type SupportedLocale, getLocalizedPath, t } from '../utils/i18n';
+
+interface Props {
+  locale?: SupportedLocale;
+  currentPath?: string;
+}
+
+const { locale = 'en', currentPath = '/' } = Astro.props;
+
+const navItems = [
+  { label: t(locale, 'nav.calculator'), href: getLocalizedPath('/', locale) },
+  { label: t(locale, 'nav.proofs'), href: getLocalizedPath('/blog/proofs-of-pythagorean-theorem/', locale) },
+  { label: t(locale, 'nav.triples'), href: getLocalizedPath('/blog/pythagorean-triples-complete-guide/', locale) },
+  { label: t(locale, 'nav.blog'), href: getLocalizedPath('/blog/', locale) },
+  { label: t(locale, 'nav.about'), href: getLocalizedPath('/about-us/', locale) },
+  { label: t(locale, 'nav.contact'), href: getLocalizedPath('/contact-us/', locale) },
+];
+---
+
+<header class="sticky top-0 z-50 w-full glass-nav transition-colors duration-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <!-- Brand Logo -->
+    <a href={getLocalizedPath('/', locale)} class="focus:outline-none" aria-label="Pythagoras Equation Solver Home">
+      <Logo />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+      {navItems.map((item) => {
+        const isActive = currentPath === item.href;
+        return (
+          <a
+            href={item.href}
+            class={`px-3 py-1.5 rounded-xl transition-all duration-150 ${
+              isActive
+                ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/40 font-semibold'
+                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/70'
+            }`}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Controls: Language, Theme, Mobile toggle -->
+    <div class="flex items-center gap-2">
+      <LanguageSwitcher client:load currentLocale={locale} currentPath={currentPath} />
+      <ThemeToggle client:load />
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="md:hidden p-2 rounded-xl text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+        aria-label="Toggle navigation menu"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-6 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl space-y-1">
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+      >
+        {item.label}
+      </a>
+    ))}
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  }
+</script>
+

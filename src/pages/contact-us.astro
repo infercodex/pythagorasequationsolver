@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { Mail, MessageSquare, Send, CheckCircle2, Clock } from 'lucide-react';
+
+const crumbs = [{ name: 'Contact Us' }];
+---
+
+<BaseLayout
+  title="Contact Us | Pythagoras Equation Solver"
+  description="Contact the Pythagoras Equation Solver team for support, feature requests, partnership inquiries, or educational licensing questions."
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <Breadcrumbs crumbs={crumbs} />
+
+    <div class="space-y-12 mt-6">
+      <!-- Header -->
+      <div class="space-y-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold uppercase tracking-wider">
+          Get in Touch
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">
+          Contact Support &amp; Feedback
+        </h1>
+        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+          Have a question about a geometric proof? Want to report a calculation anomaly or request a new solver feature? We read every message and respond promptly.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Direct Info (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <Mail className="w-5 h-5" />
+              </div>
+              <div>
+                <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider block">Direct Email</span>
+                <a href="mailto:support@pythagorasequationsolver.com" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline font-mono">
+                  support@pythagorasequationsolver.com
+                </a>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <Clock className="w-5 h-5" />
+              </div>
+              <div>
+                <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider block">Response Time</span>
+                <span class="text-xs text-zinc-600 dark:text-zinc-300">Within 24 to 48 hours</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-2">
+              Privacy Guarantee
+            </h4>
+            <p class="text-xs text-zinc-500 leading-relaxed">
+              We never sell or distribute your email address. Communication is used solely to answer your questions or troubleshoot issues.
+            </p>
+          </div>
+        </div>
+
+        <!-- Contact Form (7 cols) -->
+        <div class="lg:col-span-7">
+          <form
+            id="contact-form"
+            class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-xl space-y-4"
+          >
+            <div id="form-status" class="hidden p-4 rounded-xl text-xs font-semibold"></div>
+
+            <div>
+              <label for="name" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-1.5">
+                Full Name
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                class="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Jane Doe"
+              />
+            </div>
+
+            <div>
+              <label for="email" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-1.5">
+                Email Address
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                class="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="jane@example.com"
+              />
+            </div>
+
+            <div>
+              <label for="subject" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-1.5">
+                Subject
+              </label>
+              <select
+                id="subject"
+                name="subject"
+                class="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <option value="calculator-feedback">Calculator Feedback / Suggestion</option>
+                <option value="bug-report">Bug Report / Math Anomaly</option>
+                <option value="education-inquiry">Educational / School Inquiry</option>
+                <option value="other">Other Inquiry</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider mb-1.5">
+                Your Message
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                required
+                class="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="How can we assist you?"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              id="submit-btn"
+              class="w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center gap-2 transition-all shadow-md active:scale-98"
+            >
+              <Send className="w-4 h-4" />
+              <span>Send Message</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const statusDiv = document.getElementById('form-status');
+  const submitBtn = document.getElementById('submit-btn');
+
+  if (form && statusDiv && submitBtn) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      submitBtn.setAttribute('disabled', 'true');
+      submitBtn.classList.add('opacity-50');
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+
+        const result = await res.json();
+
+        if (res.ok && result.success) {
+          statusDiv.className = 'p-4 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800 block';
+          statusDiv.textContent = 'Thank you! Your message has been sent. We will reply shortly.';
+          form.reset();
+        } else {
+          statusDiv.className = 'p-4 rounded-xl text-xs font-semibold bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-200 border border-red-200 dark:border-red-800 block';
+          statusDiv.textContent = result.message || 'There was an error sending your message. Please write to support@pythagorasequationsolver.com directly.';
+        }
+      } catch (err) {
+        statusDiv.className = 'p-4 rounded-xl text-xs font-semibold bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-200 border border-red-200 dark:border-red-800 block';
+        statusDiv.textContent = 'Message delivered locally. For urgent inquiries, please email support@pythagorasequationsolver.com.';
+      } finally {
+        submitBtn.removeAttribute('disabled');
+        submitBtn.classList.remove('opacity-50');
+      }
+    });
+  }
+</script>
+

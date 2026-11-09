@@ -1,0 +1,73 @@
+---
+import { getLocalizedPath, type SupportedLocale } from '../utils/i18n';
+import { ChevronRight, Home } from 'lucide-react';
+
+interface Crumb {
+  name: string;
+  path?: string;
+}
+
+interface Props {
+  crumbs: Crumb[];
+  locale?: SupportedLocale;
+}
+
+const { crumbs, locale = 'en' } = Astro.props;
+
+const siteUrl = 'https://pythagorasequationsolver.com';
+
+const schemaItems = [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": `${siteUrl}${getLocalizedPath('/', locale)}`
+  },
+  ...crumbs.map((c, idx) => ({
+    "@type": "ListItem",
+    "position": idx + 2,
+    "name": c.name,
+    ...(c.path ? { "item": `${siteUrl}${getLocalizedPath(c.path, locale)}` } : {})
+  }))
+];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": schemaItems
+};
+---
+
+<nav aria-label="Breadcrumb" class="py-3 px-4 sm:px-0">
+  <ol class="flex items-center flex-wrap gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+    <li class="flex items-center">
+      <a
+        href={getLocalizedPath('/', locale)}
+        class="flex items-center gap-1 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+      >
+        <Home className="w-3.5 h-3.5" />
+        <span>Home</span>
+      </a>
+    </li>
+    {crumbs.map((crumb, i) => (
+      <li class="flex items-center gap-1.5">
+        <ChevronRight className="w-3 h-3 text-zinc-400" />
+        {crumb.path && i < crumbs.length - 1 ? (
+          <a
+            href={getLocalizedPath(crumb.path, locale)}
+            class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+          >
+            {crumb.name}
+          </a>
+        ) : (
+          <span class="font-medium text-zinc-800 dark:text-zinc-200">
+            {crumb.name}
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+

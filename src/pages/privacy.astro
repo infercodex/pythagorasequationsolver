@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const crumbs = [{ name: 'Privacy Policy' }];
+---
+
+<BaseLayout
+  title="Privacy Policy | Pythagoras Equation Solver"
+  description="Privacy policy and client-side data processing disclosure for pythagorasequationsolver.com."
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <Breadcrumbs crumbs={crumbs} />
+
+    <div class="space-y-8 mt-6">
+      <div class="space-y-3">
+        <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">
+          Privacy Policy
+        </h1>
+        <p class="text-xs text-zinc-500">Last updated: January 2026</p>
+      </div>
+
+      <div class="prose prose-zinc dark:prose-invert max-w-none text-sm leading-relaxed space-y-6">
+        <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-200">
+          <strong>Key Privacy Summary:</strong> All triangle dimensions, side lengths, and angles you enter into our calculator are processed <strong>100% locally in your web browser (client-side)</strong>. We never store, log, or transmit your calculation values to our servers.
+        </div>
+
+        <section class="space-y-2">
+          <h2 class="text-lg font-bold text-zinc-900 dark:text-zinc-100">1. Client-Side Processing</h2>
+          <p>
+            When you use the Master Pythagoras Solver, Triples Finder, 3D Space Diagonal Calculator, or Coordinate Distance Tool, JavaScript executes the mathematical computations directly on your local device. No personal data or numerical inputs are collected, saved to databases, or sold.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-lg font-bold text-zinc-900 dark:text-zinc-100">2. Cookies and Local Storage</h2>
+          <p>
+            We use browser <code>localStorage</code> strictly to remember your preferred visual theme (light or dark mode) and your preferred language locale. We do not use tracking cookies or sell your browsing history.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-lg font-bold text-zinc-900 dark:text-zinc-100">3. Contact Form Submissions</h2>
+          <p>
+            If you voluntarily submit our contact form, we collect your name, email address, and message solely to communicate with you and address your inquiry. This data is not shared with marketing agencies or third parties.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-lg font-bold text-zinc-900 dark:text-zinc-100">4. Third-Party Services</h2>
+          <p>
+            Our website is hosted on high-performance content delivery networks (CDNs). These providers may log standard web request information (such as IP addresses and user agents) purely for DDoS mitigation, system health, and security purposes.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-lg font-bold text-zinc-900 dark:text-zinc-100">5. Contact Us</h2>
+          <p>
+            If you have any questions or data privacy requests, please contact our Data Protection Officer at: <a href="mailto:support@pythagorasequationsolver.com" class="text-indigo-600 dark:text-indigo-400 font-mono">support@pythagorasequationsolver.com</a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+

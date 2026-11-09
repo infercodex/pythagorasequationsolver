@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import SEO from '../components/SEO.astro';
+import { type SupportedLocale, LOCALES_META, DEFAULT_LOCALE } from '../utils/i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  locale?: SupportedLocale;
+  canonical?: string;
+  type?: 'website' | 'article';
+  faqItems?: Array<{ question: string; answer: string }>;
+  articleMeta?: {
+    publishedTime: string;
+    modifiedTime?: string;
+    author: string;
+    category?: string;
+  };
+}
+
+const {
+  title,
+  description,
+  locale = 'en',
+  canonical,
+  type = 'website',
+  faqItems,
+  articleMeta
+} = Astro.props;
+
+const meta = LOCALES_META[locale] || LOCALES_META[DEFAULT_LOCALE];
+const dir = meta.dir || 'ltr';
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang={locale} dir={dir} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Anti-FOUC Theme Script -->
+    <script is:inline>
+      const theme = localStorage.getItem('theme');
+      if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
+
+    <SEO
+      title={title}
+      description={description}
+      canonical={canonical}
+      locale={locale}
+      type={type}
+      faqItems={faqItems}
+      articleMeta={articleMeta}
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-indigo-400 relative overflow-x-hidden antialiased">
+    
+    <!-- Apple-style Ambient Background Gradients & Glow Orbs -->
+    <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
+      <div class="absolute -top-[20%] left-1/2 -translate-x-1/2 w-[900px] h-[550px] bg-gradient-to-tr from-indigo-500/10 via-purple-500/10 to-emerald-500/10 dark:from-indigo-900/15 dark:via-purple-900/15 dark:to-emerald-900/15 rounded-full blur-3xl opacity-75"></div>
+      <div class="absolute top-[60%] -left-[10%] w-[500px] h-[500px] bg-emerald-500/5 dark:bg-emerald-900/10 rounded-full blur-3xl"></div>
+      <div class="absolute top-[40%] -right-[10%] w-[500px] h-[500px] bg-indigo-500/5 dark:bg-indigo-900/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Sticky Frosted Navbar -->
+    <Navbar locale={locale} currentPath={currentPath} />
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+      <slot />
+    </main>
+
+    <!-- Apple-style Footer -->
+    <Footer locale={locale} />
+  </body>
+</html>
+

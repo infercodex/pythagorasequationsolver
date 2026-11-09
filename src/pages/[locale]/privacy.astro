@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SUPPORTED_LOCALES, type SupportedLocale } from '../../utils/i18n';
+
+export function getStaticPaths() {
+  const nonDefault = SUPPORTED_LOCALES.filter((loc) => loc !== 'en');
+  return nonDefault.map((locale) => ({
+    params: { locale },
+  }));
+}
+
+const { locale } = Astro.params as { locale: SupportedLocale };
+const crumbs = [{ name: 'Privacy Policy' }];
+---
+
+<BaseLayout
+  title="Privacy Policy | Pythagoras Equation Solver"
+  description="Privacy Policy and client-side computational integrity."
+  locale={locale}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <Breadcrumbs crumbs={crumbs} locale={locale} />
+    <div class="space-y-6 mt-6">
+      <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">
+        Privacy Policy
+      </h1>
+      <div class="prose prose-zinc dark:prose-invert text-sm leading-relaxed space-y-4">
+        <p>
+          At <strong>pythagorasequationsolver.com</strong>, we prioritize user privacy. All mathematical computations are executed 100% locally on your device within your web browser. We do not store, track, or sell your calculation inputs.
+        </p>
+        <p>
+          For privacy inquiries, email <a href="mailto:support@pythagorasequationsolver.com" class="text-indigo-600 dark:text-indigo-400 font-mono">support@pythagorasequationsolver.com</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+

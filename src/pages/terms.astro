@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const crumbs = [{ name: 'Terms of Service' }];
+---
+
+<BaseLayout
+  title="Terms of Service | Pythagoras Equation Solver"
+  description="Terms of service and educational usage guidelines for pythagorasequationsolver.com."
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <Breadcrumbs crumbs={crumbs} />
+
+    <div class="space-y-8 mt-6">
+      <div class="space-y-3">
+        <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">
+          Terms of Service
+        </h1>
+        <p class="text-xs text-zinc-500">Last updated: January 2026</p>
+      </div>
+
+      <div class="prose prose-zinc dark:prose-invert max-w-none text-sm leading-relaxed space-y-6">
+        <section class="space-y-2">
+          <h2 class="text-lg font-bold text-zinc-900 dark:text-zinc-100">1. Acceptance of Terms</h2>
+          <p>
+            By accessing or using <strong>pythagorasequationsolver.com</strong> (the "Service"), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our service.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-lg font-bold text-zinc-900 dark:text-zinc-100">2. Educational &amp; Informational Purpose</h2>
+          <p>
+            The tools, calculators, and articles provided on this website are designed for educational, study, and informational purposes. While our algorithms undergo strict automated testing, calculations should not be used as the sole basis for critical architectural, structural, or life-safety engineering without verification by a licensed professional engineer.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-lg font-bold text-zinc-900 dark:text-zinc-100">3. Intellectual Property</h2>
+          <p>
+            All custom graphics, interactive SVG canvases, code scripts, educational text, and design elements are the intellectual property of pythagorasequationsolver.com. You are granted a personal, non-exclusive license to use the tools, export diagrams, and print mathematical steps for personal and educational homework purposes.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-lg font-bold text-zinc-900 dark:text-zinc-100">4. Disclaimer of Warranties</h2>
+          <p>
+            The Service is provided on an "AS IS" and "AS AVAILABLE" basis. We make no express or implied warranties regarding the uninterrupted availability, accuracy, or suitability of the calculations for any specific commercial application.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-lg font-bold text-zinc-900 dark:text-zinc-100">5. Contact Information</h2>
+          <p>
+            For legal inquiries, questions, or copyright notices, please contact us at: <a href="mailto:support@pythagorasequationsolver.com" class="text-indigo-600 dark:text-indigo-400 font-mono">support@pythagorasequationsolver.com</a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+

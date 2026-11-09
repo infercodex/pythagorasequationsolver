@@ -1,0 +1,150 @@
+---
+import { SUPPORTED_LOCALES, DEFAULT_LOCALE, type SupportedLocale, getLocalizedPath } from '../utils/i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  locale?: SupportedLocale;
+  image?: string;
+  type?: 'website' | 'article';
+  faqItems?: Array<{ question: string; answer: string }>;
+  articleMeta?: {
+    publishedTime: string;
+    modifiedTime?: string;
+    author: string;
+    category?: string;
+  };
+}
+
+const {
+  title,
+  description,
+  canonical,
+  locale = 'en',
+  image = 'https://pythagorasequationsolver.com/og-image.png',
+  type = 'website',
+  faqItems = [],
+  articleMeta
+} = Astro.props;
+
+const siteUrl = 'https://pythagorasequationsolver.com';
+const currentPath = Astro.url.pathname;
+const currentCanonical = canonical || `${siteUrl}${currentPath}`;
+
+// Base WebApplication Schema
+const webApplicationSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pythagoras Equation Solver",
+  "url": currentCanonical,
+  "description": description,
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Right Triangle Solver for any 2 unknown sides or angles",
+    "Real-time Dynamic SVG Proportional Triangle Visualizer",
+    "Step-by-Step Radical Simplification and Exact Radical Form",
+    "Pythagorean Triples Finder and Euclid Formula Generator",
+    "3D Space Diagonal and Box Room Distance Solver",
+    "2D Cartesian Distance Formula with Coordinate Steps",
+    "Converse of Pythagorean Theorem Right/Acute/Obtuse Classification",
+    "Altitude, Inradius, Circumradius, Area, and Perimeter Calculations"
+  ]
+};
+
+// Organization Schema
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Pythagoras Equation Solver",
+  "url": siteUrl,
+  "logo": `${siteUrl}/favicon.svg`,
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "support@pythagorasequationsolver.com",
+    "contactType": "Customer Support"
+  }
+};
+
+// FAQ Schema if provided
+const faqSchema = faqItems.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqItems.map(item => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.answer
+    }
+  }))
+} : null;
+
+// Article Schema if provided
+const articleSchema = type === 'article' && articleMeta ? {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": title,
+  "description": description,
+  "image": image,
+  "author": {
+    "@type": "Person",
+    "name": articleMeta.author
+  },
+  "publisher": organizationSchema,
+  "datePublished": articleMeta.publishedTime,
+  "dateModified": articleMeta.modifiedTime || articleMeta.publishedTime,
+  "mainEntityOfPage": currentCanonical
+} : null;
+---
+
+<!-- Primary Meta Tags -->
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href={currentCanonical} />
+
+<!-- Multilingual Alternate Links (hreflang) -->
+<link rel="alternate" hreflang="x-default" href={`${siteUrl}${getLocalizedPath(currentPath, DEFAULT_LOCALE)}`} />
+{SUPPORTED_LOCALES.map((loc) => (
+  <link
+    rel="alternate"
+    hreflang={loc}
+    href={`${siteUrl}${getLocalizedPath(currentPath, loc)}`}
+  />
+))}
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={type} />
+<meta property="og:url" content={currentCanonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:site_name" content="Pythagoras Equation Solver" />
+<meta property="og:locale" content={locale} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={currentCanonical} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json" set:html={JSON.stringify(webApplicationSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+{faqSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+)}
+{articleSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+)}
+

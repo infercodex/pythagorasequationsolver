@@ -1,0 +1,301 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { MasterPythagorasSolver } from '../components/calculator/MasterPythagorasSolver';
+import { FaqAccordion } from '../components/FaqAccordion';
+import { t, DEFAULT_LOCALE } from '../utils/i18n';
+import { Sparkles, ArrowRight, ShieldCheck, CheckCircle2, BookOpen, Layers, Compass } from 'lucide-react';
+
+const locale = DEFAULT_LOCALE;
+
+const faqItems = [
+  {
+    question: "What is the Pythagorean Theorem formula?",
+    answer: "The Pythagorean Theorem states that in any right-angled triangle, the square of the hypotenuse (the side opposite the 90° angle) is equal to the sum of the squares of the other two sides: <strong>a² + b² = c²</strong>. When solving for the hypotenuse, the formula is <code>c = √(a² + b²)</code>. When solving for a missing leg, the formula is <code>a = √(c² - b²)</code> or <code>b = √(c² - a²)</code>."
+  },
+  {
+    question: "How do you solve for the hypotenuse (c)?",
+    answer: "To solve for the hypotenuse <strong>c</strong> when legs <strong>a</strong> and <strong>b</strong> are known:<br/>1. Square leg a: <code>a²</code>.<br/>2. Square leg b: <code>b²</code>.<br/>3. Add them together: <code>a² + b²</code>.<br/>4. Take the positive square root of the sum: <code>c = √(a² + b²)</code>.<br/>For example, if a = 3 and b = 4, then c = √(3² + 4²) = √(9 + 16) = √25 = 5."
+  },
+  {
+    question: "How do you find a missing leg (a or b)?",
+    answer: "To find leg <strong>a</strong> when hypotenuse <strong>c</strong> and leg <strong>b</strong> are known:<br/>1. Square hypotenuse c: <code>c²</code>.<br/>2. Square leg b: <code>b²</code>.<br/>3. Subtract: <code>c² - b²</code>.<br/>4. Take the square root: <code>a = √(c² - b²)</code>.<br/>Note: The hypotenuse must always be strictly greater than either leg."
+  },
+  {
+    question: "What is the exact radical form vs. decimal approximation?",
+    answer: "Exact radical form leaves non-perfect squares under the radical symbol with the largest perfect square factored out. For example, the square root of 50 is written in exact radical form as <strong>5√2</strong>. A decimal approximation rounds this value to a finite number of digits, such as <code>7.0711</code>. Our calculator provides both exact radical and customizable decimal outputs."
+  },
+  {
+    question: "What is a primitive Pythagorean triple?",
+    answer: "A primitive Pythagorean triple is a set of three positive integers (a, b, c) satisfying a² + b² = c² whose greatest common divisor is 1 (gcd(a, b, c) = 1). Famous examples include (3, 4, 5), (5, 12, 13), (8, 15, 17), and (7, 24, 25). Multiples like (6, 8, 10) are valid triples, but non-primitive because they share a common factor of 2."
+  },
+  {
+    question: "What is the Converse of the Pythagorean Theorem?",
+    answer: "The Converse of the Pythagorean Theorem allows you to determine if a triangle is right-angled without measuring angles. If a, b, and c are side lengths with c being the longest side: if <strong>a² + b² = c²</strong>, it is a <strong>Right triangle</strong>; if <strong>a² + b² &gt; c²</strong>, it is an <strong>Acute triangle</strong>; if <strong>a² + b² &lt; c²</strong>, it is an <strong>Obtuse triangle</strong>."
+  },
+  {
+    question: "How does the Pythagorean Theorem work in 3D space?",
+    answer: "In three-dimensional space, the interior diagonal connecting opposite corners of a rectangular box or room is calculated by extending Pythagoras: <strong>D = √(x² + y² + z²)</strong> or <strong>D = √(Length² + Width² + Height²)</strong>. This is derived by applying the 2D theorem across the floor base, and then vertically to the ceiling corner."
+  },
+  {
+    question: "Does the Pythagorean Theorem work on all triangles?",
+    answer: "No. The standard Pythagorean theorem only holds for <strong>right-angled triangles (containing one 90° angle)</strong>. For non-right triangles (oblique triangles), you must use the generalized version known as the <strong>Law of Cosines</strong>: <code>c² = a² + b² - 2ab·cos(C)</code>."
+  }
+];
+---
+
+<BaseLayout
+  title="Pythagoras Equation Solver | Pythagorean Theorem Calculator with Steps"
+  description="Free online Pythagoras equation solver and Pythagorean theorem calculator. Solves missing sides, angles, exact radicals, area, 3D space diagonals, and Pythagorean triples with steps."
+  locale={locale}
+  faqItems={faqItems}
+>
+  <!-- Hero Section -->
+  <section class="relative pt-12 pb-10 sm:pt-16 sm:pb-14 px-4 sm:px-6 lg:px-8 text-center max-w-5xl mx-auto">
+    <!-- Minimalist Badge -->
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200/80 dark:border-zinc-700/80 text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-6 shadow-sm">
+      <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+      <span>The Precision Geometry Engine</span>
+      <span class="text-zinc-300 dark:text-zinc-600">•</span>
+      <span class="text-indigo-600 dark:text-indigo-400 font-mono">a² + b² = c²</span>
+    </div>
+
+    <!-- Main Headline -->
+    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-zinc-900 dark:text-white leading-[1.15] mb-6">
+      Pythagoras Equation Solver
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="text-base sm:text-xl text-zinc-600 dark:text-zinc-300 max-w-3xl mx-auto leading-relaxed mb-8">
+      Calculate missing sides, angles, exact radicals, area, and altitude with real-time dynamic geometry diagrams and full step-by-step mathematical proofs.
+    </p>
+
+    <!-- Key feature highlights -->
+    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
+      <span class="flex items-center gap-1.5">
+        <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+        <span>Live Proportional SVG</span>
+      </span>
+      <span class="flex items-center gap-1.5">
+        <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+        <span>Exact Radical (√) &amp; Decimal</span>
+      </span>
+      <span class="flex items-center gap-1.5">
+        <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+        <span>Pythagorean Triples Finder</span>
+      </span>
+      <span class="flex items-center gap-1.5">
+        <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+        <span>3D Space Diagonal &amp; Distance</span>
+      </span>
+    </div>
+  </section>
+
+  <!-- Interactive Master Calculator Section -->
+  <section id="calculator" class="px-4 sm:px-6 lg:px-8 pb-20">
+    <MasterPythagorasSolver client:load locale={locale} />
+  </section>
+
+  <!-- Comprehensive Mathematical Knowledge Guide (SEO Authority Content) -->
+  <section class="py-16 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/30">
+    <div class="max-w-4xl mx-auto space-y-16">
+      
+      <!-- Section 1: Core Theorem Explanation -->
+      <div class="space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold uppercase tracking-wider">
+          Fundamental Mathematical Law
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-zinc-100">
+          What is the Pythagoras Equation?
+        </h2>
+        <div class="prose prose-zinc dark:prose-invert max-w-none text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-300 space-y-4">
+          <p>
+            The <strong>Pythagoras Equation</strong> (commonly known as the <em>Pythagorean Theorem</em>) is a cornerstone of Euclidean geometry establishing a fundamental relationship between the three sides of any right-angled triangle. It states that:
+          </p>
+          <div class="p-6 rounded-2xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 text-center shadow-sm">
+            <span class="font-mono text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400">
+              a² + b² = c²
+            </span>
+            <p class="text-xs text-zinc-500 mt-2">
+              Where <strong>a</strong> and <strong>b</strong> are the lengths of the two legs adjacent to the 90° right angle, and <strong>c</strong> is the length of the hypotenuse directly opposite the right angle.
+            </p>
+          </div>
+          <p>
+            Geometrically, this implies that if you construct squares on each of the three sides of a right triangle, the area of the square built on the hypotenuse is exactly equal to the combined areas of the squares built on the other two legs.
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 2: Formulas Reference Card Grid -->
+      <div class="space-y-6">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">
+          The 3 Primary Pythagoras Rearrangements
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          
+          <!-- Solve for c -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-amber-200/80 dark:border-amber-900/50 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 block mb-2">
+              1. Solve for Hypotenuse (c)
+            </span>
+            <div class="font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2">
+              c = √(a² + b²)
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              Used when both perpendicular legs (a and b) are known. Always results in the longest side of the triangle.
+            </p>
+          </div>
+
+          <!-- Solve for a -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-indigo-200/80 dark:border-indigo-900/50 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-2">
+              2. Solve for Leg (a)
+            </span>
+            <div class="font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2">
+              a = √(c² - b²)
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              Used when hypotenuse c and base leg b are known. Requires c &gt; b.
+            </p>
+          </div>
+
+          <!-- Solve for b -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-emerald-200/80 dark:border-emerald-900/50 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block mb-2">
+              3. Solve for Leg (b)
+            </span>
+            <div class="font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2">
+              b = √(c² - a²)
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              Used when hypotenuse c and vertical leg a are known. Requires c &gt; a.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Derived Right Triangle Formulas -->
+      <div class="space-y-4">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">
+          Secondary Geometric Calculations for Right Triangles
+        </h3>
+        <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+          Once the three side lengths are established via Pythagoras, our solver instantly computes every associated trigonometric and Euclidean metric:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700">
+            <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">Triangle Area (A)</span>
+            <span class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold block mb-1">A = ½ · a · b</span>
+            <p class="text-xs text-zinc-500">Half the product of the two perpendicular legs.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700">
+            <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">Perimeter (P)</span>
+            <span class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold block mb-1">P = a + b + c</span>
+            <p class="text-xs text-zinc-500">The total boundary distance surrounding the triangle.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700">
+            <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">Altitude to Hypotenuse (h_c)</span>
+            <span class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold block mb-1">h_c = (a · b) / c</span>
+            <p class="text-xs text-zinc-500">The perpendicular distance dropped from vertex C to side c.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700">
+            <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">Incircle Radius (r)</span>
+            <span class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold block mb-1">r = (a + b - c) / 2</span>
+            <p class="text-xs text-zinc-500">The radius of the largest circle that fits completely inside.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Special Right Triangles Comparison Table -->
+      <div class="space-y-4">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">
+          Special Right Triangles Ratios
+        </h3>
+        <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+          Standardized geometry exams frequently leverage special angle relationships that produce exact radical side ratios:
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-850 shadow-sm">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-zinc-50 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold border-b border-zinc-200 dark:border-zinc-700">
+              <tr>
+                <th class="px-4 py-3">Triangle Type</th>
+                <th class="px-4 py-3">Internal Angles</th>
+                <th class="px-4 py-3">Side Length Ratio</th>
+                <th class="px-4 py-3">Hypotenuse Formula</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-200 dark:divide-zinc-750 font-mono">
+              <tr>
+                <td class="px-4 py-3 font-sans font-bold text-zinc-900 dark:text-zinc-100">Isosceles Right</td>
+                <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300">45° - 45° - 90°</td>
+                <td class="px-4 py-3 text-indigo-600 dark:text-indigo-400 font-bold">1 : 1 : √2</td>
+                <td class="px-4 py-3">c = leg · √2</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-sans font-bold text-zinc-900 dark:text-zinc-100">30-60-90 Right</td>
+                <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300">30° - 60° - 90°</td>
+                <td class="px-4 py-3 text-emerald-600 dark:text-emerald-400 font-bold">1 : √3 : 2</td>
+                <td class="px-4 py-3">c = 2 · (short leg)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section 5: Featured Educational Articles -->
+      <div class="space-y-6 pt-6">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">
+            Educational Guides &amp; Proofs
+          </h3>
+          <a href="/blog/" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1 hover:underline">
+            <span>View All Guides</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <a
+            href="/blog/proofs-of-pythagorean-theorem/"
+            class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover:border-indigo-400 dark:hover:border-indigo-600 transition-all shadow-sm group"
+          >
+            <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider block mb-1">
+              Mathematical Theory
+            </span>
+            <h4 class="text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              4 Beautiful Proofs of the Pythagorean Theorem
+            </h4>
+            <p class="text-xs text-zinc-500 mt-2 line-clamp-2">
+              Discover visual rearrangement, Garfield's presidential trapezoid proof, Einstein's similar triangles, and Euclid's Windmill.
+            </p>
+          </a>
+
+          <a
+            href="/blog/pythagorean-triples-complete-guide/"
+            class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover:border-indigo-400 dark:hover:border-indigo-600 transition-all shadow-sm group"
+          >
+            <span class="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider block mb-1">
+              Number Theory
+            </span>
+            <h4 class="text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+              The Complete Guide to Pythagorean Triples
+            </h4>
+            <p class="text-xs text-zinc-500 mt-2 line-clamp-2">
+              Master primitive integer right triangles (3-4-5, 5-12-13) and Euclid's generative formula a = m² - n², b = 2mn, c = m² + n².
+            </p>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive FAQ Section with Schema -->
+  <section class="py-16 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/80 dark:border-zinc-800/80">
+    <FaqAccordion client:load items={faqItems} />
+  </section>
+</BaseLayout>

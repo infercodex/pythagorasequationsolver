@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { Target, Award, Users, BookOpen, Heart, Sparkles } from 'lucide-react';
+
+const crumbs = [{ name: 'About Us' }];
+---
+
+<BaseLayout
+  title="About Us | Pythagoras Equation Solver"
+  description="Learn about the team, mission, and pedagogical principles behind pythagorasequationsolver.com, dedicated to providing high-accuracy mathematical tools."
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <Breadcrumbs crumbs={crumbs} />
+
+    <div class="space-y-12 mt-6">
+      <!-- Header -->
+      <div class="space-y-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold uppercase tracking-wider">
+          Our Story &amp; Purpose
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">
+          About Pythagoras Equation Solver
+        </h1>
+        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+          We built <strong class="text-zinc-900 dark:text-zinc-100">pythagorasequationsolver.com</strong> with a clear ambition: to replace outdated, ad-cluttered calculator websites with a fast, modern, Apple-inspired mathematical environment that provides genuine educational depth.
+        </p>
+      </div>
+
+      <!-- Core Values -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+            <Target className="w-5 h-5" />
+          </div>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">Mathematical Rigor</h3>
+          <p class="text-xs text-zinc-500 leading-relaxed">
+            Every formula is tested against exact radicals, IEEE floating-point edge cases, and certified Euclidean proofs.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+            <Sparkles className="w-5 h-5" />
+          </div>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">Modern User Experience</h3>
+          <p class="text-xs text-zinc-500 leading-relaxed">
+            No popup ads, no paywalls, and no sluggish widget wrappers. Zero-latency client-side calculations with live SVG rendering.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+            <BookOpen className="w-5 h-5" />
+          </div>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">Pedagogical Clarity</h3>
+          <p class="text-xs text-zinc-500 leading-relaxed">
+            We don't just output an answer; we explain <em>why</em> with full substitutions, radical simplifications, and geometric diagrams.
+          </p>
+        </div>
+      </div>
+
+      <!-- Who We Serve -->
+      <div class="p-8 rounded-3xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 space-y-4">
+        <h2 class="text-xl font-bold text-zinc-900 dark:text-zinc-100">
+          Who Uses Our Platform?
+        </h2>
+        <ul class="space-y-3 text-sm text-zinc-600 dark:text-zinc-300">
+          <li class="flex items-start gap-2.5">
+            <span class="text-indigo-600 dark:text-indigo-400 font-bold">•</span>
+            <span><strong>Students &amp; Educators</strong>: Double-checking homework problems, generating printable step-by-step proofs, and understanding special right triangles.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-indigo-600 dark:text-indigo-400 font-bold">•</span>
+            <span><strong>Architects, Surveyors &amp; Contractors</strong>: Using the 3-4-5 rule, calculating roof rafters, verifying square foundations, and measuring slopes.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-indigo-600 dark:text-indigo-400 font-bold">•</span>
+            <span><strong>Software Engineers &amp; Game Developers</strong>: Computing 2D and 3D Euclidean distances, collision boundaries, and vector magnitudes.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact Callout -->
+      <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h4 class="text-base font-bold text-zinc-900 dark:text-zinc-100">Have a suggestion or found a bug?</h4>
+          <p class="text-xs text-zinc-500 mt-0.5">We continuously enhance our computational geometry algorithms based on user feedback.</p>
+        </div>
+        <a
+          href="/contact-us/"
+          class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-all shadow-sm shrink-0"
+        >
+          Contact Our Team
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+

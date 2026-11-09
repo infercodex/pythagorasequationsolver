@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+import { SUPPORTED_LOCALES, LOCALES_META } from '../utils/i18n';
+
+const crumbs = [{ name: 'HTML Sitemap' }];
+const blogPosts = await getCollection('blog');
+---
+
+<BaseLayout
+  title="HTML Sitemap | Pythagoras Equation Solver"
+  description="Comprehensive sitemap of all mathematical calculators, proofs, educational articles, and localized pages on pythagorasequationsolver.com."
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <Breadcrumbs crumbs={crumbs} />
+
+    <div class="space-y-10 mt-6">
+      <div class="space-y-3">
+        <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">
+          Website Sitemap
+        </h1>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400">
+          Complete index of all available tools, articles, and multi-language portals.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Calculators & Core Tools -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+            <span>Mathematical Tools &amp; Solvers</span>
+          </h2>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li>
+              <a href="/" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">
+                Master Pythagoras Solver (Homepage)
+              </a>
+            </li>
+            <li>
+              <a href="/#triples" class="text-zinc-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400">
+                Pythagorean Triples Explorer &amp; Generator
+              </a>
+            </li>
+            <li>
+              <a href="/#3d" class="text-zinc-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400">
+                3D Space Diagonal &amp; Room Diagonal Calculator
+              </a>
+            </li>
+            <li>
+              <a href="/#distance" class="text-zinc-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400">
+                2D Cartesian Distance Formula Solver
+              </a>
+            </li>
+            <li>
+              <a href="/#converse" class="text-zinc-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400">
+                Converse Right / Acute / Obtuse Triangle Tester
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Educational Articles -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span>Educational Guides &amp; Proofs</span>
+          </h2>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li>
+              <a href="/blog/" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold">
+                Blog Index &amp; Knowledge Base
+              </a>
+            </li>
+            {blogPosts.map((post) => (
+              <li>
+                <a href={`/blog/${post.id}/`} class="text-zinc-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400">
+                  {post.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Static & Company Pages -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <span>Company &amp; Legal</span>
+          </h2>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li>
+              <a href="/about-us/" class="text-zinc-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400">
+                About Us
+              </a>
+            </li>
+            <li>
+              <a href="/contact-us/" class="text-zinc-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400">
+                Contact &amp; Support
+              </a>
+            </li>
+            <li>
+              <a href="/terms/" class="text-zinc-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400">
+                Terms of Service
+              </a>
+            </li>
+            <li>
+              <a href="/privacy/" class="text-zinc-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400">
+                Privacy Policy
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Internationalized Portals -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm space-y-4">
+          <h2 class="text-base font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+            <span>Multilingual Portals (18 Languages)</span>
+          </h2>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            {SUPPORTED_LOCALES.map((loc) => {
+              const meta = LOCALES_META[loc];
+              const path = loc === 'en' ? '/' : `/${loc}/`;
+              return (
+                <a
+                  href={path}
+                  class="flex items-center gap-1.5 p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                >
+                  <span>{meta.flag}</span>
+                  <span class="text-zinc-700 dark:text-zinc-300 font-medium">{meta.nativeName}</span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
