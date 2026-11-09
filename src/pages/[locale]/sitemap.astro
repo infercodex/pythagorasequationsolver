@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { SUPPORTED_LOCALES, type SupportedLocale, getLocalizedPath } from '../../utils/i18n';
+import { SUPPORTED_LOCALES, type SupportedLocale, getLocalizedPath, t } from '../../utils/i18n';
 import { getCollection } from 'astro:content';
 
 export function getStaticPaths() {
@@ -17,27 +17,27 @@ const blogPosts = await getCollection('blog');
 ---
 
 <BaseLayout
-  title="Sitemap | Pythagoras Equation Solver"
-  description="Localized portal index for pythagorasequationsolver.com."
+  title={`${t(locale, 'footer.sitemap')} | Pythagoras Equation Solver`}
+  description={t(locale, 'site.description')}
   locale={locale}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <Breadcrumbs crumbs={crumbs} locale={locale} />
     <div class="space-y-8 mt-6">
       <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">
-        Sitemap
+        {t(locale, 'footer.sitemap')}
       </h1>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-        <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-2">
-          <h2 class="font-bold text-zinc-900 dark:text-zinc-100">Core Tools</h2>
+        <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-2 hover-gradient-card">
+          <h2 class="font-bold text-zinc-900 dark:text-zinc-100">{t(locale, 'footer.geometry_solvers')}</h2>
           <ul class="space-y-1.5 text-xs">
-            <li><a href={getLocalizedPath('/', locale)} class="text-indigo-600 dark:text-indigo-400 hover:underline">Pythagorean Solver</a></li>
-            <li><a href={getLocalizedPath('/about-us/', locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">About Us</a></li>
-            <li><a href={getLocalizedPath('/contact-us/', locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">Contact</a></li>
+            <li><a href={getLocalizedPath('/', locale)} class="text-indigo-600 dark:text-indigo-400 hover:underline">{t(locale, 'site.title')}</a></li>
+            <li><a href={getLocalizedPath('/about-us/', locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">{t(locale, 'footer.about_us')}</a></li>
+            <li><a href={getLocalizedPath('/contact-us/', locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">{t(locale, 'footer.contact_support')}</a></li>
           </ul>
         </div>
-        <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-2">
-          <h2 class="font-bold text-zinc-900 dark:text-zinc-100">Guides</h2>
+        <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-2 hover-gradient-card">
+          <h2 class="font-bold text-zinc-900 dark:text-zinc-100">{t(locale, 'footer.math_guides')}</h2>
           <ul class="space-y-1.5 text-xs">
             {blogPosts.map(p => (
               <li><a href={`/blog/${p.id}/`} class="text-zinc-600 dark:text-zinc-300 hover:underline">{p.data.title}</a></li>

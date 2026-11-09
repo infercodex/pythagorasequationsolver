@@ -65,11 +65,19 @@ const currentPath = Astro.url.pathname;
   </head>
   <body class="min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-indigo-400 relative overflow-x-hidden antialiased">
     
-    <!-- Apple-style Ambient Background Gradients & Glow Orbs -->
+    <!-- Apple-style Ambient Background Gradients & Glow Orbs (Prominent & Aesthetically Refined) -->
     <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
-      <div class="absolute -top-[20%] left-1/2 -translate-x-1/2 w-[900px] h-[550px] bg-gradient-to-tr from-indigo-500/10 via-purple-500/10 to-emerald-500/10 dark:from-indigo-900/15 dark:via-purple-900/15 dark:to-emerald-900/15 rounded-full blur-3xl opacity-75"></div>
-      <div class="absolute top-[60%] -left-[10%] w-[500px] h-[500px] bg-emerald-500/5 dark:bg-emerald-900/10 rounded-full blur-3xl"></div>
-      <div class="absolute top-[40%] -right-[10%] w-[500px] h-[500px] bg-indigo-500/5 dark:bg-indigo-900/10 rounded-full blur-3xl"></div>
+      <!-- Top Center/Right Aurora Glow -->
+      <div class="absolute -top-[12%] left-1/2 -translate-x-1/2 w-[1200px] h-[700px] bg-gradient-to-tr from-indigo-500/35 via-purple-500/30 to-sky-400/35 dark:from-indigo-600/45 dark:via-purple-700/40 dark:to-cyan-500/35 rounded-full blur-[110px] opacity-100"></div>
+      
+      <!-- Mid-Left Emerald/Teal Glow Orb -->
+      <div class="absolute top-[30%] -left-[10%] w-[700px] h-[700px] bg-gradient-to-br from-emerald-400/30 via-teal-500/25 to-indigo-500/20 dark:from-emerald-500/35 dark:via-teal-600/30 rounded-full blur-[110px] opacity-90"></div>
+      
+      <!-- Mid-Right Violet/Indigo Glow Orb -->
+      <div class="absolute top-[48%] -right-[10%] w-[700px] h-[700px] bg-gradient-to-bl from-purple-500/30 via-indigo-500/30 to-pink-500/25 dark:from-indigo-600/40 dark:via-purple-700/35 dark:to-zinc-950 rounded-full blur-[110px] opacity-90"></div>
+      
+      <!-- Bottom Center Ambient Flow -->
+      <div class="absolute -bottom-[8%] left-1/2 -translate-x-1/2 w-[1050px] h-[600px] bg-gradient-to-t from-indigo-500/30 via-emerald-500/25 to-purple-500/20 dark:from-indigo-950/45 dark:via-emerald-950/35 rounded-full blur-[120px] opacity-85"></div>
     </div>
 
     <!-- Sticky Frosted Navbar -->

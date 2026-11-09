@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { MasterPythagorasSolver } from '../components/calculator/MasterPythagorasSolver';
+import { InteractiveProofVisualizer } from '../components/InteractiveProofVisualizer';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { t, DEFAULT_LOCALE } from '../utils/i18n';
 import { Sparkles, ArrowRight, ShieldCheck, CheckCircle2, BookOpen, Layers, Compass } from 'lucide-react';
@@ -173,7 +174,12 @@ const faqItems = [
         </div>
       </div>
 
-      <!-- Section 3: Derived Right Triangle Formulas -->
+      <!-- Section 3: Interactive Visual Proof Widget -->
+      <div class="space-y-4">
+        <InteractiveProofVisualizer client:load locale={locale} />
+      </div>
+
+      <!-- Section 4: Secondary Geometric Calculations -->
       <div class="space-y-4">
         <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">
           Secondary Geometric Calculations for Right Triangles
@@ -183,25 +189,25 @@ const faqItems = [
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
-          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700">
+          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover-gradient-card">
             <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">Triangle Area (A)</span>
             <span class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold block mb-1">A = ½ · a · b</span>
             <p class="text-xs text-zinc-500">Half the product of the two perpendicular legs.</p>
           </div>
 
-          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700">
+          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover-gradient-card">
             <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">Perimeter (P)</span>
             <span class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold block mb-1">P = a + b + c</span>
             <p class="text-xs text-zinc-500">The total boundary distance surrounding the triangle.</p>
           </div>
 
-          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700">
+          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover-gradient-card">
             <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">Altitude to Hypotenuse (h_c)</span>
             <span class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold block mb-1">h_c = (a · b) / c</span>
             <p class="text-xs text-zinc-500">The perpendicular distance dropped from vertex C to side c.</p>
           </div>
 
-          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700">
+          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover-gradient-card">
             <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">Incircle Radius (r)</span>
             <span class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold block mb-1">r = (a + b - c) / 2</span>
             <p class="text-xs text-zinc-500">The radius of the largest circle that fits completely inside.</p>

@@ -1,8 +1,13 @@
 import React, { useState, useMemo } from 'react';
 import { solveCoordinateDistance, formatNumber } from '../../utils/pythagorasMath';
+import { t } from '../../utils/i18n';
 import { MapPin, Copy, Check } from 'lucide-react';
 
-export const CoordinateDistanceSolver: React.FC = () => {
+interface CoordinateDistanceSolverProps {
+  locale?: string;
+}
+
+export const CoordinateDistanceSolver: React.FC<CoordinateDistanceSolverProps> = ({ locale = 'en' }) => {
   const [x1, setX1] = useState<string>('1');
   const [y1, setY1] = useState<string>('2');
   const [x2, setX2] = useState<string>('5');
@@ -34,22 +39,22 @@ export const CoordinateDistanceSolver: React.FC = () => {
         <div className="flex items-center gap-2 mb-2">
           <MapPin className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
           <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
-            2D Cartesian Distance Formula Solver
+            {t(locale, 'distance.title')}
           </h3>
         </div>
         <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
-          Calculate the Euclidean distance between two points $P_1(x_1, y_1)$ and $P_2(x_2, y_2)$ using the Pythagorean distance formula: <span className="font-mono font-semibold">d = √((x₂ - x₁)² + (y₂ - y₁)²)</span>.
+          {t(locale, 'distance.subtitle')}
         </p>
 
         {/* Inputs */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
           <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700">
             <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider block mb-3">
-              Point 1: P₁(x₁, y₁)
+              {t(locale, 'distance.point1')}
             </span>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-500 mb-1">x₁ Coordinate</label>
+                <label className="block text-[11px] font-semibold text-zinc-500 mb-1">x₁</label>
                 <input
                   type="number"
                   value={x1}
@@ -59,7 +64,7 @@ export const CoordinateDistanceSolver: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-500 mb-1">y₁ Coordinate</label>
+                <label className="block text-[11px] font-semibold text-zinc-500 mb-1">y₁</label>
                 <input
                   type="number"
                   value={y1}
@@ -73,11 +78,11 @@ export const CoordinateDistanceSolver: React.FC = () => {
 
           <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700">
             <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-3">
-              Point 2: P₂(x₂, y₂)
+              {t(locale, 'distance.point2')}
             </span>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-500 mb-1">x₂ Coordinate</label>
+                <label className="block text-[11px] font-semibold text-zinc-500 mb-1">x₂</label>
                 <input
                   type="number"
                   value={x2}
@@ -87,7 +92,7 @@ export const CoordinateDistanceSolver: React.FC = () => {
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-500 mb-1">y₂ Coordinate</label>
+                <label className="block text-[11px] font-semibold text-zinc-500 mb-1">y₂</label>
                 <input
                   type="number"
                   value={y2}
@@ -106,19 +111,19 @@ export const CoordinateDistanceSolver: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="p-5 rounded-xl bg-gradient-to-br from-indigo-50 to-indigo-100/50 dark:from-indigo-950/40 dark:to-zinc-900 border border-indigo-200/80 dark:border-indigo-800/60">
                 <span className="text-xs uppercase tracking-wider font-bold text-indigo-700 dark:text-indigo-300">
-                  Straight-Line Distance (d)
+                  {t(locale, 'distance.distance')} (d)
                 </span>
                 <div className="text-3xl font-extrabold text-zinc-900 dark:text-white font-mono mt-2">
                   {formatNumber(result.distance, 4)}
                 </div>
                 <div className="text-xs text-indigo-800 dark:text-indigo-300 mt-1 font-semibold">
-                  Exact Radical: {result.exactRadical?.formatted}
+                  {t(locale, 'calc.exact_radical')}: {result.exactRadical?.formatted}
                 </div>
               </div>
 
               <div className="p-5 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
                 <span className="text-xs uppercase tracking-wider font-bold text-zinc-500">
-                  Segment Midpoint
+                  {t(locale, 'distance.midpoint')}
                 </span>
                 <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 font-mono mt-2">
                   ({formatNumber(result.midpoint.x, 2)}, {formatNumber(result.midpoint.y, 2)})
@@ -130,10 +135,10 @@ export const CoordinateDistanceSolver: React.FC = () => {
 
               <div className="p-5 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
                 <span className="text-xs uppercase tracking-wider font-bold text-zinc-500">
-                  Line Slope (m)
+                  {t(locale, 'distance.slope')}
                 </span>
                 <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 font-mono mt-2">
-                  {result.slope !== null ? formatNumber(result.slope, 4) : 'Undefined (Vertical)'}
+                  {result.slope !== null ? formatNumber(result.slope, 4) : 'Undefined'}
                 </div>
                 <div className="text-xs text-zinc-500 mt-1 font-mono">
                   Δx = {result.dx}, Δy = {result.dy}
@@ -145,7 +150,7 @@ export const CoordinateDistanceSolver: React.FC = () => {
             <div className="p-5 rounded-xl bg-zinc-50/80 dark:bg-zinc-850/60 border border-zinc-200/80 dark:border-zinc-700/80">
               <div className="flex items-center justify-between mb-4">
                 <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                  Step-by-Step Distance Calculation
+                  {t(locale, 'distance.steps_title')}
                 </h4>
                 <button
                   type="button"
@@ -153,7 +158,7 @@ export const CoordinateDistanceSolver: React.FC = () => {
                   className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-all shadow-sm"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copied ? 'Copied' : 'Copy Steps'}</span>
+                  <span>{copied ? t(locale, 'calc.copied_steps') : t(locale, 'calc.copy_steps')}</span>
                 </button>
               </div>
 

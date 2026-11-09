@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { MasterPythagorasSolver } from '../../components/calculator/MasterPythagorasSolver';
+import { InteractiveProofVisualizer } from '../../components/InteractiveProofVisualizer';
 import { FaqAccordion } from '../../components/FaqAccordion';
-import { SUPPORTED_LOCALES, type SupportedLocale, t } from '../../utils/i18n';
-import { CheckCircle2 } from 'lucide-react';
+import { SUPPORTED_LOCALES, type SupportedLocale, t, getLocalizedPath } from '../../utils/i18n';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
 
 export function getStaticPaths() {
   const nonDefault = SUPPORTED_LOCALES.filter((loc) => loc !== 'en');
@@ -16,16 +17,36 @@ const { locale } = Astro.params as { locale: SupportedLocale };
 
 const faqItems = [
   {
-    question: t(locale, 'faq.q1') || 'What is the Pythagorean Theorem formula?',
-    answer: 'The Pythagorean Theorem states that in any right-angled triangle: <strong>a² + b² = c²</strong>. When solving for the hypotenuse: <code>c = √(a² + b²)</code>. When solving for a leg: <code>a = √(c² - b²)</code> or <code>b = √(c² - a²)</code>.'
+    question: t(locale, 'faq.q1'),
+    answer: t(locale, 'faq.a1')
   },
   {
-    question: t(locale, 'faq.q2') || 'How do you solve for the hypotenuse c?',
-    answer: 'Square both legs, add the results together, and take the positive square root: <code>c = √(a² + b²)</code>.'
+    question: t(locale, 'faq.q2'),
+    answer: t(locale, 'faq.a2')
   },
   {
-    question: t(locale, 'faq.q3') || 'What are primitive Pythagorean triples?',
-    answer: 'Integer side lengths (a, b, c) that satisfy a² + b² = c² with gcd(a, b, c) = 1, such as (3, 4, 5) and (5, 12, 13).'
+    question: t(locale, 'faq.q3'),
+    answer: t(locale, 'faq.a3')
+  },
+  {
+    question: t(locale, 'faq.q4'),
+    answer: t(locale, 'faq.a4')
+  },
+  {
+    question: t(locale, 'faq.q5'),
+    answer: t(locale, 'faq.a5')
+  },
+  {
+    question: t(locale, 'faq.q6'),
+    answer: t(locale, 'faq.a6')
+  },
+  {
+    question: t(locale, 'faq.q7'),
+    answer: t(locale, 'faq.a7')
+  },
+  {
+    question: t(locale, 'faq.q8'),
+    answer: t(locale, 'faq.a8')
   }
 ];
 ---
@@ -36,6 +57,7 @@ const faqItems = [
   locale={locale}
   faqItems={faqItems}
 >
+  <!-- Hero Section -->
   <section class="relative pt-12 pb-10 sm:pt-16 sm:pb-14 px-4 sm:px-6 lg:px-8 text-center max-w-5xl mx-auto">
     <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200/80 dark:border-zinc-700/80 text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-6 shadow-sm">
       <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
@@ -55,25 +77,196 @@ const faqItems = [
     <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
       <span class="flex items-center gap-1.5">
         <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-        <span>Live Proportional SVG</span>
+        <span>{t(locale, 'hero.feature_svg')}</span>
       </span>
       <span class="flex items-center gap-1.5">
         <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-        <span>Exact Radical (√) &amp; Decimal</span>
+        <span>{t(locale, 'hero.feature_radical')}</span>
       </span>
       <span class="flex items-center gap-1.5">
         <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-        <span>Pythagorean Triples Finder</span>
+        <span>{t(locale, 'hero.feature_triples')}</span>
+      </span>
+      <span class="flex items-center gap-1.5">
+        <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+        <span>{t(locale, 'hero.feature_3d')}</span>
       </span>
     </div>
   </section>
 
+  <!-- Interactive Master Calculator Section -->
   <section id="calculator" class="px-4 sm:px-6 lg:px-8 pb-20">
     <MasterPythagorasSolver client:load locale={locale} />
   </section>
 
+  <!-- Comprehensive Mathematical Knowledge Guide (SEO Rich) -->
+  <section class="py-16 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/30">
+    <div class="max-w-4xl mx-auto space-y-16">
+      
+      <!-- Section 1: Core Theorem Explanation -->
+      <div class="space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold uppercase tracking-wider">
+          {t(locale, 'hero.badge')}
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-zinc-100">
+          {t(locale, 'guide.what_is')}
+        </h2>
+        <div class="prose prose-zinc dark:prose-invert max-w-none text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-300 space-y-4">
+          <p>
+            {t(locale, 'guide.what_is_desc')}
+          </p>
+          <div class="p-6 rounded-2xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 text-center shadow-sm hover-gradient-card">
+            <span class="font-mono text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400">
+              a² + b² = c²
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Formulas Reference Card Grid -->
+      <div class="space-y-6">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">
+          {t(locale, 'guide.formulas_title')}
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Solve for c -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-amber-200/80 dark:border-amber-900/50 shadow-sm hover-gradient-card">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 block mb-2">
+              {t(locale, 'guide.solve_c')}
+            </span>
+            <div class="font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2">
+              c = √(a² + b²)
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              {t(locale, 'guide.solve_c_desc')}
+            </p>
+          </div>
+
+          <!-- Solve for a -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-indigo-200/80 dark:border-indigo-900/50 shadow-sm hover-gradient-card">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-2">
+              {t(locale, 'guide.solve_a')}
+            </span>
+            <div class="font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2">
+              a = √(c² - b²)
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              {t(locale, 'guide.solve_a_desc')}
+            </p>
+          </div>
+
+          <!-- Solve for b -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-emerald-200/80 dark:border-emerald-900/50 shadow-sm hover-gradient-card">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block mb-2">
+              {t(locale, 'guide.solve_b')}
+            </span>
+            <div class="font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2">
+              b = √(c² - a²)
+            </div>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              {t(locale, 'guide.solve_b_desc')}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Interactive Visual Proof -->
+      <div class="space-y-4">
+        <InteractiveProofVisualizer client:load locale={locale} />
+      </div>
+
+      <!-- Section 4: Secondary Geometric Calculations -->
+      <div class="space-y-4">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">
+          {t(locale, 'guide.secondary_title')}
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover-gradient-card">
+            <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">{t(locale, 'calc.area')}</span>
+            <span class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold block mb-1">A = ½ · a · b</span>
+            <p class="text-xs text-zinc-500">{t(locale, 'guide.area_desc')}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover-gradient-card">
+            <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">{t(locale, 'calc.perimeter')}</span>
+            <span class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold block mb-1">P = a + b + c</span>
+            <p class="text-xs text-zinc-500">{t(locale, 'guide.perimeter_desc')}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover-gradient-card">
+            <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">{t(locale, 'calc.altitude')}</span>
+            <span class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold block mb-1">h_c = (a · b) / c</span>
+            <p class="text-xs text-zinc-500">{t(locale, 'guide.altitude_desc')}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover-gradient-card">
+            <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">{t(locale, 'calc.inradius')}</span>
+            <span class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold block mb-1">r = (a + b - c) / 2</span>
+            <p class="text-xs text-zinc-500">{t(locale, 'guide.inradius_desc')}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Special Right Triangles Comparison -->
+      <div class="space-y-4">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">
+          {t(locale, 'guide.special_title')}
+        </h3>
+        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+          {t(locale, 'guide.special_desc')}
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover-gradient-card">
+            <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">{t(locale, 'guide.special_30_60_90')}</span>
+            <span class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold block mb-1">1 : √3 : 2</span>
+            <p class="text-xs text-zinc-500">x, x√3, 2x</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover-gradient-card">
+            <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">{t(locale, 'guide.special_45_45_90')}</span>
+            <span class="font-mono text-emerald-600 dark:text-emerald-400 font-semibold block mb-1">1 : 1 : √2</span>
+            <p class="text-xs text-zinc-500">x, x, x√2</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6: Articles Callout -->
+      <div class="space-y-6 pt-6">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">
+            {t(locale, 'nav.blog')}
+          </h3>
+          <a href={getLocalizedPath('/blog/', locale)} class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1 hover:underline">
+            <span>{t(locale, 'footer.all_articles')}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <a
+            href={getLocalizedPath('/blog/proofs-of-pythagorean-theorem/', locale)}
+            class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover:border-indigo-400 dark:hover:border-indigo-600 transition-all shadow-sm group hover-gradient-card"
+          >
+            <h4 class="text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              {t(locale, 'footer.visual_proofs')}
+            </h4>
+          </a>
+
+          <a
+            href={getLocalizedPath('/blog/pythagorean-triples-complete-guide/', locale)}
+            class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover:border-indigo-400 dark:hover:border-indigo-600 transition-all shadow-sm group hover-gradient-card"
+          >
+            <h4 class="text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+              {t(locale, 'footer.triples_finder')}
+            </h4>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive FAQ Section with Schema -->
   <section class="py-16 px-4 sm:px-6 lg:px-8 border-t border-zinc-200/80 dark:border-zinc-800/80">
-    <FaqAccordion client:load items={faqItems} />
+    <FaqAccordion client:load items={faqItems} title={t(locale, 'faq.title')} />
   </section>
 </BaseLayout>
-

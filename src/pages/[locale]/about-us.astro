@@ -16,8 +16,8 @@ const crumbs = [{ name: t(locale, 'nav.about') || 'About Us' }];
 ---
 
 <BaseLayout
-  title={`${t(locale, 'nav.about') || 'About Us'} | Pythagoras Equation Solver`}
-  description="Learn about the mission, precision geometry engine, and mathematical integrity of pythagorasequationsolver.com."
+  title={`${t(locale, 'nav.about')} | Pythagoras Equation Solver`}
+  description={t(locale, 'about.desc')}
   locale={locale}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -32,38 +32,38 @@ const crumbs = [{ name: t(locale, 'nav.about') || 'About Us' }];
           {t(locale, 'nav.about')}
         </h1>
         <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
-          {t(locale, 'site.description')}
+          {t(locale, 'footer.tagline')}
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm">
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm hover-gradient-card">
           <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
             <Target className="w-5 h-5" />
           </div>
-          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">Mathematical Accuracy</h3>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">{t(locale, 'about.acc_title')}</h3>
           <p class="text-xs text-zinc-500 leading-relaxed">
-            High-precision floating point calculations with exact radical reduction.
+            {t(locale, 'about.acc_desc')}
           </p>
         </div>
 
-        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm">
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm hover-gradient-card">
           <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
             <Sparkles className="w-5 h-5" />
           </div>
-          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">Zero Latency</h3>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">{t(locale, 'about.speed_title')}</h3>
           <p class="text-xs text-zinc-500 leading-relaxed">
-            All calculations run client-side with no delay and immediate feedback.
+            {t(locale, 'about.speed_desc')}
           </p>
         </div>
 
-        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm">
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm hover-gradient-card">
           <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
             <BookOpen className="w-5 h-5" />
           </div>
-          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">Step-by-Step Proofs</h3>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">{t(locale, 'about.edu_title')}</h3>
           <p class="text-xs text-zinc-500 leading-relaxed">
-            Full educational breakdown suitable for learning and teaching.
+            {t(locale, 'about.edu_desc')}
           </p>
         </div>
       </div>

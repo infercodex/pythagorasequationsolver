@@ -5,13 +5,15 @@ import {
   formatNumber,
   gcd
 } from '../../utils/pythagorasMath';
+import { t } from '../../utils/i18n';
 import { CheckCircle2, XCircle, Sparkles, Copy, Search, ArrowRight, ShieldCheck } from 'lucide-react';
 
 interface TriplesExplorerProps {
   onSelectTriple?: (a: number, b: number, c: number) => void;
+  locale?: string;
 }
 
-export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple }) => {
+export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple, locale = 'en' }) => {
   // Triple Checker State
   const [checkA, setCheckA] = useState<string>('3');
   const [checkB, setCheckB] = useState<string>('4');
@@ -83,17 +85,17 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
         <div className="flex items-center gap-2 mb-4">
           <ShieldCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
           <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
-            Instant Pythagorean Triple Checker
+            {t(locale, 'triples.check_title')}
           </h3>
         </div>
         <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
-          Enter any three whole numbers to verify if they form a valid right triangle ($a^2 + b^2 = c^2$) and determine whether the triple is primitive.
+          {t(locale, 'triples.check_desc')}
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
           <div>
             <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
-              Side a
+              {t(locale, 'calc.side_a').split('(')[0].trim()}
             </label>
             <input
               type="number"
@@ -105,7 +107,7 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
           </div>
           <div>
             <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
-              Side b
+              {t(locale, 'calc.side_b').split('(')[0].trim()}
             </label>
             <input
               type="number"
@@ -117,7 +119,7 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
           </div>
           <div>
             <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
-              Hypotenuse c
+              {t(locale, 'calc.side_c').split('(')[0].trim()}
             </label>
             <input
               type="number"
@@ -136,19 +138,19 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
               <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-emerald-900 dark:text-emerald-200">
-                  Valid Pythagorean Triple ({checkResult.a}, {checkResult.b}, {checkResult.c})
+                  {t(locale, 'triples.is_valid')} ({checkResult.a}, {checkResult.b}, {checkResult.c})
                 </p>
                 <p className="text-xs text-emerald-700 dark:text-emerald-300 mt-0.5">
                   {checkResult.isPrimitive ? (
                     <span className="font-semibold text-indigo-600 dark:text-indigo-400">
-                      ★ Primitive Pythagorean Triple (gcd = 1)
+                      ★ {t(locale, 'triples.primitive')} (gcd = 1)
                     </span>
                   ) : (
                     <span>
-                      Multiplier k = {checkResult.multiplier} of Primitive Triple ({checkResult.baseTriple?.[0]}, {checkResult.baseTriple?.[1]}, {checkResult.baseTriple?.[2]})
+                      {t(locale, 'triples.non_primitive')} (k = {checkResult.multiplier})
                     </span>
                   )}
-                  {' • '} Area: {formatNumber(checkResult.area, 0)}, Perimeter: {checkResult.perimeter}
+                  {' • '} {t(locale, 'calc.area')}: {formatNumber(checkResult.area, 0)}, {t(locale, 'calc.perimeter')}: {checkResult.perimeter}
                 </p>
               </div>
             </div>
@@ -158,7 +160,7 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
                 onClick={() => onSelectTriple(checkResult.a, checkResult.b, checkResult.c)}
                 className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1.5 transition-all shadow-sm shrink-0"
               >
-                <span>Load in Solver</span>
+                <span>{t(locale, 'triples.use_in_calc')}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
@@ -168,7 +170,7 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
             <XCircle className="w-6 h-6 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
             <div>
               <p className="font-bold text-red-900 dark:text-red-200">
-                Not a Pythagorean Triple
+                {t(locale, 'triples.is_not_valid')}
               </p>
               <p className="text-xs text-red-700 dark:text-red-300 mt-0.5 font-mono">
                 {checkA}² + {checkB}² = {Number(checkA)**2 + Number(checkB)**2} ≠ {checkC}² = {Number(checkC)**2}
@@ -183,11 +185,11 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
         <div className="flex items-center gap-2 mb-2">
           <Sparkles className="w-5 h-5 text-amber-500" />
           <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
-            Euclid’s Formula Generator: a = m² - n², b = 2mn, c = m² + n²
+            {t(locale, 'triples.euclid_title')}: a = m² - n², b = 2mn, c = m² + n²
           </h3>
         </div>
         <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
-          Adjust integers <code className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 font-mono">m</code> and <code className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 font-mono">n</code> (where m &gt; n &gt; 0) to generate unique Pythagorean triples:
+          {t(locale, 'triples.euclid_desc')}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -233,7 +235,7 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
                     ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                     : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
                 }`}>
-                  {euclidTriple.isPrimitive ? 'Primitive' : 'Non-Primitive'}
+                  {euclidTriple.isPrimitive ? t(locale, 'triples.primitive') : t(locale, 'triples.non_primitive')}
                 </span>
               </div>
               <div className="text-2xl font-black font-mono text-zinc-900 dark:text-white my-2">
@@ -252,10 +254,10 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
           <div>
             <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
-              Primitive Pythagorean Triples Catalog
+              {t(locale, 'triples.catalog_title')}
             </h3>
             <p className="text-xs text-zinc-500 mt-0.5">
-              Every primitive right triangle with integer side lengths ($\gcd(a,b,c)=1$).
+              {t(locale, 'triples.subtitle')}
             </p>
           </div>
 
@@ -264,7 +266,7 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
               <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-2.5" />
               <input
                 type="text"
-                placeholder="Search triple..."
+                placeholder={t(locale, 'triples.search_placeholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-9 pr-3 py-1.5 rounded-lg text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-indigo-500"
@@ -289,11 +291,11 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
             <thead className="bg-zinc-50/80 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 uppercase font-semibold border-b border-zinc-200/80 dark:border-zinc-800/80">
               <tr>
                 <th className="px-4 py-3">#</th>
-                <th className="px-4 py-3">Leg a</th>
-                <th className="px-4 py-3">Leg b</th>
-                <th className="px-4 py-3">Hypotenuse c</th>
-                <th className="px-4 py-3">Perimeter</th>
-                <th className="px-4 py-3">Area</th>
+                <th className="px-4 py-3">{t(locale, 'calc.side_a').split('(')[0].trim()}</th>
+                <th className="px-4 py-3">{t(locale, 'calc.side_b').split('(')[0].trim()}</th>
+                <th className="px-4 py-3">{t(locale, 'calc.side_c').split('(')[0].trim()}</th>
+                <th className="px-4 py-3">{t(locale, 'calc.perimeter')}</th>
+                <th className="px-4 py-3">{t(locale, 'calc.area')}</th>
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { SUPPORTED_LOCALES, type SupportedLocale } from '../../utils/i18n';
+import { SUPPORTED_LOCALES, type SupportedLocale, t } from '../../utils/i18n';
 
 export function getStaticPaths() {
   const nonDefault = SUPPORTED_LOCALES.filter((loc) => loc !== 'en');
@@ -11,11 +11,11 @@ export function getStaticPaths() {
 }
 
 const { locale } = Astro.params as { locale: SupportedLocale };
-const crumbs = [{ name: 'Terms of Service' }];
+const crumbs = [{ name: t(locale, 'footer.terms') }];
 ---
 
 <BaseLayout
-  title="Terms of Service | Pythagoras Equation Solver"
+  title={`${t(locale, 'footer.terms')} | Pythagoras Equation Solver`}
   description="Terms of Service and legal usage conditions."
   locale={locale}
 >
@@ -23,7 +23,7 @@ const crumbs = [{ name: 'Terms of Service' }];
     <Breadcrumbs crumbs={crumbs} locale={locale} />
     <div class="space-y-6 mt-6">
       <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">
-        Terms of Service
+        {t(locale, 'footer.terms')}
       </h1>
       <div class="prose prose-zinc dark:prose-invert text-sm leading-relaxed space-y-4">
         <p>

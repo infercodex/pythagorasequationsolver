@@ -1,8 +1,13 @@
 import React, { useState, useMemo } from 'react';
 import { solve3DPythagoras, formatNumber } from '../../utils/pythagorasMath';
+import { t } from '../../utils/i18n';
 import { Box, Copy, Check, ArrowRight } from 'lucide-react';
 
-export const Pythagoras3DSolver: React.FC = () => {
+interface Pythagoras3DSolverProps {
+  locale?: string;
+}
+
+export const Pythagoras3DSolver: React.FC<Pythagoras3DSolverProps> = ({ locale = 'en' }) => {
   const [length, setLength] = useState<string>('4');
   const [width, setWidth] = useState<string>('3');
   const [height, setHeight] = useState<string>('12');
@@ -37,18 +42,18 @@ export const Pythagoras3DSolver: React.FC = () => {
         <div className="flex items-center gap-2 mb-2">
           <Box className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
           <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
-            3D Space Diagonal Calculator (Pythagoras in 3D)
+            {t(locale, 'solver3d.title')}
           </h3>
         </div>
         <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
-          Find the interior space diagonal connecting opposite corners of any rectangular cuboid, room, or 3D coordinate point: <span className="font-mono font-semibold">D = √(x² + y² + z²)</span>.
+          {t(locale, 'solver3d.subtitle')}
         </p>
 
         {/* Inputs */}
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
           <div>
             <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
-              Length (x)
+              {t(locale, 'solver3d.length')}
             </label>
             <input
               type="number"
@@ -60,7 +65,7 @@ export const Pythagoras3DSolver: React.FC = () => {
           </div>
           <div>
             <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
-              Width (y)
+              {t(locale, 'solver3d.width')}
             </label>
             <input
               type="number"
@@ -72,7 +77,7 @@ export const Pythagoras3DSolver: React.FC = () => {
           </div>
           <div>
             <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
-              Height (z)
+              {t(locale, 'solver3d.height')}
             </label>
             <input
               type="number"
@@ -84,7 +89,7 @@ export const Pythagoras3DSolver: React.FC = () => {
           </div>
           <div>
             <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
-              Unit
+              {t(locale, 'calc.unit')}
             </label>
             <select
               value={unit}
@@ -93,12 +98,12 @@ export const Pythagoras3DSolver: React.FC = () => {
               className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
             >
               <option value="">Dimensionless</option>
-              <option value="cm">Centimeters (cm)</option>
-              <option value="m">Meters (m)</option>
-              <option value="in">Inches (in)</option>
-              <option value="ft">Feet (ft)</option>
-              <option value="mm">Millimeters (mm)</option>
-              <option value="yd">Yards (yd)</option>
+              <option value="cm">cm (centimeter)</option>
+              <option value="m">m (meter)</option>
+              <option value="in">in (inch)</option>
+              <option value="ft">ft (feet)</option>
+              <option value="mm">mm (millimeter)</option>
+              <option value="yd">yd (yard)</option>
             </select>
           </div>
         </div>
@@ -109,25 +114,25 @@ export const Pythagoras3DSolver: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-5 rounded-xl bg-gradient-to-br from-indigo-50 to-indigo-100/50 dark:from-indigo-950/40 dark:to-zinc-900 border border-indigo-200/80 dark:border-indigo-800/60">
                 <span className="text-xs uppercase tracking-wider font-bold text-indigo-700 dark:text-indigo-300">
-                  3D Space Diagonal (D)
+                  {t(locale, 'solver3d.space_diag')}
                 </span>
                 <div className="text-3xl font-extrabold text-zinc-900 dark:text-white font-mono mt-2">
                   {formatNumber(result.spaceDiagonal, 4)} {result.unit}
                 </div>
                 <div className="text-xs text-indigo-800 dark:text-indigo-300 mt-1 font-semibold">
-                  Exact Radical: {result.exactRadicalSpace?.formatted} {result.unit}
+                  {t(locale, 'calc.exact_radical')}: {result.exactRadicalSpace?.formatted} {result.unit}
                 </div>
               </div>
 
               <div className="p-5 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
                 <span className="text-xs uppercase tracking-wider font-bold text-zinc-500">
-                  Floor Base Diagonal (d_base)
+                  {t(locale, 'solver3d.base_diag')}
                 </span>
                 <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 font-mono mt-2">
                   {formatNumber(result.baseDiagonalXY, 4)} {result.unit}
                 </div>
                 <div className="text-xs text-zinc-500 mt-1">
-                  Diagonal of the {length} × {width} base face
+                  {length} × {width}
                 </div>
               </div>
             </div>
@@ -136,7 +141,7 @@ export const Pythagoras3DSolver: React.FC = () => {
             <div className="p-5 rounded-xl bg-zinc-50/80 dark:bg-zinc-850/60 border border-zinc-200/80 dark:border-zinc-700/80">
               <div className="flex items-center justify-between mb-4">
                 <h4 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                  Detailed 3D Mathematical Derivation
+                  {t(locale, 'solver3d.steps_title')}
                 </h4>
                 <button
                   type="button"
@@ -144,7 +149,7 @@ export const Pythagoras3DSolver: React.FC = () => {
                   className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-all shadow-sm"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copied ? 'Copied' : 'Copy Steps'}</span>
+                  <span>{copied ? t(locale, 'calc.copied_steps') : t(locale, 'calc.copy_steps')}</span>
                 </button>
               </div>
 

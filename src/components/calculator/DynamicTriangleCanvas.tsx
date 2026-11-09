@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Download, Eye, RotateCw } from 'lucide-react';
 import { formatNumber } from '../../utils/pythagorasMath';
+import { t } from '../../utils/i18n';
 
 interface DynamicTriangleCanvasProps {
   a: number; // vertical leg
@@ -13,6 +14,7 @@ interface DynamicTriangleCanvasProps {
   circumradius?: number;
   unit?: string;
   precision?: number;
+  locale?: string;
 }
 
 export const DynamicTriangleCanvas: React.FC<DynamicTriangleCanvasProps> = ({
@@ -25,7 +27,8 @@ export const DynamicTriangleCanvas: React.FC<DynamicTriangleCanvasProps> = ({
   inradius,
   circumradius,
   unit = '',
-  precision = 2
+  precision = 2,
+  locale = 'en'
 }) => {
   const svgRef = useRef<SVGSVGElement>(null);
   const [showAltitude, setShowAltitude] = useState(false);
@@ -99,7 +102,7 @@ export const DynamicTriangleCanvas: React.FC<DynamicTriangleCanvasProps> = ({
       <div className="flex flex-wrap items-center justify-between w-full gap-2 mb-3 text-xs text-zinc-600 dark:text-zinc-400">
         <span className="font-semibold tracking-wide text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          Proportional SVG Geometry
+          {t(locale, 'calc.svg_title')}
         </span>
         <div className="flex items-center gap-2">
           <button
@@ -111,7 +114,7 @@ export const DynamicTriangleCanvas: React.FC<DynamicTriangleCanvasProps> = ({
                 : 'bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700'
             }`}
           >
-            Altitude h_c
+            {t(locale, 'canvas.toggle_altitude')}
           </button>
           <button
             type="button"
@@ -122,7 +125,7 @@ export const DynamicTriangleCanvas: React.FC<DynamicTriangleCanvasProps> = ({
                 : 'bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700'
             }`}
           >
-            Incircle (r)
+            {t(locale, 'canvas.toggle_inradius')}
           </button>
           <button
             type="button"
@@ -133,7 +136,7 @@ export const DynamicTriangleCanvas: React.FC<DynamicTriangleCanvasProps> = ({
                 : 'bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700'
             }`}
           >
-            Circumcircle (R)
+            {t(locale, 'canvas.toggle_circumradius')}
           </button>
         </div>
       </div>
@@ -331,7 +334,7 @@ export const DynamicTriangleCanvas: React.FC<DynamicTriangleCanvasProps> = ({
       {/* Action footer */}
       <div className="flex items-center justify-between w-full mt-3 text-xs">
         <span className="text-zinc-500 text-[11px]">
-          Scalene Right Triangle • Area: {formatNumber(0.5 * a * b, precision)}{uStr}²
+          {t(locale, 'tab.triangle')} • {t(locale, 'calc.area')}: {formatNumber(0.5 * a * b, precision)}{uStr}²
         </span>
         <button
           type="button"
@@ -340,7 +343,7 @@ export const DynamicTriangleCanvas: React.FC<DynamicTriangleCanvasProps> = ({
           title="Download vector SVG diagram"
         >
           <Download className="w-3.5 h-3.5" />
-          <span>Save SVG</span>
+          <span>{t(locale, 'calc.save_svg')}</span>
         </button>
       </div>
     </div>
