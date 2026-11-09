@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   :root {
     --bg-primary: #ffffff;
@@ -7,15 +9,20 @@
     --border-subtle: rgba(228, 228, 231, 0.8);
   }
 
-  .dark {
+  :root.dark, html.dark, .dark {
     --bg-primary: #09090b;
     --text-primary: #f4f4f5;
     --border-subtle: rgba(39, 39, 42, 0.8);
   }
 
   html {
+    color-scheme: light;
     scroll-behavior: smooth;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  html.dark, .dark {
+    color-scheme: dark;
   }
 
   body {
@@ -32,7 +39,9 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  .dark body {
+  .dark body, html.dark body {
+    background-color: #09090b;
+    color: #f4f4f5;
     background-image:
       radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.22) 0px, transparent 45%),
       radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.18) 0px, transparent 45%),
@@ -144,4 +153,19 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(161, 161, 170, 0.6);
+}
+
+/* Print optimization for math homework & classroom worksheets */
+@media print {
+  header, footer, nav, #mobile-menu, #mobile-menu-btn, .glass-nav, #theme-toggle-btn {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .hover-gradient-card, .glass-panel {
+    border: 1px solid #d4d4d8 !important;
+    box-shadow: none !important;
+  }
 }
