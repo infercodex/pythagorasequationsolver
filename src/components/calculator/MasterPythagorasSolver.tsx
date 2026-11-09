@@ -56,6 +56,25 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
   const [copiedLatex, setCopiedLatex] = useState(false);
   const [shareLinkCopied, setShareLinkCopied] = useState(false);
 
+  // Sync initial query params from URL
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const qA = params.get('a');
+      const qB = params.get('b');
+      const qC = params.get('c');
+      const qTab = params.get('tab') as TabType | null;
+      if (qA !== null || qB !== null || qC !== null) {
+        if (qA !== null) setSideA(qA);
+        if (qB !== null) setSideB(qB);
+        if (qC !== null) setSideC(qC);
+      }
+      if (qTab && ['triangle', 'triples', '3d', 'distance', 'converse'].includes(qTab)) {
+        setActiveTab(qTab);
+      }
+    }
+  }, []);
+
   // Solve calculation memo
   const { solution, error } = useMemo(() => {
     const a = sideA.trim() !== '' ? parseFloat(sideA) : undefined;
