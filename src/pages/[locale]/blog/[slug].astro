@@ -1,0 +1,117 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { SUPPORTED_LOCALES, type SupportedLocale, getLocalizedPath, t } from '../../../utils/i18n';
+import { Calendar, Clock, User, ArrowRight } from 'lucide-react';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const nonDefaultLocales = SUPPORTED_LOCALES.filter((loc) => loc !== 'en');
+
+  const paths = [];
+  for (const locale of nonDefaultLocales) {
+    for (const post of posts) {
+      paths.push({
+        params: { locale, slug: post.id },
+        props: { post, locale },
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  locale: SupportedLocale;
+}
+
+const { post, locale } = Astro.props;
+const { Content } = await render(post);
+
+const crumbs = [
+  { name: t(locale, 'nav.blog'), path: '/blog/' },
+  { name: post.data.title }
+];
+
+const allPosts = await getCollection('blog');
+const otherPosts = allPosts.filter(p => p.id !== post.id).slice(0, 2);
+---
+
+<BaseLayout
+  title={`${post.data.title} | Pythagoras Equation Solver`}
+  description={post.data.description}
+  locale={locale}
+  type="article"
+  articleMeta={{
+    publishedTime: post.data.publishDate.toISOString(),
+    author: post.data.author,
+    category: post.data.category,
+  }}
+>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <Breadcrumbs crumbs={crumbs} locale={locale} />
+
+    <!-- Article Header -->
+    <header class="space-y-4 my-8 pb-8 border-b border-zinc-200/80 dark:border-zinc-800/80">
+      <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold uppercase tracking-wider">
+          {post.data.category}
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-tight">
+        {post.data.title}
+      </h1>
+
+      <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        {post.data.description}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-4 text-xs text-zinc-500 font-medium">
+        <span class="flex items-center gap-1.5">
+          <User className="w-3.5 h-3.5 text-zinc-400" />
+          <span>{post.data.author}</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <Calendar className="w-3.5 h-3.5 text-zinc-400" />
+          <span>{post.data.publishDate.toLocaleDateString(locale, { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <Clock className="w-3.5 h-3.5 text-zinc-400" />
+          <span>{post.data.readTime || '5 min read'}</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Article Markdown Content -->
+    <div class="prose prose-zinc dark:prose-invert max-w-none text-base leading-relaxed space-y-6 prose-headings:font-bold prose-headings:tracking-tight prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:bg-zinc-100 dark:prose-code:bg-zinc-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-pre:bg-zinc-900 prose-pre:text-zinc-100 prose-img:rounded-2xl">
+      <Content />
+    </div>
+
+    <!-- Related Articles -->
+    {otherPosts.length > 0 && (
+      <div class="mt-16 pt-12 border-t border-zinc-200/80 dark:border-zinc-800/80 space-y-6">
+        <h3 class="text-xl font-bold text-zinc-900 dark:text-zinc-100">
+          {t(locale, 'footer.all_articles')}
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {otherPosts.map((related) => (
+            <a
+              href={getLocalizedPath(`/blog/${related.id}/`, locale)}
+              class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400 dark:hover:border-indigo-600 transition-all shadow-sm group hover-gradient-card"
+            >
+              <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider block mb-1">
+                {related.data.category}
+              </span>
+              <h4 class="text-sm font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                {related.data.title}
+              </h4>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+  </article>
+</BaseLayout>
+

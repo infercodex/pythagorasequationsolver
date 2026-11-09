@@ -17,9 +17,16 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
   currentPath = '/'
 }) => {
   const [open, setOpen] = useState(false);
+  const [activePath, setActivePath] = useState(currentPath);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const activeMeta = LOCALES_META[currentLocale] || LOCALES_META.en;
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      setActivePath(window.location.pathname);
+    }
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -54,7 +61,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
           {SUPPORTED_LOCALES.map((loc) => {
             const meta = LOCALES_META[loc];
             const isSelected = loc === currentLocale;
-            const targetUrl = getLocalizedPath(currentPath, loc);
+            const targetUrl = getLocalizedPath(activePath || currentPath, loc);
 
             return (
               <a

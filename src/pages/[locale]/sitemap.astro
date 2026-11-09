@@ -34,13 +34,16 @@ const blogPosts = await getCollection('blog');
             <li><a href={getLocalizedPath('/', locale)} class="text-indigo-600 dark:text-indigo-400 hover:underline">{t(locale, 'site.title')}</a></li>
             <li><a href={getLocalizedPath('/about-us/', locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">{t(locale, 'footer.about_us')}</a></li>
             <li><a href={getLocalizedPath('/contact-us/', locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">{t(locale, 'footer.contact_support')}</a></li>
+            <li><a href={getLocalizedPath('/privacy/', locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">{t(locale, 'footer.privacy')}</a></li>
+            <li><a href={getLocalizedPath('/terms/', locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">{t(locale, 'footer.terms')}</a></li>
           </ul>
         </div>
         <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-2 hover-gradient-card">
           <h2 class="font-bold text-zinc-900 dark:text-zinc-100">{t(locale, 'footer.math_guides')}</h2>
           <ul class="space-y-1.5 text-xs">
+            <li><a href={getLocalizedPath('/blog/', locale)} class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">{t(locale, 'nav.blog')}</a></li>
             {blogPosts.map(p => (
-              <li><a href={`/blog/${p.id}/`} class="text-zinc-600 dark:text-zinc-300 hover:underline">{p.data.title}</a></li>
+              <li><a href={getLocalizedPath(`/blog/${p.id}/`, locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">{p.data.title}</a></li>
             ))}
           </ul>
         </div>
