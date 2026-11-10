@@ -11,36 +11,55 @@ interface Props {
 
 const { locale = 'en', currentPath = '/' } = Astro.props;
 
+// Icon keys for each nav item (rendered as emoji/text shorthand in nav-item-icon divs)
 const toolsItems = [
   {
     label: t(locale, 'nav.tool_standard'),
     href: getLocalizedPath('/', locale),
-    badge: 'a² + b² = c²',
+    badge: 'a²+b²',
+    icon: '△',
+    iconClass: 'nav-icon-indigo',
+    desc: 'Solve hypotenuse or any leg',
   },
   {
     label: t(locale, 'nav.tool_radical'),
     href: getLocalizedPath('/tools/exact-radical-solver/', locale),
     badge: 'k√m',
+    icon: '√',
+    iconClass: 'nav-icon-violet',
+    desc: 'Exact radical simplification',
   },
   {
     label: t(locale, 'nav.tool_triples'),
     href: getLocalizedPath('/tools/pythagorean-triples/', locale),
     badge: '3·4·5',
+    icon: '#',
+    iconClass: 'nav-icon-amber',
+    desc: 'Integer right triangle finder',
   },
   {
     label: t(locale, 'nav.tool_special'),
     href: getLocalizedPath('/tools/special-right-triangles/', locale),
-    badge: '30°·45°·90°',
+    badge: '30°·45°',
+    icon: '∡',
+    iconClass: 'nav-icon-emerald',
+    desc: '45-45-90 and 30-60-90',
   },
   {
     label: t(locale, 'nav.tool_coordinate'),
     href: getLocalizedPath('/tools/coordinate-distance-solver/', locale),
     badge: 'Δx·Δy',
+    icon: '⊕',
+    iconClass: 'nav-icon-teal',
+    desc: 'Point-to-point distance',
   },
   {
     label: t(locale, 'nav.tool_space3d'),
     href: getLocalizedPath('/tools/3d-pythagoras-solver/', locale),
     badge: 'x²+y²+z²',
+    icon: '∛',
+    iconClass: 'nav-icon-rose',
+    desc: '3D space diagonal & box',
   },
 ];
 
@@ -48,22 +67,34 @@ const guidesItems = [
   {
     label: t(locale, 'nav.guide_missing_leg'),
     href: getLocalizedPath('/guides/find-missing-leg/', locale),
-    badge: '√(c² - b²)',
+    badge: '√(c²-b²)',
+    icon: '↗',
+    iconClass: 'nav-icon-indigo',
+    desc: 'Step-by-step leg solving',
   },
   {
     label: t(locale, 'nav.guide_errors'),
     href: getLocalizedPath('/guides/common-pythagorean-errors/', locale),
     badge: 'Debug',
+    icon: '⚠',
+    iconClass: 'nav-icon-amber',
+    desc: 'Avoid common mistakes',
   },
   {
     label: t(locale, 'nav.guide_visual_proofs'),
     href: getLocalizedPath('/guides/visual-proofs/', locale),
     badge: 'Bhaskara',
+    icon: '◈',
+    iconClass: 'nav-icon-violet',
+    desc: 'Visual geometric proofs',
   },
   {
     label: t(locale, 'nav.guide_euclid'),
     href: getLocalizedPath('/guides/euclids-proof/', locale),
     badge: 'Book I.47',
+    icon: 'Σ',
+    iconClass: 'nav-icon-emerald',
+    desc: "Euclid's windmill proof",
   },
 ];
 
@@ -72,23 +103,32 @@ const calculatorsItems = [
     label: t(locale, 'nav.calc_carpentry'),
     href: getLocalizedPath('/calculators/3-4-5-rule-carpentry/', locale),
     badge: '3-4-5',
+    icon: '⊾',
+    iconClass: 'nav-icon-amber',
+    desc: 'Right angles for builders',
   },
   {
     label: t(locale, 'nav.calc_tv'),
     href: getLocalizedPath('/calculators/tv-screen-dimensions/', locale),
     badge: '16:9',
+    icon: '▭',
+    iconClass: 'nav-icon-teal',
+    desc: 'Screen size from diagonal',
   },
   {
     label: t(locale, 'nav.calc_ladder'),
     href: getLocalizedPath('/calculators/ladder-safety-angle/', locale),
-    badge: 'OSHA 4:1',
+    badge: 'OSHA',
+    icon: '/',
+    iconClass: 'nav-icon-rose',
+    desc: 'Safe ladder placement',
   },
 ];
 
 const directLinks = [
-  { label: t(locale, 'nav.blog'), href: getLocalizedPath('/blog/', locale) },
-  { label: t(locale, 'nav.about'), href: getLocalizedPath('/about-us/', locale) },
-  { label: t(locale, 'nav.contact'), href: getLocalizedPath('/contact-us/', locale) },
+  { label: t(locale, 'nav.blog'), href: getLocalizedPath('/blog/', locale), icon: '✦' },
+  { label: t(locale, 'nav.about'), href: getLocalizedPath('/about-us/', locale), icon: 'ℹ' },
+  { label: t(locale, 'nav.contact'), href: getLocalizedPath('/contact-us/', locale), icon: '✉' },
 ];
 
 const isToolsActive = toolsItems.some((item) => currentPath === item.href);
@@ -96,20 +136,22 @@ const isCalculatorsActive = calculatorsItems.some((item) => currentPath === item
 const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
 ---
 
-<header class="sticky top-0 z-50 w-full glass-nav transition-colors duration-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+<!-- Rainbow accent line is applied via .glass-nav::before in CSS -->
+<header class="sticky top-0 z-50 w-full glass-nav transition-colors duration-200" style="position: sticky;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
     <!-- Brand Logo -->
     <a
       href={getLocalizedPath('/', locale)}
-      class="rounded-xl shrink-0"
+      class="rounded-2xl shrink-0"
       aria-label="Pythagoras Equation Solver Home"
     >
       <Logo />
     </a>
 
-    <!-- Desktop Navigation (Native HTML Popover API + CSS @starting-style) -->
-    <nav class="hidden md:flex items-center gap-1 text-sm font-medium" aria-label="Primary Navigation">
-      <!-- Tools & Solvers Popover Dropdown -->
+    <!-- Desktop Navigation (Native HTML Popover API) -->
+    <nav class="hidden md:flex items-center gap-0.5 text-sm font-medium flex-1 justify-center" aria-label="Primary Navigation">
+
+      <!-- Tools & Solvers Dropdown -->
       <div class="relative nav-dropdown" data-nav-popover-group>
         <button
           type="button"
@@ -119,21 +161,16 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
           aria-expanded="false"
           aria-haspopup="true"
           aria-controls="nav-tools-menu"
-          class={`anchor-nav-tools inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all duration-150 cursor-pointer ${
+          class={`anchor-nav-tools inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl transition-all duration-150 cursor-pointer text-[0.8rem] font-semibold ${
             isToolsActive
-              ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/40 font-semibold'
-              : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/70'
+              ? 'text-indigo-700 dark:text-indigo-300 bg-indigo-50/90 dark:bg-indigo-950/50'
+              : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60'
           }`}
         >
+          <span class="text-indigo-500 dark:text-indigo-400 text-xs font-black">∑</span>
           <span>{t(locale, 'nav.tools_menu')}</span>
-          <svg
-            class="w-3.5 h-3.5 text-zinc-400 transition-transform duration-150 nav-chevron"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          <svg class="w-3 h-3 text-zinc-400 transition-transform duration-200 nav-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
 
@@ -142,22 +179,29 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
           popover="auto"
           role="menu"
           aria-labelledby="nav-tools-btn"
-          class="nav-popover w-72 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-200/90 dark:border-zinc-800 shadow-2xl backdrop-blur-xl py-2 z-50"
+          class="nav-popover nav-dropdown-panel w-80 py-2 z-50"
         >
+          <div class="px-3 pt-1 pb-2 border-b border-zinc-100 dark:border-zinc-800 mb-1">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Tools & Solvers</p>
+          </div>
           {toolsItems.map((item) => {
             const active = currentPath === item.href;
             return (
               <a
                 href={item.href}
                 role="menuitem"
-                class={`flex items-center justify-between gap-3 px-4 py-2.5 text-xs transition-colors rounded-lg mx-1 ${
+                class={`flex items-center gap-3 px-3 py-2.5 mx-1 rounded-xl transition-all duration-150 group ${
                   active
-                    ? 'bg-indigo-50/80 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-bold'
-                    : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/80'
+                    ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300'
+                    : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/70'
                 }`}
               >
-                <span class="font-medium">{item.label}</span>
-                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">
+                <span class={`nav-item-icon ${item.iconClass} text-sm`}>{item.icon}</span>
+                <span class="flex-1 min-w-0">
+                  <span class="block text-xs font-semibold leading-tight truncate">{item.label}</span>
+                  <span class="block text-[10px] text-zinc-400 dark:text-zinc-500 mt-0.5 truncate">{item.desc}</span>
+                </span>
+                <span class="font-mono text-[9px] px-1.5 py-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0 hidden group-hover:inline-block">
                   {item.badge}
                 </span>
               </a>
@@ -166,7 +210,7 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
         </div>
       </div>
 
-      <!-- Calculators Popover Dropdown -->
+      <!-- Calculators Dropdown -->
       <div class="relative nav-dropdown" data-nav-popover-group>
         <button
           type="button"
@@ -176,21 +220,16 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
           aria-expanded="false"
           aria-haspopup="true"
           aria-controls="nav-calculators-menu"
-          class={`anchor-nav-calculators inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all duration-150 cursor-pointer ${
+          class={`anchor-nav-calculators inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl transition-all duration-150 cursor-pointer text-[0.8rem] font-semibold ${
             isCalculatorsActive
-              ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/40 font-semibold'
-              : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/70'
+              ? 'text-amber-700 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-950/50'
+              : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60'
           }`}
         >
+          <span class="text-amber-500 dark:text-amber-400 text-xs font-black">⊾</span>
           <span>{t(locale, 'nav.calculators_menu')}</span>
-          <svg
-            class="w-3.5 h-3.5 text-zinc-400 transition-transform duration-150 nav-chevron"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          <svg class="w-3 h-3 text-zinc-400 transition-transform duration-200 nav-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
 
@@ -199,23 +238,27 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
           popover="auto"
           role="menu"
           aria-labelledby="nav-calculators-btn"
-          class="nav-popover w-72 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-200/90 dark:border-zinc-800 shadow-2xl backdrop-blur-xl py-2 z-50"
+          class="nav-popover nav-dropdown-panel w-80 py-2 z-50"
         >
+          <div class="px-3 pt-1 pb-2 border-b border-zinc-100 dark:border-zinc-800 mb-1">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Real-World Calculators</p>
+          </div>
           {calculatorsItems.map((item) => {
             const active = currentPath === item.href;
             return (
               <a
                 href={item.href}
                 role="menuitem"
-                class={`flex items-center justify-between gap-3 px-4 py-2.5 text-xs transition-colors rounded-lg mx-1 ${
+                class={`flex items-center gap-3 px-3 py-2.5 mx-1 rounded-xl transition-all duration-150 group ${
                   active
-                    ? 'bg-indigo-50/80 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-bold'
-                    : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/80'
+                    ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
+                    : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/70'
                 }`}
               >
-                <span class="font-medium">{item.label}</span>
-                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">
-                  {item.badge}
+                <span class={`nav-item-icon ${item.iconClass} text-sm`}>{item.icon}</span>
+                <span class="flex-1 min-w-0">
+                  <span class="block text-xs font-semibold leading-tight truncate">{item.label}</span>
+                  <span class="block text-[10px] text-zinc-400 dark:text-zinc-500 mt-0.5 truncate">{item.desc}</span>
                 </span>
               </a>
             );
@@ -223,7 +266,7 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
         </div>
       </div>
 
-      <!-- Guides Popover Dropdown -->
+      <!-- Guides Dropdown -->
       <div class="relative nav-dropdown" data-nav-popover-group>
         <button
           type="button"
@@ -233,21 +276,16 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
           aria-expanded="false"
           aria-haspopup="true"
           aria-controls="nav-guides-menu"
-          class={`anchor-nav-guides inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all duration-150 cursor-pointer ${
+          class={`anchor-nav-guides inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl transition-all duration-150 cursor-pointer text-[0.8rem] font-semibold ${
             isGuidesActive
-              ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/40 font-semibold'
-              : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/70'
+              ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50/90 dark:bg-emerald-950/50'
+              : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60'
           }`}
         >
+          <span class="text-emerald-500 dark:text-emerald-400 text-xs font-black">◈</span>
           <span>{t(locale, 'nav.guides_menu')}</span>
-          <svg
-            class="w-3.5 h-3.5 text-zinc-400 transition-transform duration-150 nav-chevron"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          <svg class="w-3 h-3 text-zinc-400 transition-transform duration-200 nav-chevron" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
 
@@ -256,23 +294,27 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
           popover="auto"
           role="menu"
           aria-labelledby="nav-guides-btn"
-          class="nav-popover w-72 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-200/90 dark:border-zinc-800 shadow-2xl backdrop-blur-xl py-2 z-50"
+          class="nav-popover nav-dropdown-panel w-80 py-2 z-50"
         >
+          <div class="px-3 pt-1 pb-2 border-b border-zinc-100 dark:border-zinc-800 mb-1">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Learning Guides</p>
+          </div>
           {guidesItems.map((item) => {
             const active = currentPath === item.href;
             return (
               <a
                 href={item.href}
                 role="menuitem"
-                class={`flex items-center justify-between gap-3 px-4 py-2.5 text-xs transition-colors rounded-lg mx-1 ${
+                class={`flex items-center gap-3 px-3 py-2.5 mx-1 rounded-xl transition-all duration-150 group ${
                   active
-                    ? 'bg-indigo-50/80 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-bold'
-                    : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/80'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                    : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/70'
                 }`}
               >
-                <span class="font-medium">{item.label}</span>
-                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">
-                  {item.badge}
+                <span class={`nav-item-icon ${item.iconClass} text-sm`}>{item.icon}</span>
+                <span class="flex-1 min-w-0">
+                  <span class="block text-xs font-semibold leading-tight truncate">{item.label}</span>
+                  <span class="block text-[10px] text-zinc-400 dark:text-zinc-500 mt-0.5 truncate">{item.desc}</span>
                 </span>
               </a>
             );
@@ -286,10 +328,10 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
         return (
           <a
             href={item.href}
-            class={`px-3 py-1.5 rounded-xl transition-all duration-150 ${
+            class={`px-3.5 py-2 rounded-xl transition-all duration-150 text-[0.8rem] font-semibold ${
               isActive
-                ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/40 font-semibold'
-                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/70'
+                ? 'text-indigo-700 dark:text-indigo-300 bg-indigo-50/90 dark:bg-indigo-950/50'
+                : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60'
             }`}
           >
             {item.label}
@@ -303,7 +345,7 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
       <LanguageSwitcher client:load currentLocale={locale} currentPath={currentPath} />
       <ThemeToggle client:load />
 
-      <!-- Mobile Popover Trigger -->
+      <!-- Mobile Menu Trigger -->
       <button
         type="button"
         id="mobile-menu-btn"
@@ -311,79 +353,178 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
         popovertargetaction="toggle"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        class="md:hidden p-2 rounded-xl text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+        class="md:hidden p-2.5 rounded-xl text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
         aria-label="Toggle navigation menu"
       >
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <!-- Hamburger icon -->
+        <svg id="menu-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <!-- Close icon (shown when open) -->
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
     </div>
   </div>
 
-  <!-- Mobile Drawer Popover (Native HTML Popover API with Zero CLS) -->
+  <!-- Mobile Full-Screen Drawer (Native HTML Popover) -->
   <div
     id="mobile-menu"
     popover="auto"
-    class="mobile-nav-popover md:hidden px-4 pt-3 pb-6 border-t border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl shadow-2xl space-y-4 max-h-[80vh] overflow-y-auto z-40"
+    class="mobile-nav-popover md:hidden border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white/98 dark:bg-zinc-950/98 backdrop-blur-2xl shadow-2xl max-h-[85vh] overflow-y-auto z-40"
   >
-    <div class="space-y-1">
-      <div class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-        {t(locale, 'nav.tools_menu')}
-      </div>
-      {toolsItems.map((item) => (
-        <a
-          href={item.href}
-          class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-        >
-          <span>{item.label}</span>
-          <span class="font-mono text-[10px] text-zinc-400">{item.badge}</span>
-        </a>
-      ))}
+    <!-- Drawer header -->
+    <div class="px-4 pt-4 pb-3 flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800">
+      <span class="text-xs font-bold uppercase tracking-widest text-zinc-400">Navigation</span>
+      <span class="text-[10px] text-zinc-300 dark:text-zinc-600 font-mono">a² + b² = c²</span>
     </div>
 
-    <div class="space-y-1 pt-2 border-t border-zinc-200/60 dark:border-zinc-800/60">
-      <div class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-        {t(locale, 'nav.calculators_menu')}
+    <!-- Tools Section -->
+    <div class="px-3 pt-3 pb-2">
+      <div class="flex items-center gap-2 px-1 mb-2">
+        <span class="text-indigo-500 font-black text-sm">∑</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">{t(locale, 'nav.tools_menu')}</span>
       </div>
-      {calculatorsItems.map((item) => (
-        <a
-          href={item.href}
-          class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-        >
-          <span>{item.label}</span>
-          <span class="font-mono text-[10px] text-zinc-400">{item.badge}</span>
-        </a>
-      ))}
+      <div class="grid grid-cols-2 gap-1.5">
+        {toolsItems.map((item) => (
+          <a
+            href={item.href}
+            class="flex items-center gap-2.5 px-3 py-3 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors min-h-[52px]"
+          >
+            <span class={`nav-item-icon ${item.iconClass} text-xs shrink-0`}>{item.icon}</span>
+            <span class="text-xs font-semibold leading-tight line-clamp-2">{item.label}</span>
+          </a>
+        ))}
+      </div>
     </div>
 
-    <div class="space-y-1 pt-2 border-t border-zinc-200/60 dark:border-zinc-800/60">
-      <div class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-        {t(locale, 'nav.guides_menu')}
+    <!-- Calculators Section -->
+    <div class="px-3 pt-1 pb-2 border-t border-zinc-100 dark:border-zinc-800">
+      <div class="flex items-center gap-2 px-1 mb-2 mt-2">
+        <span class="text-amber-500 font-black text-sm">⊾</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">{t(locale, 'nav.calculators_menu')}</span>
       </div>
-      {guidesItems.map((item) => (
-        <a
-          href={item.href}
-          class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-        >
-          <span>{item.label}</span>
-          <span class="font-mono text-[10px] text-zinc-400">{item.badge}</span>
-        </a>
-      ))}
+      <div class="grid grid-cols-2 gap-1.5">
+        {calculatorsItems.map((item) => (
+          <a
+            href={item.href}
+            class="flex items-center gap-2.5 px-3 py-3 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:text-amber-700 dark:hover:text-amber-300 transition-colors min-h-[52px]"
+          >
+            <span class={`nav-item-icon ${item.iconClass} text-xs shrink-0`}>{item.icon}</span>
+            <span class="text-xs font-semibold leading-tight line-clamp-2">{item.label}</span>
+          </a>
+        ))}
+      </div>
     </div>
 
-    <div class="space-y-1 pt-2 border-t border-zinc-200/60 dark:border-zinc-800/60">
-      {directLinks.map((item) => (
-        <a
-          href={item.href}
-          class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-        >
-          {item.label}
-        </a>
-      ))}
+    <!-- Guides Section -->
+    <div class="px-3 pt-1 pb-2 border-t border-zinc-100 dark:border-zinc-800">
+      <div class="flex items-center gap-2 px-1 mb-2 mt-2">
+        <span class="text-emerald-500 font-black text-sm">◈</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">{t(locale, 'nav.guides_menu')}</span>
+      </div>
+      <div class="grid grid-cols-2 gap-1.5">
+        {guidesItems.map((item) => (
+          <a
+            href={item.href}
+            class="flex items-center gap-2.5 px-3 py-3 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors min-h-[52px]"
+          >
+            <span class={`nav-item-icon ${item.iconClass} text-xs shrink-0`}>{item.icon}</span>
+            <span class="text-xs font-semibold leading-tight line-clamp-2">{item.label}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Direct Links -->
+    <div class="px-3 pt-1 pb-4 border-t border-zinc-100 dark:border-zinc-800">
+      <div class="flex gap-2 mt-3">
+        {directLinks.map((item) => (
+          <a
+            href={item.href}
+            class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-900 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors min-h-[44px]"
+          >
+            <span>{item.icon}</span>
+            <span>{item.label}</span>
+          </a>
+        ))}
+      </div>
     </div>
   </div>
 </header>
+
+<!-- Mobile Bottom Quick-Launch Bar (thumb-friendly, only on small screens) -->
+<div class="mobile-quick-bar md:hidden" aria-label="Quick navigation" role="navigation">
+  <div class="flex items-stretch h-14 px-2 gap-1">
+    <!-- Main Solver -->
+    <a
+      href={getLocalizedPath('/', locale)}
+      class={`flex flex-col items-center justify-center flex-1 gap-0.5 rounded-xl mx-0.5 my-1.5 text-[10px] font-bold transition-colors min-h-0 ${
+        currentPath === getLocalizedPath('/', locale)
+          ? 'bg-indigo-600 text-white shadow-md'
+          : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-800 dark:hover:text-zinc-200'
+      }`}
+      aria-label="Main Solver"
+    >
+      <span class="text-base leading-none">△</span>
+      <span>Solver</span>
+    </a>
+    <!-- Tools -->
+    <a
+      href={getLocalizedPath('/tools/exact-radical-solver/', locale)}
+      class={`flex flex-col items-center justify-center flex-1 gap-0.5 rounded-xl mx-0.5 my-1.5 text-[10px] font-bold transition-colors min-h-0 ${
+        isToolsActive && currentPath !== getLocalizedPath('/', locale)
+          ? 'bg-indigo-600 text-white shadow-md'
+          : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-800 dark:hover:text-zinc-200'
+      }`}
+      aria-label="Tools"
+    >
+      <span class="text-base leading-none">√</span>
+      <span>Tools</span>
+    </a>
+    <!-- Guides -->
+    <a
+      href={getLocalizedPath('/guides/find-missing-leg/', locale)}
+      class={`flex flex-col items-center justify-center flex-1 gap-0.5 rounded-xl mx-0.5 my-1.5 text-[10px] font-bold transition-colors min-h-0 ${
+        isGuidesActive
+          ? 'bg-emerald-600 text-white shadow-md'
+          : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-800 dark:hover:text-zinc-200'
+      }`}
+      aria-label="Guides"
+    >
+      <span class="text-base leading-none">◈</span>
+      <span>Guides</span>
+    </a>
+    <!-- Blog -->
+    <a
+      href={getLocalizedPath('/blog/', locale)}
+      class={`flex flex-col items-center justify-center flex-1 gap-0.5 rounded-xl mx-0.5 my-1.5 text-[10px] font-bold transition-colors min-h-0 ${
+        currentPath === getLocalizedPath('/blog/', locale)
+          ? 'bg-violet-600 text-white shadow-md'
+          : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-800 dark:hover:text-zinc-200'
+      }`}
+      aria-label="Blog"
+    >
+      <span class="text-base leading-none">✦</span>
+      <span>Blog</span>
+    </a>
+    <!-- Menu -->
+    <button
+      type="button"
+      id="mobile-menu-btn-bar"
+      popovertarget="mobile-menu"
+      popovertargetaction="toggle"
+      class="flex flex-col items-center justify-center flex-1 gap-0.5 rounded-xl mx-0.5 my-1.5 text-[10px] font-bold text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors cursor-pointer"
+      aria-label="All navigation"
+    >
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <span>More</span>
+    </button>
+  </div>
+</div>
 
 <script>
   const supportsPopover = 'popover' in HTMLElement.prototype;
@@ -398,6 +539,7 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
     ['nav-calculators-btn', 'nav-calculators-menu', true],
     ['nav-guides-btn', 'nav-guides-menu', true],
     ['mobile-menu-btn', 'mobile-menu', false],
+    ['mobile-menu-btn-bar', 'mobile-menu', false],
   ];
 
   pairs.forEach(([triggerId, menuId, anchorToTrigger]) => {
@@ -417,7 +559,7 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
             menu.style.left = 'auto';
             menu.style.right = `${Math.max(8, Math.round(window.innerWidth - rect.right))}px`;
           } else {
-            const maxLeft = Math.max(8, window.innerWidth - 296);
+            const maxLeft = Math.max(8, window.innerWidth - 320);
             menu.style.left = `${Math.min(Math.round(rect.left), maxLeft)}px`;
             menu.style.right = 'auto';
           }
@@ -428,9 +570,16 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
         const isOpen = (event as ToggleEvent).newState === 'open';
         trigger.setAttribute('aria-expanded', String(isOpen));
         chevron?.classList.toggle('rotate-180', isOpen);
+
+        // Toggle hamburger/close icon on mobile-menu-btn
+        if (triggerId === 'mobile-menu-btn' || triggerId === 'mobile-menu-btn-bar') {
+          const openIcon = document.getElementById('menu-icon-open');
+          const closeIcon = document.getElementById('menu-icon-close');
+          if (openIcon) openIcon.classList.toggle('hidden', isOpen);
+          if (closeIcon) closeIcon.classList.toggle('hidden', !isOpen);
+        }
       });
     } else {
-      // Progressive enhancement fallback for pre-Popover engines
       trigger.addEventListener('click', () => {
         const isOpen = menu.classList.toggle('is-open');
         trigger.setAttribute('aria-expanded', String(isOpen));

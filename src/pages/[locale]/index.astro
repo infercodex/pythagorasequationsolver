@@ -60,36 +60,36 @@ const faqItems = [
 >
   <!-- Hero Section -->
   <section class="relative pt-12 pb-10 sm:pt-16 sm:pb-14 px-4 sm:px-6 lg:px-8 text-center max-w-5xl mx-auto">
-    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200/80 dark:border-zinc-700/80 text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-6 shadow-sm">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-zinc-800/80 border border-indigo-200/60 dark:border-indigo-900/40 text-xs font-semibold text-zinc-700 dark:text-zinc-200 mb-6 shadow-sm backdrop-blur-md">
       <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
-      <span>{t(locale, 'hero.badge')}</span>
+      <span class="font-display font-medium">{t(locale, 'hero.badge')}</span>
       <span class="text-zinc-300 dark:text-zinc-600">•</span>
-      <span class="math-tex text-indigo-600 dark:text-indigo-400 font-mono" aria-label="a squared plus b squared equals c squared">a² + b² = c²</span>
+      <span class="math-tex text-indigo-600 dark:text-indigo-400 font-mono font-bold" aria-label="a squared plus b squared equals c squared">a² + b² = c²</span>
     </div>
 
-    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-zinc-900 dark:text-white leading-[1.15] mb-6">
+    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] mb-6 font-display hero-gradient-text">
       {t(locale, 'hero.title')}
     </h1>
 
-    <p class="text-base sm:text-xl text-zinc-600 dark:text-zinc-300 max-w-3xl mx-auto leading-relaxed mb-8">
+    <p class="text-base sm:text-lg lg:text-xl text-zinc-600 dark:text-zinc-300 max-w-3xl mx-auto leading-relaxed mb-8 font-normal">
       {t(locale, 'hero.subtitle')}
     </p>
 
-    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
-      <span class="flex items-center gap-1.5">
-        <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+    <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs sm:text-sm font-semibold mb-6">
+      <span class="pill-emerald py-1 px-3">
+        <CheckCircle2 className="w-3.5 h-3.5" />
         <span>{t(locale, 'hero.feature_svg')}</span>
       </span>
-      <span class="flex items-center gap-1.5">
-        <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+      <span class="pill-indigo py-1 px-3">
+        <CheckCircle2 className="w-3.5 h-3.5" />
         <span>{t(locale, 'hero.feature_radical')}</span>
       </span>
-      <span class="flex items-center gap-1.5">
-        <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+      <span class="pill-amber py-1 px-3">
+        <CheckCircle2 className="w-3.5 h-3.5" />
         <span>{t(locale, 'hero.feature_triples')}</span>
       </span>
-      <span class="flex items-center gap-1.5">
-        <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+      <span class="pill-violet py-1 px-3">
+        <CheckCircle2 className="w-3.5 h-3.5" />
         <span>{t(locale, 'hero.feature_3d')}</span>
       </span>
     </div>
@@ -135,8 +135,8 @@ const faqItems = [
         </h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <!-- Solve for c -->
-          <div class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-amber-200/80 dark:border-amber-900/50 shadow-sm hover-gradient-card">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 block mb-2">
+          <div class="p-5 student-card border-amber-200/80 dark:border-amber-900/50 shadow-sm">
+            <span class="pill-amber mb-2">
               {t(locale, 'guide.solve_c')}
             </span>
             <div class="math-tex font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2" aria-label="c equals square root of a squared plus b squared">
@@ -148,8 +148,8 @@ const faqItems = [
           </div>
 
           <!-- Solve for a -->
-          <div class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-indigo-200/80 dark:border-indigo-900/50 shadow-sm hover-gradient-card">
-            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-2">
+          <div class="p-5 student-card border-indigo-200/80 dark:border-indigo-900/50 shadow-sm">
+            <span class="pill-indigo mb-2">
               {t(locale, 'guide.solve_a')}
             </span>
             <div class="math-tex font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2" aria-label="a equals square root of c squared minus b squared">
@@ -161,8 +161,8 @@ const faqItems = [
           </div>
 
           <!-- Solve for b -->
-          <div class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-emerald-200/80 dark:border-emerald-900/50 shadow-sm hover-gradient-card">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block mb-2">
+          <div class="p-5 student-card border-emerald-200/80 dark:border-emerald-900/50 shadow-sm">
+            <span class="pill-emerald mb-2">
               {t(locale, 'guide.solve_b')}
             </span>
             <div class="math-tex font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2" aria-label="b equals square root of c squared minus a squared">

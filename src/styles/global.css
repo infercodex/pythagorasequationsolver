@@ -1,100 +1,179 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap');
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
     /* sRGB Fallbacks */
-    --bg-primary: #ffffff;
-    --surface-glass: rgba(255, 255, 255, 0.8);
+    --bg-primary: #fafafa;
+    --surface-glass: rgba(255, 255, 255, 0.85);
     --text-primary: #09090b;
     --text-muted: #52525b;
     --border-subtle: rgba(228, 228, 231, 0.85);
-    --accent-primary: #4f46e5;
+    --accent-primary: #4338ca;
     --accent-secondary: #059669;
-    --focus-ring: #4f46e5;
+    --accent-amber: #d97706;
+    --accent-violet: #7c3aed;
+    --focus-ring: #4338ca;
+    --nav-height: 4rem;
+    --radius-card: 1.25rem;
   }
 
   :root.dark, html.dark, .dark {
-    --bg-primary: #09090b;
-    --surface-glass: rgba(15, 17, 23, 0.8);
+    --bg-primary: #0a0a0f;
+    --surface-glass: rgba(13, 13, 20, 0.85);
     --text-primary: #f4f4f5;
     --text-muted: #a1a1aa;
-    --border-subtle: rgba(39, 39, 42, 0.85);
+    --border-subtle: rgba(39, 39, 50, 0.85);
     --accent-primary: #818cf8;
     --accent-secondary: #34d399;
-    --focus-ring: #60a5fa;
+    --accent-amber: #fbbf24;
+    --accent-violet: #a78bfa;
+    --focus-ring: #818cf8;
   }
 
   @supports (color: oklch(0 0 0)) {
     :root {
-      --bg-primary: oklch(0.996 0.002 260);
-      --surface-glass: oklch(0.99 0.004 260 / 0.8);
+      --bg-primary: oklch(0.994 0.003 260);
+      --surface-glass: oklch(0.99 0.004 260 / 0.85);
       --text-primary: oklch(0.145 0.012 265);
       --text-muted: oklch(0.45 0.02 260);
       --border-subtle: oklch(0.91 0.01 260 / 0.85);
-      --accent-primary: oklch(0.55 0.22 250);
+      --accent-primary: oklch(0.52 0.26 265);
       --accent-secondary: oklch(0.56 0.16 158);
-      --focus-ring: oklch(0.55 0.22 250);
+      --accent-amber: oklch(0.65 0.18 65);
+      --accent-violet: oklch(0.52 0.26 290);
+      --focus-ring: oklch(0.52 0.26 265);
     }
 
     :root.dark, html.dark, .dark {
-      --bg-primary: oklch(0.13 0.015 265);
-      --surface-glass: oklch(0.17 0.018 265 / 0.8);
+      --bg-primary: oklch(0.11 0.018 268);
+      --surface-glass: oklch(0.15 0.022 265 / 0.85);
       --text-primary: oklch(0.96 0.006 260);
       --text-muted: oklch(0.74 0.015 260);
-      --border-subtle: oklch(0.27 0.015 265 / 0.85);
-      --accent-primary: oklch(0.72 0.18 255);
+      --border-subtle: oklch(0.25 0.018 265 / 0.85);
+      --accent-primary: oklch(0.73 0.19 255);
       --accent-secondary: oklch(0.75 0.16 158);
-      --focus-ring: oklch(0.68 0.2 250);
+      --accent-amber: oklch(0.82 0.17 65);
+      --accent-violet: oklch(0.73 0.19 290);
+      --focus-ring: oklch(0.73 0.19 255);
     }
   }
 
   /* WCAG 2.2 AA High-Contrast Focus Indicator */
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2px solid #4f46e5;
-    outline: 2px solid oklch(0.55 0.22 250);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
+    border-radius: 4px;
   }
 
   html {
     color-scheme: light;
     scroll-behavior: smooth;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
 
   html.dark, .dark {
     color-scheme: dark;
   }
 
+  /* Richer animated body background */
   body {
     background-color: var(--bg-primary);
     background-image:
-      radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.12) 0px, transparent 45%),
-      radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.12) 0px, transparent 45%),
-      radial-gradient(circle at 50% 55%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
-      radial-gradient(circle at 20% 85%, rgba(14, 165, 233, 0.1) 0px, transparent 45%),
-      radial-gradient(circle at 80% 90%, rgba(99, 102, 241, 0.1) 0px, transparent 45%);
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(99, 102, 241, 0.14) 0px, transparent 55%),
+      radial-gradient(ellipse 60% 50% at 90% 5%, rgba(124, 58, 237, 0.12) 0px, transparent 50%),
+      radial-gradient(ellipse 50% 70% at 50% 60%, rgba(16, 185, 129, 0.07) 0px, transparent 55%),
+      radial-gradient(ellipse 40% 40% at 15% 90%, rgba(14, 165, 233, 0.09) 0px, transparent 45%),
+      radial-gradient(ellipse 50% 40% at 85% 85%, rgba(217, 119, 6, 0.06) 0px, transparent 45%);
     background-attachment: fixed;
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Bottom padding for mobile quick-bar */
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
   .dark body, html.dark body {
-    background-color: #09090b;
+    background-color: #0a0a0f;
     color: #f4f4f5;
     background-image:
-      radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.22) 0px, transparent 45%),
-      radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.18) 0px, transparent 45%),
-      radial-gradient(circle at 50% 55%, rgba(16, 185, 129, 0.12) 0px, transparent 50%),
-      radial-gradient(circle at 20% 85%, rgba(14, 165, 233, 0.15) 0px, transparent 45%),
-      radial-gradient(circle at 80% 90%, rgba(99, 102, 241, 0.18) 0px, transparent 45%);
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(99, 102, 241, 0.26) 0px, transparent 55%),
+      radial-gradient(ellipse 60% 50% at 90% 5%, rgba(124, 58, 237, 0.22) 0px, transparent 50%),
+      radial-gradient(ellipse 50% 70% at 50% 60%, rgba(16, 185, 129, 0.12) 0px, transparent 55%),
+      radial-gradient(ellipse 40% 40% at 15% 90%, rgba(14, 165, 233, 0.16) 0px, transparent 45%),
+      radial-gradient(ellipse 50% 40% at 85% 85%, rgba(217, 119, 6, 0.08) 0px, transparent 45%);
     background-attachment: fixed;
+  }
+
+  /* Better text selection */
+  ::selection {
+    background: rgba(99, 102, 241, 0.25);
+    color: inherit;
   }
 }
 
-/* Apple-style frosted glassmorphism utility classes */
+/* ============================================================
+   TYPOGRAPHY — Poppins for display headings
+   ============================================================ */
+.font-display {
+  font-family: "Poppins", "Inter", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h1, h2 {
+  font-family: "Poppins", "Inter", system-ui, sans-serif;
+}
+
+/* ============================================================
+   HERO GRADIENT TEXT — animated shimmer for main headline
+   ============================================================ */
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero-gradient-text {
+  background: linear-gradient(
+    135deg,
+    #4338ca 0%,
+    #6366f1 20%,
+    #8b5cf6 40%,
+    #d97706 60%,
+    #6366f1 80%,
+    #4338ca 100%
+  );
+  background-size: 300% 300%;
+  animation: gradient-shift 6s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.dark .hero-gradient-text {
+  background: linear-gradient(
+    135deg,
+    #818cf8 0%,
+    #a78bfa 25%,
+    #c084fc 45%,
+    #fbbf24 65%,
+    #a78bfa 80%,
+    #818cf8 100%
+  );
+  background-size: 300% 300%;
+  animation: gradient-shift 6s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============================================================
+   GLASSMORPHISM PANELS
+   ============================================================ */
 .glass-panel {
   background: var(--surface-glass);
   backdrop-filter: blur(24px);
@@ -107,6 +186,216 @@
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border: 1px solid var(--border-subtle);
+}
+
+/* ============================================================
+   STUDENT CARDS — warmer, more inviting than plain white
+   ============================================================ */
+.student-card {
+  background: white;
+  border: 1px solid rgba(228, 228, 231, 0.9);
+  border-radius: var(--radius-card);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.18s ease;
+}
+
+.student-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px -12px rgba(99, 102, 241, 0.16),
+              0 4px 16px -4px rgba(0, 0, 0, 0.06);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.dark .student-card {
+  background: rgba(23, 23, 35, 0.9);
+  border-color: rgba(50, 50, 72, 0.9);
+}
+
+.dark .student-card:hover {
+  box-shadow: 0 16px 40px -12px rgba(99, 102, 241, 0.3),
+              0 4px 16px -4px rgba(0, 0, 0, 0.5);
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+/* ============================================================
+   PILL BADGES — colorful topic category chips
+   ============================================================ */
+.pill-indigo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(99, 102, 241, 0.1);
+  color: #4338ca;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+.dark .pill-indigo {
+  background: rgba(99, 102, 241, 0.18);
+  color: #a5b4fc;
+  border-color: rgba(99, 102, 241, 0.3);
+}
+.pill-amber {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(217, 119, 6, 0.1);
+  color: #b45309;
+  border: 1px solid rgba(217, 119, 6, 0.2);
+}
+.dark .pill-amber {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.25);
+}
+.pill-emerald {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(16, 185, 129, 0.1);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+.dark .pill-emerald {
+  background: rgba(52, 211, 153, 0.14);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.25);
+}
+.pill-violet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(124, 58, 237, 0.1);
+  color: #6d28d9;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+}
+.dark .pill-violet {
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+  border-color: rgba(167, 139, 250, 0.28);
+}
+
+/* ============================================================
+   PRIMARY BUTTON — vivid gradient with animated shine
+   ============================================================ */
+@keyframes shine-sweep {
+  from { transform: translateX(-100%) skewX(-18deg); }
+  to   { transform: translateX(300%) skewX(-18deg); }
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.875rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: white;
+  background: linear-gradient(135deg, #4338ca, #6366f1 50%, #7c3aed);
+  box-shadow: 0 4px 16px -4px rgba(99, 102, 241, 0.5),
+              0 1px 3px rgba(0,0,0,0.12);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: translateX(-100%) skewX(-18deg);
+  transition: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -6px rgba(99, 102, 241, 0.6),
+              0 2px 6px rgba(0,0,0,0.14);
+}
+
+.btn-primary:hover::after {
+  animation: shine-sweep 0.5s ease forwards;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.875rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #4338ca;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1.5px solid rgba(99, 102, 241, 0.25);
+  transition: all 0.18s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-secondary:hover {
+  background: rgba(99, 102, 241, 0.14);
+  border-color: rgba(99, 102, 241, 0.4);
+  transform: translateY(-1px);
+}
+.dark .btn-secondary {
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* ============================================================
+   ANIMATED UNDERLINE LINKS
+   ============================================================ */
+.link-animated {
+  position: relative;
+  text-decoration: none;
+  color: #4338ca;
+}
+.dark .link-animated {
+  color: #a5b4fc;
+}
+.link-animated::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-animated:hover::after {
+  transform: scaleX(1);
 }
 
 /* Native HTML Popover API + CSS @starting-style transitions */
@@ -266,24 +555,113 @@
   min-height: 84px;
 }
 
+/* ============================================================
+   NAVBAR — Enhanced glassmorphism with colored accent line
+   ============================================================ */
 .glass-nav {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(228, 228, 231, 0.7);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border-bottom: 1px solid rgba(228, 228, 231, 0.6);
+  box-shadow: 0 1px 20px -6px rgba(99, 102, 241, 0.08);
 }
 
 .dark .glass-nav {
-  background: rgba(9, 9, 11, 0.82);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(39, 39, 42, 0.7);
+  background: rgba(10, 10, 15, 0.9);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  border-bottom: 1px solid rgba(40, 40, 60, 0.7);
+  box-shadow: 0 1px 20px -6px rgba(0, 0, 0, 0.3);
 }
 
-/* Subtle Gradient Hover Effects (Task 2) */
+/* Rainbow accent line at top of nav */
+.glass-nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, #4338ca, #6366f1, #8b5cf6, #d97706, #6366f1, #4338ca);
+  background-size: 200% 100%;
+  animation: gradient-shift 5s ease infinite;
+}
+
+/* Nav dropdown menus */
+.nav-dropdown-panel {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(220, 220, 235, 0.9);
+  border-radius: 1rem;
+  box-shadow:
+    0 20px 60px -15px rgba(99, 102, 241, 0.18),
+    0 8px 24px -8px rgba(0,0,0,0.1),
+    0 0 0 1px rgba(99, 102, 241, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.dark .nav-dropdown-panel {
+  background: rgba(16, 16, 26, 0.98);
+  border-color: rgba(50, 50, 80, 0.9);
+  box-shadow:
+    0 20px 60px -15px rgba(0, 0, 0, 0.5),
+    0 8px 24px -8px rgba(0,0,0,0.3);
+}
+
+/* Mobile bottom quick-launch bar */
+.mobile-quick-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border-top: 1px solid rgba(220, 220, 235, 0.8);
+  box-shadow: 0 -4px 24px -8px rgba(99, 102, 241, 0.12);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.dark .mobile-quick-bar {
+  background: rgba(10, 10, 15, 0.95);
+  border-top-color: rgba(40, 40, 60, 0.7);
+  box-shadow: 0 -4px 24px -8px rgba(0,0,0,0.4);
+}
+
+/* Nav item icon badge */
+.nav-item-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  font-family: "Poppins", monospace;
+}
+.nav-icon-indigo { background: rgba(99, 102, 241, 0.12); color: #4338ca; }
+.nav-icon-amber  { background: rgba(217, 119, 6, 0.12); color: #b45309; }
+.nav-icon-emerald { background: rgba(16, 185, 129, 0.12); color: #047857; }
+.nav-icon-violet { background: rgba(124, 58, 237, 0.12); color: #6d28d9; }
+.nav-icon-teal   { background: rgba(20, 184, 166, 0.12); color: #0f766e; }
+.nav-icon-rose   { background: rgba(244, 63, 94, 0.12); color: #be123c; }
+
+.dark .nav-icon-indigo { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; }
+.dark .nav-icon-amber  { background: rgba(251, 191, 36, 0.16); color: #fcd34d; }
+.dark .nav-icon-emerald { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
+.dark .nav-icon-violet { background: rgba(167, 139, 250, 0.2); color: #c4b5fd; }
+.dark .nav-icon-teal   { background: rgba(45, 212, 191, 0.16); color: #5eead4; }
+.dark .nav-icon-rose   { background: rgba(251, 113, 133, 0.16); color: #fda4af; }
+
+/* ============================================================
+   HOVER GRADIENT CARDS — elevated lift for content cards
+   ============================================================ */
 .hover-gradient-card {
   position: relative;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .hover-gradient-card::before {
@@ -302,19 +680,19 @@
 }
 
 .hover-gradient-card:hover::before {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.45), rgba(168, 85, 247, 0.4), rgba(16, 185, 129, 0.45));
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.5), rgba(124, 58, 237, 0.4), rgba(16, 185, 129, 0.45));
 }
 
 .hover-gradient-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px -10px rgba(99, 102, 241, 0.16), 0 4px 16px -2px rgba(0, 0, 0, 0.05);
 }
 
 .dark .hover-gradient-card:hover {
-  box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.25), 0 4px 16px -2px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 40px -10px rgba(99, 102, 241, 0.3), 0 4px 20px -2px rgba(0, 0, 0, 0.5);
 }
 
-/* Button Subtle Gradient Hover */
+/* Button Gradient Hover */
 .btn-gradient-hover {
   position: relative;
   overflow: hidden;
@@ -325,7 +703,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(168, 85, 247, 0.15), rgba(16, 185, 129, 0.15));
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(124, 58, 237, 0.15), rgba(16, 185, 129, 0.15));
   opacity: 0;
   transition: opacity 0.25s ease;
   pointer-events: none;
@@ -335,7 +713,9 @@
   opacity: 1;
 }
 
-/* Custom scrollbar */
+/* ============================================================
+   CUSTOM SCROLLBAR
+   ============================================================ */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -346,25 +726,48 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(161, 161, 170, 0.35);
+  background: rgba(99, 102, 241, 0.25);
   border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(161, 161, 170, 0.6);
+  background: rgba(99, 102, 241, 0.45);
+  background-clip: content-box;
 }
 
-/* Print optimization for math homework & classroom worksheets */
+/* ============================================================
+   MOBILE QUICK BAR — adds bottom padding to avoid overlap
+   ============================================================ */
+@media (max-width: 767px) {
+  /* Offset main content above the bottom quick-bar (56px height + safe area) */
+  body > main, body > div > main {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ============================================================
+   PRINT STYLES — homework & classroom worksheets
+   ============================================================ */
 @media print {
-  header, footer, nav, #mobile-menu, #mobile-menu-btn, .glass-nav, #theme-toggle-btn {
+  header, footer, nav, #mobile-menu, #mobile-menu-btn, .glass-nav,
+  #theme-toggle-btn, .mobile-quick-bar {
     display: none !important;
   }
   body {
     background: #ffffff !important;
     color: #000000 !important;
+    padding-bottom: 0 !important;
   }
-  .hover-gradient-card, .glass-panel {
+  .hover-gradient-card, .glass-panel, .student-card {
     border: 1px solid #d4d4d8 !important;
     box-shadow: none !important;
+    transform: none !important;
+  }
+  .hero-gradient-text {
+    -webkit-text-fill-color: #1e1b4b !important;
+    color: #1e1b4b !important;
+    animation: none !important;
   }
 }

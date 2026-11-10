@@ -8,21 +8,30 @@ const { className = "w-8 h-8", showText = true } = Astro.props;
 ---
 
 <div class="flex items-center gap-2.5 group select-none">
-  <!-- Minimalist Mathematical Apple-Grade Logo Icon -->
+  <!-- Vibrant animated logo icon with triangle + right-angle mark -->
   <div class="relative flex items-center justify-center">
-    <div class="absolute -inset-1 rounded-xl bg-gradient-to-r from-indigo-500/30 to-emerald-500/30 blur-sm opacity-60 group-hover:opacity-100 transition duration-300"></div>
-    <div class="relative w-9 h-9 rounded-xl bg-gradient-to-b from-zinc-900 to-zinc-950 dark:from-zinc-800 dark:to-zinc-950 p-1.5 flex items-center justify-center border border-zinc-700/60 dark:border-zinc-700 shadow-md">
-      <svg viewBox="0 0 32 32" fill="none" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-        <!-- Right angle square marker -->
-        <path d="M 6 20 L 11 20 L 11 25" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Right triangle path -->
-        <polygon points="6,25 26,25 6,7" fill="url(#logoGrad)" fill-opacity="0.25" stroke="currentColor" class="text-zinc-100" stroke-width="2" stroke-linejoin="round"/>
-        <!-- Hypotenuse glowing highlight -->
-        <line x1="6" y1="7" x2="26" y2="25" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Soft glow halo — expands on hover -->
+    <div
+      class="absolute -inset-1.5 rounded-2xl opacity-50 group-hover:opacity-90 transition-opacity duration-400 blur-md"
+      style="background: conic-gradient(from 180deg at 50% 50%, #4338ca, #6366f1, #8b5cf6, #d97706, #6366f1, #4338ca);"
+      aria-hidden="true"
+    ></div>
+    <!-- Icon shell -->
+    <div class="relative w-10 h-10 rounded-2xl flex items-center justify-center shadow-lg border border-white/10"
+         style="background: linear-gradient(145deg, #1e1b4b 0%, #312e81 60%, #1e1b4b 100%);">
+      <svg viewBox="0 0 32 32" fill="none" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Filled triangle -->
+        <polygon points="4,27 28,27 4,5" fill="url(#lg2)" fill-opacity="0.35"/>
+        <!-- Triangle outline -->
+        <polygon points="4,27 28,27 4,5" stroke="url(#lg2)" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+        <!-- Right angle marker -->
+        <path d="M 4 21 L 10 21 L 10 27" stroke="#818cf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Hypotenuse accent -->
+        <line x1="4" y1="5" x2="28" y2="27" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
         <defs>
-          <linearGradient id="logoGrad" x1="6" y1="7" x2="26" y2="25">
-            <stop offset="0%" stop-color="#6366f1"/>
-            <stop offset="100%" stop-color="#10b981"/>
+          <linearGradient id="lg2" x1="4" y1="5" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#818cf8"/>
+            <stop offset="100%" stop-color="#34d399"/>
           </linearGradient>
         </defs>
       </svg>
@@ -30,12 +39,15 @@ const { className = "w-8 h-8", showText = true } = Astro.props;
   </div>
 
   {showText && (
-    <div class="flex flex-col">
-      <span class="text-sm font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors flex items-center gap-1 font-sans">
-        <span>Pythagoras</span>
-        <span class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">²</span>
+    <div class="flex flex-col leading-none">
+      <span
+        class="text-[0.9rem] font-black tracking-tight leading-none transition-colors duration-200"
+        style="font-family: 'Poppins', system-ui, sans-serif;"
+      >
+        <span class="text-zinc-900 dark:text-zinc-50 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition-colors">Pythagoras</span>
+        <sup class="text-indigo-600 dark:text-indigo-400 font-black ml-0.5 text-[0.6rem] align-super">²</sup>
       </span>
-      <span class="text-[10px] uppercase font-bold tracking-widest text-zinc-400 -mt-0.5">
+      <span class="text-[0.6rem] uppercase font-bold tracking-[0.12em] text-zinc-400 dark:text-zinc-500 mt-0.5">
         Equation Solver
       </span>
     </div>
