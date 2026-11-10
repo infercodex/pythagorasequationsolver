@@ -11,31 +11,187 @@ interface Props {
 
 const { locale = 'en', currentPath = '/' } = Astro.props;
 
-const navItems = [
-  { label: t(locale, 'nav.calculator'), href: getLocalizedPath('/', locale) },
-  { label: t(locale, 'nav.proofs'), href: getLocalizedPath('/blog/proofs-of-pythagorean-theorem/', locale) },
-  { label: t(locale, 'nav.triples'), href: getLocalizedPath('/blog/pythagorean-triples-complete-guide/', locale) },
+const toolsItems = [
+  {
+    label: t(locale, 'nav.tool_standard'),
+    href: getLocalizedPath('/', locale),
+    badge: 'a² + b² = c²',
+  },
+  {
+    label: t(locale, 'nav.tool_radical'),
+    href: getLocalizedPath('/tools/exact-radical-solver/', locale),
+    badge: 'k√m',
+  },
+  {
+    label: t(locale, 'nav.tool_triples'),
+    href: getLocalizedPath('/tools/pythagorean-triples/', locale),
+    badge: '3·4·5',
+  },
+  {
+    label: t(locale, 'nav.tool_special'),
+    href: getLocalizedPath('/tools/special-right-triangles/', locale),
+    badge: '30°·45°·90°',
+  },
+];
+
+const guidesItems = [
+  {
+    label: t(locale, 'nav.guide_missing_leg'),
+    href: getLocalizedPath('/guides/find-missing-leg/', locale),
+    badge: '√(c² - b²)',
+  },
+  {
+    label: t(locale, 'nav.guide_errors'),
+    href: getLocalizedPath('/guides/common-pythagorean-errors/', locale),
+    badge: 'Debug',
+  },
+  {
+    label: t(locale, 'nav.guide_visual_proofs'),
+    href: getLocalizedPath('/guides/visual-proofs/', locale),
+    badge: 'Bhaskara',
+  },
+];
+
+const directLinks = [
   { label: t(locale, 'nav.blog'), href: getLocalizedPath('/blog/', locale) },
   { label: t(locale, 'nav.about'), href: getLocalizedPath('/about-us/', locale) },
   { label: t(locale, 'nav.contact'), href: getLocalizedPath('/contact-us/', locale) },
 ];
+
+const isToolsActive = toolsItems.some((item) => currentPath === item.href);
+const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
 ---
 
 <header class="sticky top-0 z-50 w-full glass-nav transition-colors duration-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
     <!-- Brand Logo -->
-    <a href={getLocalizedPath('/', locale)} class="focus:outline-none" aria-label="Pythagoras Equation Solver Home">
+    <a
+      href={getLocalizedPath('/', locale)}
+      class="focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl shrink-0"
+      aria-label="Pythagoras Equation Solver Home"
+    >
       <Logo />
     </a>
 
-    <!-- Desktop Navigation -->
-    <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
-      {navItems.map((item) => {
+    <!-- Desktop Navigation (Zero CLS single-row hub) -->
+    <nav class="hidden md:flex items-center gap-1 text-sm font-medium" aria-label="Primary Navigation">
+      <!-- Tools & Solvers Dropdown -->
+      <div class="relative nav-dropdown" data-nav-dropdown>
+        <button
+          type="button"
+          id="nav-tools-btn"
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-controls="nav-tools-menu"
+          class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+            isToolsActive
+              ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/40 font-semibold'
+              : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/70'
+          }`}
+        >
+          <span>{t(locale, 'nav.tools_menu')}</span>
+          <svg
+            class="w-3.5 h-3.5 text-zinc-400 transition-transform duration-150 nav-chevron"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div
+          id="nav-tools-menu"
+          role="menu"
+          aria-labelledby="nav-tools-btn"
+          class="hidden absolute start-0 top-full mt-2 w-72 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-200/90 dark:border-zinc-800 shadow-2xl backdrop-blur-xl py-2 z-50"
+        >
+          {toolsItems.map((item) => {
+            const active = currentPath === item.href;
+            return (
+              <a
+                href={item.href}
+                role="menuitem"
+                tabindex="-1"
+                class={`flex items-center justify-between gap-3 px-4 py-2.5 text-xs transition-colors focus:outline-none focus-visible:bg-indigo-50 dark:focus-visible:bg-indigo-950/60 ${
+                  active
+                    ? 'bg-indigo-50/80 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-bold'
+                    : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/80'
+                }`}
+              >
+                <span class="font-medium">{item.label}</span>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">
+                  {item.badge}
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Guides Dropdown -->
+      <div class="relative nav-dropdown" data-nav-dropdown>
+        <button
+          type="button"
+          id="nav-guides-btn"
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-controls="nav-guides-menu"
+          class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+            isGuidesActive
+              ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/40 font-semibold'
+              : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/70'
+          }`}
+        >
+          <span>{t(locale, 'nav.guides_menu')}</span>
+          <svg
+            class="w-3.5 h-3.5 text-zinc-400 transition-transform duration-150 nav-chevron"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div
+          id="nav-guides-menu"
+          role="menu"
+          aria-labelledby="nav-guides-btn"
+          class="hidden absolute start-0 top-full mt-2 w-72 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-200/90 dark:border-zinc-800 shadow-2xl backdrop-blur-xl py-2 z-50"
+        >
+          {guidesItems.map((item) => {
+            const active = currentPath === item.href;
+            return (
+              <a
+                href={item.href}
+                role="menuitem"
+                tabindex="-1"
+                class={`flex items-center justify-between gap-3 px-4 py-2.5 text-xs transition-colors focus:outline-none focus-visible:bg-indigo-50 dark:focus-visible:bg-indigo-950/60 ${
+                  active
+                    ? 'bg-indigo-50/80 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-bold'
+                    : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/80'
+                }`}
+              >
+                <span class="font-medium">{item.label}</span>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">
+                  {item.badge}
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Direct Navigation Links -->
+      {directLinks.map((item) => {
         const isActive = currentPath === item.href;
         return (
           <a
             href={item.href}
-            class={`px-3 py-1.5 rounded-xl transition-all duration-150 ${
+            class={`px-3 py-1.5 rounded-xl transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
               isActive
                 ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/40 font-semibold'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/70'
@@ -48,7 +204,7 @@ const navItems = [
     </nav>
 
     <!-- Controls: Language, Theme, Mobile toggle -->
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-2 shrink-0">
       <LanguageSwitcher client:load currentLocale={locale} currentPath={currentPath} />
       <ThemeToggle client:load />
 
@@ -56,36 +212,175 @@ const navItems = [
       <button
         type="button"
         id="mobile-menu-btn"
-        class="md:hidden p-2 rounded-xl text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="md:hidden p-2 rounded-xl text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
         aria-label="Toggle navigation menu"
       >
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
     </div>
   </div>
 
-  <!-- Mobile Drawer Menu -->
-  <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-6 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl space-y-1">
-    {navItems.map((item) => (
-      <a
-        href={item.href}
-        class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-      >
-        {item.label}
-      </a>
-    ))}
+  <!-- Mobile Drawer Menu (Overlay-positioned below sticky h-16 bar to keep 0 CLS) -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden absolute inset-x-0 top-full px-4 pt-3 pb-6 border-t border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl shadow-2xl space-y-4 max-h-[80vh] overflow-y-auto z-40"
+  >
+    <div class="space-y-1">
+      <div class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+        {t(locale, 'nav.tools_menu')}
+      </div>
+      {toolsItems.map((item) => (
+        <a
+          href={item.href}
+          class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+        >
+          <span>{item.label}</span>
+          <span class="font-mono text-[10px] text-zinc-400">{item.badge}</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="space-y-1 pt-2 border-t border-zinc-200/60 dark:border-zinc-800/60">
+      <div class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+        {t(locale, 'nav.guides_menu')}
+      </div>
+      {guidesItems.map((item) => (
+        <a
+          href={item.href}
+          class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+        >
+          <span>{item.label}</span>
+          <span class="font-mono text-[10px] text-zinc-400">{item.badge}</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="space-y-1 pt-2 border-t border-zinc-200/60 dark:border-zinc-800/60">
+      {directLinks.map((item) => (
+        <a
+          href={item.href}
+          class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
   </div>
 </header>
 
 <script>
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  if (btn && menu) {
-    btn.addEventListener('click', () => {
-      menu.classList.toggle('hidden');
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (mobileBtn && mobileMenu) {
+    mobileBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileBtn.setAttribute('aria-expanded', String(!isHidden));
     });
   }
-</script>
 
+  const dropdownContainers = Array.from(document.querySelectorAll('[data-nav-dropdown]'));
+
+  function closeAllDropdowns(exceptContainer?: Element) {
+    dropdownContainers.forEach((container) => {
+      if (container === exceptContainer) return;
+      const trigger = container.querySelector('button[aria-haspopup="true"]');
+      const menu = container.querySelector('[role="menu"]');
+      const chevron = container.querySelector('.nav-chevron');
+      trigger?.setAttribute('aria-expanded', 'false');
+      menu?.classList.add('hidden');
+      chevron?.classList.remove('rotate-180');
+    });
+  }
+
+  dropdownContainers.forEach((container) => {
+    const trigger = container.querySelector('button[aria-haspopup="true"]') as HTMLButtonElement | null;
+    const menu = container.querySelector('[role="menu"]') as HTMLElement | null;
+    const chevron = container.querySelector('.nav-chevron');
+    if (!trigger || !menu) return;
+
+    const items = Array.from(menu.querySelectorAll('[role="menuitem"]')) as HTMLAnchorElement[];
+
+    const openMenu = (focusIdx: number | null = null) => {
+      closeAllDropdowns(container);
+      trigger.setAttribute('aria-expanded', 'true');
+      menu.classList.remove('hidden');
+      chevron?.classList.add('rotate-180');
+      if (focusIdx !== null && items[focusIdx]) {
+        items[focusIdx].focus();
+      }
+    };
+
+    const closeMenu = (restoreFocus = false) => {
+      trigger.setAttribute('aria-expanded', 'false');
+      menu.classList.add('hidden');
+      chevron?.classList.remove('rotate-180');
+      if (restoreFocus) trigger.focus();
+    };
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+      if (isExpanded) {
+        closeMenu(false);
+      } else {
+        openMenu(null);
+      }
+    });
+
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          openMenu(0);
+        }
+      } else if (e.key === 'Escape') {
+        closeMenu(true);
+      }
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      const currentIdx = items.indexOf(document.activeElement as HTMLAnchorElement);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMenu(true);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const nextIdx = (currentIdx + 1) % items.length;
+        items[nextIdx]?.focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const prevIdx = (currentIdx - 1 + items.length) % items.length;
+        items[prevIdx]?.focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        items[0]?.focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        items[items.length - 1]?.focus();
+      } else if (e.key === 'Tab') {
+        closeMenu(false);
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Node;
+    if (!dropdownContainers.some((c) => c.contains(target))) {
+      closeAllDropdowns();
+    }
+    if (
+      mobileMenu &&
+      mobileBtn &&
+      !mobileMenu.classList.contains('hidden') &&
+      !mobileMenu.contains(target) &&
+      !mobileBtn.contains(target)
+    ) {
+      mobileMenu.classList.add('hidden');
+      mobileBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>

@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { TriplesExplorer } from './calculator/TriplesExplorer';
+import { getLocalizedPath, type SupportedLocale } from '../utils/i18n';
+import { ArrowRight, BookOpen, CheckCircle2, Sparkles } from 'lucide-react';
+
+interface Props {
+  locale?: SupportedLocale;
+}
+
+const { locale = 'en' } = Astro.props;
+
+const baseUrl = 'https://www.pythagorasequationsolver.com';
+const pagePath =
+  locale === 'en'
+    ? '/tools/pythagorean-triples/'
+    : `/${locale}/tools/pythagorean-triples/`;
+const pageUrl = `${baseUrl}${pagePath}`;
+
+const exactRadicalHref = getLocalizedPath('/tools/exact-radical-solver/', locale);
+const missingLegHref = getLocalizedPath('/guides/find-missing-leg/', locale);
+
+const crumbs = [{ name: 'Tools' }, { name: 'Pythagorean Triples' }];
+
+const softwareApplicationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Pythagorean Triples Validator & Generator',
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Web Browser',
+  url: pageUrl,
+  description:
+    'Validate whether three positive integers form a Pythagorean triple (a² + b² = c²), identify primitive vs scaled multiples, and generate triples using Euclid’s formula.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+};
+
+const mathSolverSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MathSolver',
+  name: 'Pythagorean Triples Validator',
+  url: pageUrl,
+  mathInput: [
+    'Positive integer a',
+    'Positive integer b',
+    'Positive integer c',
+    'a² + b² = c²',
+  ],
+  potentialAction: {
+    '@type': 'SolveMathAction',
+    target: `${pageUrl}`,
+    'mathExpression-input': 'required name=a, required name=b, required name=c',
+    eduQuestionType: ['Pythagorean Triples', 'Number Theory Geometry'],
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${baseUrl}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Tools',
+      item: `${baseUrl}/#calculator`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Pythagorean Triples',
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Pythagorean Triples Validator & Euclid Generator | Primitive Triples List"
+  description="Validate integer right triangles (a² + b² = c²), check gcd(a,b,c) = 1 primality, generate infinite triples via Euclid's formula, and browse common Pythagorean triples."
+  locale={locale}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(softwareApplicationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(mathSolverSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <Breadcrumbs crumbs={crumbs} locale={locale} includeSchema={false} />
+
+    <header class="space-y-4 max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-xs font-bold text-indigo-700 dark:text-indigo-300">
+        <span>Integer Geometry Suite</span>
+        <span aria-hidden="true">•</span>
+        <span class="font-mono">gcd(a, b, c) = 1</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
+        Pythagorean Triples Validator &amp; Generator
+      </h1>
+
+      <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        Verify whether any three positive integers form a valid right-angled triangle and check whether the triple is primitive (<code class="font-mono">gcd = 1</code>) or a scaled multiple. For triangles with irrational radical sides or missing angles, switch to the main{' '}
+        <a
+          href="https://www.pythagorasequationsolver.com/"
+          class="font-semibold text-indigo-600 dark:text-indigo-400 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-500 transition-colors"
+        >Pythagoras equation solver</a>.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Strict Positive Integer Verification</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Euclid’s Formula Interactive Sliders</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Searchable Primitive Triples Catalog</span>
+        </span>
+      </div>
+    </header>
+
+    <section id="calculator" aria-label="Pythagorean Triples Checker and Euclid Generator">
+      <TriplesExplorer client:load locale={locale} />
+    </section>
+
+    <aside
+      aria-label="Related Pythagorean Calculators"
+      class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 grid grid-cols-1 md:grid-cols-2 gap-4"
+    >
+      <a
+        href={exactRadicalHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Non-Integer Roots</span>
+          </span>
+          <h2 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+            Exact Radical Form Hypotenuse Solver
+          </h2>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Simplify √(a² + b²) into exact radical notation when sides do not form an integer triple.
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+
+      <a
+        href={missingLegHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-emerald-400 dark:hover:border-emerald-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Step-by-Step Guide</span>
+          </span>
+          <h2 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            How to Find Missing Leg a or b
+          </h2>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Rearrange a² + b² = c² with visual worked examples and interactive subtraction checking.
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+    </aside>
+  </div>
+</BaseLayout>
+

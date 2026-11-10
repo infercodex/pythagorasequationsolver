@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { ErrorDiagnosticWidget } from './calculator/ErrorDiagnosticWidget';
+import { FaqAccordion } from './FaqAccordion';
+import { getLocalizedPath, type SupportedLocale } from '../utils/i18n';
+import { AlertTriangle, ArrowRight, BookOpen, CheckCircle2, XCircle } from 'lucide-react';
+
+interface Props {
+  locale?: SupportedLocale;
+}
+
+const { locale = 'en' } = Astro.props;
+
+const baseUrl = 'https://www.pythagorasequationsolver.com';
+const pagePath =
+  locale === 'en'
+    ? '/guides/common-pythagorean-errors/'
+    : `/${locale}/guides/common-pythagorean-errors/`;
+const pageUrl = `${baseUrl}${pagePath}`;
+
+const missingLegHref = getLocalizedPath('/guides/find-missing-leg/', locale);
+const exactRadicalHref = getLocalizedPath('/tools/exact-radical-solver/', locale);
+
+const crumbs = [{ name: 'Guides' }, { name: 'Common Pythagorean Errors' }];
+
+const errorComparisons = [
+  {
+    name: '1. Forgetting to Take the Square Root',
+    wrongFormula: 'c = a² + b²  →  3² + 4² = 25',
+    rightFormula: 'c = √(a² + b²)  →  √(3² + 4²) = √25 = 5',
+    whyItHappens:
+      'Summing the squares computes c² (area of the square on the hypotenuse), not the side length c itself.',
+  },
+  {
+    name: '2. Adding Instead of Subtracting for a Missing Leg',
+    wrongFormula: 'a = √(c² + b²)  →  √(5² + 3²) = √34 ≈ 5.83',
+    rightFormula: 'a = √(c² - b²)  →  √(5² - 3²) = √16 = 4',
+    whyItHappens:
+      'Students leave the equation in standard hypotenuse-addition order instead of isolating a² = c² - b², producing a leg longer than the hypotenuse c.',
+  },
+  {
+    name: '3. Subtracting in Reverse (c ≤ b) or Getting Negative Radicands',
+    wrongFormula: 'a = √(b² - c²) when b = 4, c = 5  →  √(16 - 25) = √(-9)',
+    rightFormula: 'Always verify c > b, then compute √(c² - b²)',
+    whyItHappens:
+      'Subtracting c² from leg² or assigning the shorter number as hypotenuse c yields a zero or negative value under the square root.',
+  },
+  {
+    name: '4. Hypotenuse Assigned to the Wrong Side or Mixed Units',
+    wrongFormula: 'a = 12 in, b = 2 ft  →  12² + 2² (mixed inches and feet)',
+    rightFormula: 'a = 12 in, b = 24 in  →  √(12² + 24²) = 12√5 in',
+    whyItHappens:
+      'Placing the hypotenuse (always opposite the 90° right angle) into a leg slot or mixing feet/inches or cm/m invalidates the triangle geometry.',
+  },
+];
+
+const paaFaqs = [
+  {
+    question: 'Why is my hypotenuse smaller than my leg?',
+    answer:
+      'In a valid Euclidean right triangle, the hypotenuse c is strictly opposite the largest angle (90°) and must always be the longest side. If your computed hypotenuse is smaller than one of the legs, you either forgot to take the square root of a decimal < 1 cleanly, subtracted a² - b² instead of adding a² + b², or mistakenly entered the hypotenuse into one of the leg inputs.',
+  },
+  {
+    question: 'Can the Pythagorean theorem give a negative number?',
+    answer:
+      'No. Because geometric side lengths are strictly positive real numbers, squaring them always produces positive quantities (a² > 0, b² > 0, c² > 0) and the principal square root √(c² - b²) is always positive when c > b. A negative value under the radical (such as c² - b² < 0) means you subtracted in the wrong order (b² - c²) or entered an impossible triangle where the hypotenuse is shorter than a leg.',
+  },
+  {
+    question: 'How do you avoid rounding errors with square roots?',
+    answer:
+      'Keep non-perfect square roots in simplified exact radical form (for example √45 = 3√5 and √50 = 5√2) throughout intermediate steps instead of rounding decimals prematurely. Only convert to decimal form at the final reporting step—or use our Exact Radical Form Solver to factor out the largest perfect square automatically.',
+  },
+];
+
+const techArticleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Common Pythagorean Theorem Errors & How to Fix Them',
+  description:
+    'Diagnostic guide and comparison table covering the 4 most common Pythagorean theorem mistakes: forgetting square roots, adding instead of subtracting legs, c <= b errors, and unit mismatches.',
+  url: pageUrl,
+  mainEntityOfPage: pageUrl,
+  author: {
+    '@type': 'Organization',
+    name: 'Pythagoras Equation Solver',
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${baseUrl}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Guides',
+      item: `${baseUrl}/guides/find-missing-leg/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Common Pythagorean Errors',
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Common Pythagorean Theorem Errors & Fixes | Interactive Homework Debugger"
+  description="Diagnose and fix the 4 most common Pythagorean theorem calculation mistakes—forgot square root, added instead of subtracting, negative radicands, and mixed units."
+  locale={locale}
+  faqItems={paaFaqs}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(techArticleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+    <Breadcrumbs crumbs={crumbs} locale={locale} includeSchema={false} />
+
+    <header class="space-y-4 max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200/70 dark:border-amber-800/70 text-xs font-bold text-amber-800 dark:text-amber-300">
+        <AlertTriangle className="w-3.5 h-3.5 text-amber-500" />
+        <span>Calculation Troubleshooting Guide</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
+        Common Pythagorean Theorem Errors &amp; How to Fix Them
+      </h1>
+
+      <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        Got an answer that looks way too big, smaller than a triangle leg, or gave an imaginary negative root error? Check your arithmetic below or return to our verified{' '}
+        <a
+          href="https://www.pythagorasequationsolver.com/"
+          class="font-semibold text-indigo-600 dark:text-indigo-400 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-500 transition-colors"
+        >Pythagoras equation solver</a>{' '}
+        to inspect every step automatically.
+      </p>
+    </header>
+
+    <!-- Interactive Error Debugger -->
+    <ErrorDiagnosticWidget client:load locale={locale} />
+
+    <!-- Right vs. Wrong Comparison Table -->
+    <section aria-labelledby="comparison-table-heading" class="space-y-6">
+      <div>
+        <h2
+          id="comparison-table-heading"
+          class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight"
+        >
+          4 Most Common Pythagorean Mistakes: Right vs. Wrong
+        </h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+          Side-by-side diagnostic breakdown of why homework errors happen and the exact algebra fix.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        {errorComparisons.map((item) => (
+          <div class="p-6 rounded-3xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm hover-gradient-card space-y-4">
+            <h3 class="text-base sm:text-lg font-extrabold text-zinc-900 dark:text-white">
+              {item.name}
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="p-4 rounded-2xl bg-red-50/80 dark:bg-red-950/30 border border-red-200/80 dark:border-red-900/50 space-y-1.5">
+                <span class="inline-flex items-center gap-1.5 font-bold text-red-700 dark:text-red-300 uppercase text-[11px] tracking-wider">
+                  <XCircle className="w-4 h-4" />
+                  <span>Wrong Calculation</span>
+                </span>
+                <div class="font-mono font-bold text-red-950 dark:text-red-100">
+                  {item.wrongFormula}
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-900/50 space-y-1.5">
+                <span class="inline-flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-300 uppercase text-[11px] tracking-wider">
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>Correct Approach</span>
+                </span>
+                <div class="font-mono font-bold text-emerald-950 dark:text-emerald-100">
+                  {item.rightFormula}
+                </div>
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+              <strong>Why it happens:</strong> {item.whyItHappens}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Callout Box linking to /guides/find-missing-leg/ -->
+    <aside
+      aria-label="Missing Leg Guide Callout"
+      class="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-emerald-50/80 via-teal-50/60 to-indigo-50/70 dark:from-emerald-950/50 dark:via-teal-950/30 dark:to-indigo-950/40 border border-emerald-200/80 dark:border-emerald-800/60 shadow-md hover-gradient-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
+    >
+      <div class="space-y-1.5 max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+          <BookOpen className="w-4 h-4" />
+          <span>Step-by-Step Subtraction Tutorial</span>
+        </span>
+        <h2 class="text-xl font-extrabold text-zinc-900 dark:text-white">
+          Struggling With Solving for Missing Leg a or b?
+        </h2>
+        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+          Follow our visual guide with 5 worked examples and an inline <code class="font-mono">a = √(c² - b²)</code> checker that enforces <code class="font-mono">c &gt; b</code> automatically.
+        </p>
+      </div>
+
+      <a
+        href={missingLegHref}
+        class="btn-gradient-hover shrink-0 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-lg transition-all"
+      >
+        <span>Open Find Missing Leg Guide</span>
+        <ArrowRight className="w-4 h-4" />
+      </a>
+    </aside>
+
+    <!-- PAA FAQ Section -->
+    <section aria-label="Frequently Asked Questions on Pythagorean Errors">
+      <FaqAccordion
+        client:load
+        items={paaFaqs}
+        title="Frequently Asked Troubleshooting Questions"
+      />
+    </section>
+
+    <!-- Bottom Lateral Link -->
+    <div class="pt-4 border-t border-zinc-200/80 dark:border-zinc-800/80 flex justify-between items-center text-xs">
+      <a href={exactRadicalHref} class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline inline-flex items-center gap-1">
+        <span>Exact Radical Form Hypotenuse Solver</span>
+        <ArrowRight className="w-3.5 h-3.5" />
+      </a>
+      <a href="https://www.pythagorasequationsolver.com/" class="text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:underline">
+        Main Pythagoras Solver →
+      </a>
+    </div>
+  </article>
+</BaseLayout>
+

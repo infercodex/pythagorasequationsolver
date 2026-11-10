@@ -6,6 +6,7 @@ import {
   validatePositiveInput,
 } from '../../utils/inputValidation';
 import { DynamicTriangleCanvas } from './DynamicTriangleCanvas';
+import { ErrorGuideCallout } from './ErrorGuideCallout';
 import { AlertCircle, Calculator, Check, Copy, RotateCcw } from 'lucide-react';
 
 interface MissingLegWidgetProps {
@@ -264,18 +265,23 @@ export const MissingLegWidget: React.FC<MissingLegWidgetProps> = ({
         </div>
       </div>
 
-      {/* c <= b Error Alert */}
-      {calculation.relationError && (
-        <div
-          role="alert"
-          aria-live="polite"
-          className="p-4 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/70 flex items-start gap-3 text-xs text-red-800 dark:text-red-200 font-medium"
-        >
-          <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <p className="font-bold">Cannot solve: Hypotenuse must exceed the known leg (c &gt; {knownSymbol})</p>
-            <p>{calculation.relationError}</p>
-          </div>
+      {/* c <= b Error Alert & Smart Diagnostic Guide Redirect */}
+      {(calculation.relationError || hypCheck.error || legCheck.error) && (
+        <div className="space-y-3">
+          {calculation.relationError && (
+            <div
+              role="alert"
+              aria-live="polite"
+              className="p-4 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/70 flex items-start gap-3 text-xs text-red-800 dark:text-red-200 font-medium"
+            >
+              <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <p className="font-bold">Cannot solve: Hypotenuse must exceed the known leg (c &gt; {knownSymbol})</p>
+                <p>{calculation.relationError}</p>
+              </div>
+            </div>
+          )}
+          <ErrorGuideCallout locale={locale} />
         </div>
       )}
 

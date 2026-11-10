@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { VisualProofSlider } from './calculator/VisualProofSlider';
+import { getLocalizedPath, type SupportedLocale } from '../utils/i18n';
+import { ArrowRight, CheckCircle2, Eye, Sparkles } from 'lucide-react';
+
+interface Props {
+  locale?: SupportedLocale;
+}
+
+const { locale = 'en' } = Astro.props;
+
+const baseUrl = 'https://www.pythagorasequationsolver.com';
+const pagePath =
+  locale === 'en'
+    ? '/guides/visual-proofs/'
+    : `/${locale}/guides/visual-proofs/`;
+const pageUrl = `${baseUrl}${pagePath}`;
+
+const specialTrianglesHref = getLocalizedPath('/tools/special-right-triangles/', locale);
+const exactRadicalHref = getLocalizedPath('/tools/exact-radical-solver/', locale);
+
+const crumbs = [{ name: 'Guides' }, { name: 'Visual Proofs' }];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Visual Proofs of the Pythagorean Theorem Without Words',
+  description:
+    'Understand why a² + b² = c² intuitively using an interactive Bhaskara rearrangement slider that morphs four right triangles between the (a+b)² and c² square configurations.',
+  url: pageUrl,
+  mainEntityOfPage: pageUrl,
+  author: {
+    '@type': 'Organization',
+    name: 'Pythagoras Equation Solver',
+  },
+};
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Visually Prove a² + b² = c² by Rearrangement',
+  description: 'A visual proof without words using four identical right-angled triangles.',
+  step: [
+    {
+      '@type': 'HowToStep',
+      position: 1,
+      name: 'Build the Outer Square of Side (a + b)',
+      text: 'Place four identical right triangles with legs a and b inside a large frame measuring (a + b) wide and (a + b) tall.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 2,
+      name: 'Observe the Central Tilted Square (c²)',
+      text: 'In the corner-to-corner arrangement (100%), the empty center forms a tilted square whose side equals the hypotenuse c, giving empty area c².',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 3,
+      name: 'Slide Triangles into Two Rectangles (0%)',
+      text: 'Slide the four triangles together so they pair up into two rectangles of size a × b without resizing any triangle.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 4,
+      name: 'Compare Remaining Areas',
+      text: 'The uncovered region now splits cleanly into a square of area a² and a square of area b². Since total area and triangle areas stay unchanged, a² + b² must equal c².',
+    },
+  ],
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${baseUrl}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Guides',
+      item: `${baseUrl}/guides/find-missing-leg/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Visual Proofs',
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Visual Proofs of the Pythagorean Theorem Without Words | Interactive Slider"
+  description="See why a² + b² = c² works visually in plain English. Drag our interactive geometric slider to morph 4 triangles between the (a+b)² squares and c² arrangement."
+  locale={locale}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+    <Breadcrumbs crumbs={crumbs} locale={locale} includeSchema={false} />
+
+    <header class="space-y-4 max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-xs font-bold text-indigo-700 dark:text-indigo-300">
+        <Eye className="w-3.5 h-3.5" />
+        <span>Geometry Intuitively Explained</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
+        Visual Proofs of the Pythagorean Theorem Without Words
+      </h1>
+
+      <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        You do not need dense symbolic algebra to understand why{' '}
+        <strong class="font-mono text-indigo-600 dark:text-indigo-400">a² + b² = c²</strong> is always true. When you move identical puzzle pieces inside a fixed square frame, the leftover empty space stays constant. Need fast numerical side lengths or angle values instead? Try our{' '}
+        <a
+          href="https://www.pythagorasequationsolver.com/"
+          class="font-semibold text-indigo-600 dark:text-indigo-400 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-500 transition-colors"
+        >Pythagoras equation solver</a>{' '}
+        right away.
+      </p>
+    </header>
+
+    <!-- Interactive Slider Component -->
+    <VisualProofSlider client:load locale={locale} />
+
+    <!-- Plain-English Visual Walkthrough -->
+    <section aria-labelledby="plain-english-proof-heading" class="space-y-6">
+      <h2
+        id="plain-english-proof-heading"
+        class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight"
+      >
+        Plain-English Geometry: Why the Slider Proves a² + b² = c²
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-3xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm hover-gradient-card space-y-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <CheckCircle2 className="w-4 h-4" />
+            <span>Step 1: Fixed Puzzle Board</span>
+          </span>
+          <h3 class="text-lg font-bold text-zinc-900 dark:text-white">
+            The Outer Box Never Changes Size
+          </h3>
+          <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            Imagine a wooden tray whose width and height equal leg <strong>a</strong> plus leg <strong>b</strong>. Inside that tray sit four identical right-angled triangle tiles—never stretched, trimmed, or duplicated as you drag the slider.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm hover-gradient-card space-y-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <CheckCircle2 className="w-4 h-4" />
+            <span>Step 2: Conservation of Empty Space</span>
+          </span>
+          <h3 class="text-lg font-bold text-zinc-900 dark:text-white">
+            c² Has Identical Area to a² + b²
+          </h3>
+          <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            At <strong>100%</strong>, the four triangles frame one tilted center square of side <strong>c</strong> (area <code class="font-mono">c²</code>). Sliding them to <strong>0%</strong> merges two pairs of triangles into neat rectangles—leaving behind two upright empty squares of areas <code class="font-mono">a²</code> and <code class="font-mono">b²</code>. Same tray minus same four tiles means equal leftover area: <code class="font-mono font-bold">a² + b² = c²</code>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Historical Bhaskara Note -->
+      <div class="p-6 rounded-3xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/60 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 block">
+          Historical Note: Bhaskara II’s "Behold!" Proof (12th Century India)
+        </span>
+        <p class="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+          Astronomer-mathematician Bhaskara II presented a compact diagram packing four congruent right triangles around the perimeter of a square of side <em>c</em>, leaving an inner center square of side <code class="font-mono">(b - a)</code>, and simply wrote a single word beneath the drawing: <strong>"Behold!"</strong> — trusting visual area conservation to speak louder than pages of symbols.
+        </p>
+      </div>
+    </section>
+
+    <aside
+      aria-label="Explore Interactive Solvers"
+      class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 grid grid-cols-1 md:grid-cols-2 gap-4"
+    >
+      <a
+        href={specialTrianglesHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Special Triangle Ratios</span>
+          </span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+            Special Right Triangles Solver (30-60-90 &amp; 45-45-90)
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Calculate rationalized square-root sides interactively.
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+
+      <a
+        href={exactRadicalHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-emerald-400 dark:hover:border-emerald-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Symbolic Simplification</span>
+          </span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            Exact Radical Form Hypotenuse Solver
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Simplify √(a² + b²) with 5-step prime factorization.
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+    </aside>
+  </article>
+</BaseLayout>
+

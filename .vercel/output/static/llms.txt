@@ -4,3 +4,8 @@ Main Solver: https://www.pythagorasequationsolver.com/
 Exact Radical Tool: https://www.pythagorasequationsolver.com/tools/exact-radical-solver
 Missing Leg Guide: https://www.pythagorasequationsolver.com/guides/find-missing-leg
 Triples Validator: https://www.pythagorasequationsolver.com/tools/pythagorean-triples
+
+## Wave 2 Tools & Topical Guides
+- [Special Right Triangles Solver](https://www.pythagorasequationsolver.com/tools/special-right-triangles): Real-time 45-45-90 (1:1:√2) and 30-60-90 (1:√3:2) triangle solver with denominator rationalization, dynamically scaled SVG angle diagrams, and shortcut-vs-Pythagorean derivation comparisons.
+- [Common Pythagorean Theorem Errors & Debugger](https://www.pythagorasequationsolver.com/guides/common-pythagorean-errors): Interactive calculation debugger detecting forgotten square roots, sign/addition swaps when solving for a leg, c <= b impossibilities, and unit mismatches, paired with Right vs. Wrong tables and PAA FAQ schema.
+- [Visual Proofs Without Words](https://www.pythagorasequationsolver.com/guides/visual-proofs): Interactive 0% to 100% slider animating Bhaskara and rearrangement geometry inside the (a+b)² frame to expose c² vs. a² + b² without heavy algebraic jargon.

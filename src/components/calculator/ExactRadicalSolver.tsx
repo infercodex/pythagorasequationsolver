@@ -10,6 +10,7 @@ import {
   validatePositiveInput,
 } from '../../utils/inputValidation';
 import { DynamicTriangleCanvas } from './DynamicTriangleCanvas';
+import { ErrorGuideCallout } from './ErrorGuideCallout';
 import {
   AlertCircle,
   Check,
@@ -520,8 +521,11 @@ export const ExactRadicalSolver: React.FC<ExactRadicalSolverProps> = ({
                   </div>
                 </>
               ) : (
-                <div className="p-6 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 text-xs text-amber-800 dark:text-amber-200 font-medium">
-                  Enter valid positive numbers (&gt; 0) for both Leg a and Leg b to view the simplified radical solution and derivation steps.
+                <div className="space-y-3">
+                  <div className="p-6 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 text-xs text-amber-800 dark:text-amber-200 font-medium">
+                    Enter valid positive numbers (&gt; 0) for both Leg a and Leg b to view the simplified radical solution and derivation steps.
+                  </div>
+                  <ErrorGuideCallout locale={locale} />
                 </div>
               )}
             </div>

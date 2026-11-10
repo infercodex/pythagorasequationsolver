@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { SpecialRightTrianglesTool } from './calculator/SpecialRightTrianglesTool';
+import { getLocalizedPath, type SupportedLocale } from '../utils/i18n';
+import { ArrowRight, BookOpen, CheckCircle2, Sparkles } from 'lucide-react';
+
+interface Props {
+  locale?: SupportedLocale;
+}
+
+const { locale = 'en' } = Astro.props;
+
+const baseUrl = 'https://www.pythagorasequationsolver.com';
+const pagePath =
+  locale === 'en'
+    ? '/tools/special-right-triangles/'
+    : `/${locale}/tools/special-right-triangles/`;
+const pageUrl = `${baseUrl}${pagePath}`;
+
+const exactRadicalHref = getLocalizedPath('/tools/exact-radical-solver/', locale);
+const missingLegHref = getLocalizedPath('/guides/find-missing-leg/', locale);
+
+const crumbs = [{ name: 'Tools' }, { name: 'Special Right Triangles' }];
+
+const softwareApplicationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Special Right Triangles Solver (30-60-90 & 45-45-90)',
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Web Browser',
+  url: pageUrl,
+  description:
+    'Solve 45-45-90 (1 : 1 : √2) and 30-60-90 (1 : √3 : 2) special right triangles instantly with rationalized radical denominators and step-by-step derivations.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+};
+
+const mathSolverSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MathSolver',
+  name: 'Special Right Triangles Calculator',
+  url: pageUrl,
+  mathInput: [
+    'Known side length (Leg a, Long Leg b, or Hypotenuse c)',
+    'Special triangle type: 45-45-90 or 30-60-90',
+  ],
+  potentialAction: {
+    '@type': 'SolveMathAction',
+    target: pageUrl,
+    'mathExpression-input': 'required name=side',
+    eduQuestionType: ['45-45-90 Triangles', '30-60-90 Triangles'],
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${baseUrl}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Tools',
+      item: `${baseUrl}/#calculator`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Special Right Triangles',
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Special Right Triangles Solver | 30-60-90 & 45-45-90 Radical Calculator"
+  description="Calculate sides, rationalized radicals, area, and perimeter for 45-45-90 (1:1:√2) and 30-60-90 (1:√3:2) special right triangles with live geometry diagrams."
+  locale={locale}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(softwareApplicationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(mathSolverSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <Breadcrumbs crumbs={crumbs} locale={locale} includeSchema={false} />
+
+    <header class="space-y-4 max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-xs font-bold text-indigo-700 dark:text-indigo-300">
+        <span>Trigonometric Ratio Shortcuts</span>
+        <span aria-hidden="true">•</span>
+        <span class="font-mono">1 : 1 : √2 &amp; 1 : √3 : 2</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
+        Special Right Triangles Solver (45-45-90 &amp; 30-60-90)
+      </h1>
+
+      <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        Solve isosceles <code class="font-mono">45°-45°-90°</code> and half-equilateral <code class="font-mono">30°-60°-90°</code> triangles from a single side length with exact rationalized radical denominators. For arbitrary right triangles with two custom sides, return to our{' '}
+        <a
+          href="https://www.pythagorasequationsolver.com/"
+          class="font-semibold text-indigo-600 dark:text-indigo-400 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-500 transition-colors"
+        >Pythagoras equation solver</a>.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Rationalized Denominators</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Angle &amp; Radical SVG Overlay</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Shortcut vs. Pythagorean Check</span>
+        </span>
+      </div>
+    </header>
+
+    <SpecialRightTrianglesTool client:load locale={locale} />
+
+    <!-- Reference Comparison Table -->
+    <section aria-labelledby="special-table-heading" class="space-y-4">
+      <h2 id="special-table-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        Special Triangle Ratio Cheat Sheet
+      </h2>
+      <div class="overflow-x-auto rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-900/85 shadow-sm">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-zinc-50 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 uppercase text-xs font-bold border-b border-zinc-200/80 dark:border-zinc-800/80">
+            <tr>
+              <th class="px-4 py-3">Triangle Angles</th>
+              <th class="px-4 py-3">Side Ratio</th>
+              <th class="px-4 py-3">Leg Formula</th>
+              <th class="px-4 py-3">Hypotenuse Formula</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-200/60 dark:divide-zinc-800/60 font-mono">
+            <tr>
+              <td class="px-4 py-3 font-sans font-bold text-indigo-600 dark:text-indigo-400">45° - 45° - 90°</td>
+              <td class="px-4 py-3">1 : 1 : √2</td>
+              <td class="px-4 py-3">a = b = (c√2) / 2</td>
+              <td class="px-4 py-3">c = a√2</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-sans font-bold text-emerald-600 dark:text-emerald-400">30° - 60° - 90°</td>
+              <td class="px-4 py-3">1 : √3 : 2</td>
+              <td class="px-4 py-3">a = c/2, b = a√3 = (b√3)·(1)</td>
+              <td class="px-4 py-3">c = 2a = (2b√3)/3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside
+      aria-label="Lateral Tools Navigation"
+      class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 grid grid-cols-1 md:grid-cols-2 gap-4"
+    >
+      <a
+        href={exactRadicalHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Custom Radicals</span>
+          </span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+            Exact Radical Form Hypotenuse Solver
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Simplify √(a² + b²) with prime factorization for non-standard leg pairs.
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+
+      <a
+        href={missingLegHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-emerald-400 dark:hover:border-emerald-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Subtraction Guide</span>
+          </span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            How to Find Missing Leg a or b
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Step-by-step subtraction formulas when hypotenuse c and one leg are known.
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+    </aside>
+  </div>
+</BaseLayout>
+

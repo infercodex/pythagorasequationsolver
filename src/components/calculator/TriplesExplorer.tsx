@@ -1,12 +1,13 @@
 import React, { useState, useMemo } from 'react';
 import {
-  checkPythagoreanTriple,
   generatePrimitiveTriples,
   formatNumber,
   gcd
 } from '../../utils/pythagorasMath';
+import { validateTriple } from '../../utils/pythagoras';
+import { preventInvalidNumberKeys } from '../../utils/inputValidation';
 import { t } from '../../utils/i18n';
-import { CheckCircle2, XCircle, Sparkles, Copy, Search, ArrowRight, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, XCircle, Sparkles, Copy, Search, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react';
 
 interface TriplesExplorerProps {
   onSelectTriple?: (a: number, b: number, c: number) => void;
@@ -28,13 +29,43 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
   const [mVal, setMVal] = useState<number>(3);
   const [nVal, setNVal] = useState<number>(2);
 
-  // Check result
-  const checkResult = useMemo(() => {
-    const a = parseFloat(checkA);
-    const b = parseFloat(checkB);
-    const c = parseFloat(checkC);
-    if (!a || !b || !c || a <= 0 || b <= 0 || c <= 0) return null;
-    return checkPythagoreanTriple(a, b, c);
+  // Strict integer check result using validateTriple
+  const checkAnalysis = useMemo(() => {
+    const aTrim = checkA.trim();
+    const bTrim = checkB.trim();
+    const cTrim = checkC.trim();
+    if (!aTrim || !bTrim || !cTrim) {
+      return { status: 'empty' as const };
+    }
+    const a = Number(aTrim);
+    const b = Number(bTrim);
+    const c = Number(cTrim);
+
+    if (
+      !Number.isInteger(a) ||
+      !Number.isInteger(b) ||
+      !Number.isInteger(c) ||
+      a <= 0 ||
+      b <= 0 ||
+      c <= 0
+    ) {
+      return {
+        status: 'non-integer' as const,
+        message: 'Pythagorean triples must strictly consist of positive whole integers (a, b, c ∈ ℕ).',
+      };
+    }
+
+    const res = validateTriple(a, b, c);
+    const [s1, s2, hyp] = res.sides;
+    return {
+      status: res.isValid ? ('valid' as const) : ('invalid' as const),
+      result: res,
+      a: s1,
+      b: s2,
+      c: hyp,
+      area: 0.5 * s1 * s2,
+      perimeter: s1 + s2 + hyp,
+    };
   }, [checkA, checkB, checkC]);
 
   // Generated Euclid triple
@@ -81,7 +112,7 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
   return (
     <div className="space-y-8">
       {/* 1. Live Interactive Checker */}
-      <div className="p-6 rounded-2xl bg-white/70 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm backdrop-blur-md">
+      <div className="p-6 rounded-2xl bg-white/70 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm backdrop-blur-md hover-gradient-card">
         <div className="flex items-center gap-2 mb-4">
           <ShieldCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
           <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
@@ -94,36 +125,48 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
           <div>
-            <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+            <label htmlFor="triple-a-input" className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
               {t(locale, 'calc.side_a').split('(')[0].trim()}
             </label>
             <input
+              id="triple-a-input"
               type="number"
+              min="1"
+              step="1"
               value={checkA}
+              onKeyDown={preventInvalidNumberKeys}
               onChange={(e) => setCheckA(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
               placeholder="e.g. 3"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+            <label htmlFor="triple-b-input" className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
               {t(locale, 'calc.side_b').split('(')[0].trim()}
             </label>
             <input
+              id="triple-b-input"
               type="number"
+              min="1"
+              step="1"
               value={checkB}
+              onKeyDown={preventInvalidNumberKeys}
               onChange={(e) => setCheckB(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
               placeholder="e.g. 4"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+            <label htmlFor="triple-c-input" className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
               {t(locale, 'calc.side_c').split('(')[0].trim()}
             </label>
             <input
+              id="triple-c-input"
               type="number"
+              min="1"
+              step="1"
               value={checkC}
+              onKeyDown={preventInvalidNumberKeys}
               onChange={(e) => setCheckC(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
               placeholder="e.g. 5"
@@ -132,48 +175,61 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
         </div>
 
         {/* Verification Result Banner */}
-        {checkResult ? (
-          <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        {checkAnalysis.status === 'valid' ? (
+          <div aria-live="polite" className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-emerald-900 dark:text-emerald-200">
-                  {t(locale, 'triples.is_valid')} ({checkResult.a}, {checkResult.b}, {checkResult.c})
+                  {t(locale, 'triples.is_valid')} ({checkAnalysis.a}, {checkAnalysis.b}, {checkAnalysis.c})
                 </p>
                 <p className="text-xs text-emerald-700 dark:text-emerald-300 mt-0.5">
-                  {checkResult.isPrimitive ? (
+                  {checkAnalysis.result.isPrimitive ? (
                     <span className="font-semibold text-indigo-600 dark:text-indigo-400">
                       ★ {t(locale, 'triples.primitive')} (gcd = 1)
                     </span>
                   ) : (
                     <span>
-                      {t(locale, 'triples.non_primitive')} (k = {checkResult.multiplier})
+                      {t(locale, 'triples.non_primitive')} (k = {checkAnalysis.result.multiplier}
+                      {checkAnalysis.result.baseTriple ? ` × (${checkAnalysis.result.baseTriple.join(', ')})` : ''})
                     </span>
                   )}
-                  {' • '} {t(locale, 'calc.area')}: {formatNumber(checkResult.area, 0)}, {t(locale, 'calc.perimeter')}: {checkResult.perimeter}
+                  {' • '} {t(locale, 'calc.area')}: {formatNumber(checkAnalysis.area, 0)}, {t(locale, 'calc.perimeter')}: {checkAnalysis.perimeter}
                 </p>
               </div>
             </div>
             {onSelectTriple && (
               <button
                 type="button"
-                onClick={() => onSelectTriple(checkResult.a, checkResult.b, checkResult.c)}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1.5 transition-all shadow-sm shrink-0"
+                onClick={() => onSelectTriple(checkAnalysis.a, checkAnalysis.b, checkAnalysis.c)}
+                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1.5 transition-all shadow-sm shrink-0 cursor-pointer"
               >
                 <span>{t(locale, 'triples.use_in_calc')}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
-        ) : checkA && checkB && checkC ? (
-          <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 flex items-start gap-3">
+        ) : checkAnalysis.status === 'non-integer' ? (
+          <div role="alert" aria-live="polite" className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex items-start gap-3">
+            <AlertCircle className="w-6 h-6 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-bold text-amber-900 dark:text-amber-200">
+                Positive Whole Integers Required
+              </p>
+              <p className="text-xs text-amber-700 dark:text-amber-300 mt-0.5">
+                {checkAnalysis.message}
+              </p>
+            </div>
+          </div>
+        ) : checkAnalysis.status === 'invalid' ? (
+          <div role="alert" aria-live="polite" className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 flex items-start gap-3">
             <XCircle className="w-6 h-6 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
             <div>
               <p className="font-bold text-red-900 dark:text-red-200">
                 {t(locale, 'triples.is_not_valid')}
               </p>
               <p className="text-xs text-red-700 dark:text-red-300 mt-0.5 font-mono">
-                {checkA}² + {checkB}² = {Number(checkA)**2 + Number(checkB)**2} ≠ {checkC}² = {Number(checkC)**2}
+                {checkAnalysis.a}² + {checkAnalysis.b}² = {checkAnalysis.a ** 2 + checkAnalysis.b ** 2} ≠ {checkAnalysis.c}² = {checkAnalysis.c ** 2}
               </p>
             </div>
           </div>

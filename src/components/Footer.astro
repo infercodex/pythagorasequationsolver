@@ -41,8 +41,18 @@ const { locale = 'en' } = Astro.props;
             </a>
           </li>
           <li>
-            <a href={getLocalizedPath('/blog/pythagorean-triples-complete-guide/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-              {t(locale, 'footer.triples_finder')}
+            <a href={getLocalizedPath('/tools/exact-radical-solver/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              {t(locale, 'nav.tool_radical')}
+            </a>
+          </li>
+          <li>
+            <a href={getLocalizedPath('/tools/pythagorean-triples/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              {t(locale, 'nav.tool_triples')}
+            </a>
+          </li>
+          <li>
+            <a href={getLocalizedPath('/tools/special-right-triangles/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              {t(locale, 'nav.tool_special')}
             </a>
           </li>
           <li>
@@ -55,11 +65,6 @@ const { locale = 'en' } = Astro.props;
               {t(locale, 'footer.distance_calc')}
             </a>
           </li>
-          <li>
-            <a href={getLocalizedPath('/blog/converse-of-pythagorean-theorem/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-              {t(locale, 'footer.converse_calc')}
-            </a>
-          </li>
         </ul>
       </div>
 
@@ -70,18 +75,18 @@ const { locale = 'en' } = Astro.props;
         </h4>
         <ul class="space-y-2 text-xs">
           <li>
-            <a href={getLocalizedPath('/blog/proofs-of-pythagorean-theorem/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-              {t(locale, 'footer.visual_proofs')}
+            <a href={getLocalizedPath('/guides/find-missing-leg/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              {t(locale, 'nav.guide_missing_leg')}
             </a>
           </li>
           <li>
-            <a href={getLocalizedPath('/blog/special-right-triangles-30-60-90-45-45-90/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-              {t(locale, 'footer.special_triangles')}
+            <a href={getLocalizedPath('/guides/common-pythagorean-errors/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              {t(locale, 'nav.guide_errors')}
             </a>
           </li>
           <li>
-            <a href={getLocalizedPath('/blog/real-world-applications-pythagoras/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-              {t(locale, 'footer.real_world')}
+            <a href={getLocalizedPath('/guides/visual-proofs/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              {t(locale, 'nav.guide_visual_proofs')}
             </a>
           </li>
           <li>
