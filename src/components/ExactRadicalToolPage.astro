@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import AuthorBadge from './AuthorBadge.astro';
 import { ExactRadicalSolver } from './calculator/ExactRadicalSolver';
 import { t, type SupportedLocale } from '../utils/i18n';
 import { ArrowRight, BookOpen, CheckCircle2, Compass } from 'lucide-react';
@@ -23,6 +24,17 @@ const crumbs = [
 const softwareApplicationSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
+  datePublished: '2026-01-15T00:00:00Z',
+  dateModified: '2026-11-10T00:00:00Z',
+  author: {
+    '@type': 'Organization',
+    name: 'Pythagoras Equation Solver Editorial Team',
+    url: `${baseUrl}/about-us/`,
+  },
+  reviewedBy: {
+    '@type': 'Person',
+    name: 'Academic Mathematics Review Board',
+  },
   name: 'Exact Radical Form Hypotenuse Solver',
   applicationCategory: 'EducationalApplication',
   operatingSystem: 'Web Browser',
@@ -167,6 +179,7 @@ const triplesHref = locale === 'en' ? '/tools/pythagorean-triples/' : `/${locale
           <span>5-Step Proof Breakdown</span>
         </span>
       </div>
+      <AuthorBadge locale={locale} compact />
     </header>
 
     <!-- Interactive Exact Radical Calculator -->

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import AuthorBadge from './AuthorBadge.astro';
 import { VisualProofSlider } from './calculator/VisualProofSlider';
 import { getLocalizedPath, t, type SupportedLocale } from '../utils/i18n';
 import { ArrowRight, CheckCircle2, Eye, Sparkles } from 'lucide-react';
@@ -31,9 +32,16 @@ const articleSchema = {
     'Understand why a² + b² = c² intuitively using an interactive Bhaskara rearrangement slider that morphs four right triangles between the (a+b)² and c² square configurations.',
   url: pageUrl,
   mainEntityOfPage: pageUrl,
+  datePublished: '2026-01-15T00:00:00Z',
+  dateModified: '2026-11-10T00:00:00Z',
   author: {
     '@type': 'Organization',
-    name: 'Pythagoras Equation Solver',
+    name: 'Pythagoras Equation Solver Editorial Team',
+    url: `${baseUrl}/about-us/`,
+  },
+  reviewedBy: {
+    '@type': 'Person',
+    name: 'Academic Mathematics Review Board',
   },
 };
 
@@ -129,6 +137,7 @@ const breadcrumbSchema = {
         >Pythagoras equation solver</a>{' '}
         right away.
       </p>
+      <AuthorBadge locale={locale} compact />
     </header>
 
     <!-- Interactive Slider Component -->

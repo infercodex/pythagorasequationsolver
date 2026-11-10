@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import AuthorBadge from './AuthorBadge.astro';
 import { LadderSafetyTool } from './calculator/LadderSafetyTool';
 import { getLocalizedPath, t, type SupportedLocale } from '../utils/i18n';
 import { AlertTriangle, ArrowRight, CheckCircle2, Hammer, ShieldCheck } from 'lucide-react';
@@ -29,6 +30,17 @@ const crumbs = [
 const softwareApplicationSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
+  datePublished: '2026-01-15T00:00:00Z',
+  dateModified: '2026-11-10T00:00:00Z',
+  author: {
+    '@type': 'Organization',
+    name: 'Pythagoras Equation Solver Editorial Team',
+    url: `${baseUrl}/about-us/`,
+  },
+  reviewedBy: {
+    '@type': 'Person',
+    name: 'Academic Mathematics Review Board',
+  },
   name: 'OSHA 4:1 Ladder Angle & Safety Length Calculator',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
@@ -175,6 +187,7 @@ const safetySteps = [
           <span>Feet &amp; Meters Support</span>
         </span>
       </div>
+      <AuthorBadge locale={locale} compact />
     </header>
 
     <LadderSafetyTool client:load locale={locale} />

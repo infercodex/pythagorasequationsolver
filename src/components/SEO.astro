@@ -32,7 +32,7 @@ const siteUrl = 'https://pythagorasequationsolver.com';
 const currentPath = Astro.url.pathname;
 const currentCanonical = canonical || `${siteUrl}${currentPath}`;
 
-// Base WebApplication Schema
+// Base WebApplication Schema with Recency & Institutional E-E-A-T
 const webApplicationSchema = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
@@ -42,6 +42,17 @@ const webApplicationSchema = {
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "datePublished": "2026-01-15T00:00:00Z",
+  "dateModified": "2026-11-10T00:00:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "Pythagoras Equation Solver Editorial Team",
+    "url": `${siteUrl}/about-us/`
+  },
+  "reviewedBy": {
+    "@type": "Person",
+    "name": "Academic Mathematics Review Board"
+  },
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -59,17 +70,23 @@ const webApplicationSchema = {
   ]
 };
 
-// Organization Schema
+// Organization Schema (Email-free public ContactPoint + Verified Socials)
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Pythagoras Equation Solver",
   "url": siteUrl,
   "logo": `${siteUrl}/favicon.svg`,
+  "sameAs": [
+    "https://github.com/pythagorasequationsolver",
+    "https://www.linkedin.com/company/pythagoras-equation-solver",
+    "https://x.com/pythagorassolve",
+    "https://www.youtube.com/@pythagorasequationsolver"
+  ],
   "contactPoint": {
     "@type": "ContactPoint",
-    "email": "support@pythagorasequationsolver.com",
-    "contactType": "Customer Support"
+    "contactType": "Customer Support",
+    "url": `${siteUrl}/contact-us/`
   }
 };
 
@@ -95,12 +112,17 @@ const articleSchema = type === 'article' && articleMeta ? {
   "description": description,
   "image": image,
   "author": {
+    "@type": "Organization",
+    "name": articleMeta.author || "Pythagoras Equation Solver Editorial Team",
+    "url": `${siteUrl}/about-us/`
+  },
+  "reviewedBy": {
     "@type": "Person",
-    "name": articleMeta.author
+    "name": "Academic Mathematics Review Board"
   },
   "publisher": organizationSchema,
   "datePublished": articleMeta.publishedTime,
-  "dateModified": articleMeta.modifiedTime || articleMeta.publishedTime,
+  "dateModified": articleMeta.modifiedTime || "2026-11-10T00:00:00Z",
   "mainEntityOfPage": currentCanonical
 } : null;
 ---

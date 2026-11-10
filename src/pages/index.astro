@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AuthorBadge from '../components/AuthorBadge.astro';
 import { MasterPythagorasSolver } from '../components/calculator/MasterPythagorasSolver';
 import { InteractiveProofVisualizer } from '../components/InteractiveProofVisualizer';
 import { FaqAccordion } from '../components/FaqAccordion';
@@ -45,8 +46,8 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="Pythagoras Equation Solver | Pythagorean Theorem Calculator with Steps"
-  description="Free online Pythagoras equation solver and Pythagorean theorem calculator. Solves missing sides, angles, exact radicals, area, 3D space diagonals, and Pythagorean triples with steps."
+  title="Pythagoras Equation Solver | Fast Triangle Calculator"
+  description="Solve right triangle sides, angles, area, and exact radicals with our fast Pythagoras equation solver. Free interactive steps and 3D space diagonals."
   locale={locale}
   faqItems={faqItems}
 >
@@ -57,7 +58,7 @@ const faqItems = [
       <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
       <span>The Precision Geometry Engine</span>
       <span class="text-zinc-300 dark:text-zinc-600">•</span>
-      <span class="text-indigo-600 dark:text-indigo-400 font-mono">a² + b² = c²</span>
+      <span class="math-tex text-indigo-600 dark:text-indigo-400 font-mono" aria-label="a squared plus b squared equals c squared">a² + b² = c²</span>
     </div>
 
     <!-- Main Headline -->
@@ -67,7 +68,7 @@ const faqItems = [
 
     <!-- Subtitle -->
     <p class="text-base sm:text-xl text-zinc-600 dark:text-zinc-300 max-w-3xl mx-auto leading-relaxed mb-8">
-      Calculate missing sides, angles, exact radicals, area, and altitude with real-time dynamic geometry diagrams and full step-by-step mathematical proofs.
+      Apply the Pythagorean theorem formula to calculate a right triangle hypotenuse, solve missing side lengths, extract exact radicals, and visualize geometric proofs with real-time step-by-step derivations.
     </p>
 
     <!-- Key feature highlights -->
@@ -88,6 +89,10 @@ const faqItems = [
         <CheckCircle2 className="w-4 h-4 text-emerald-500" />
         <span>3D Space Diagonal &amp; Distance</span>
       </span>
+    </div>
+
+    <div class="max-w-3xl mx-auto mt-8 text-left">
+      <AuthorBadge locale={locale} />
     </div>
   </section>
 
@@ -110,18 +115,18 @@ const faqItems = [
         </h2>
         <div class="prose prose-zinc dark:prose-invert max-w-none text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-300 space-y-4">
           <p>
-            The <strong>Pythagoras Equation</strong> (commonly known as the <em>Pythagorean Theorem</em>) is a cornerstone of Euclidean geometry establishing a fundamental relationship between the three sides of any right-angled triangle. It states that:
+            The <strong>Pythagoras Equation</strong> (known universally as the <em>Pythagorean theorem formula</em>) is a cornerstone of Euclidean geometry establishing an exact relationship between the legs and right triangle hypotenuse. Our Pythagoras equation solver also lets you rearrange the rule to solve missing side values effortlessly:
           </p>
           <div class="p-6 rounded-2xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 text-center shadow-sm">
-            <span class="font-mono text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400">
+            <span class="math-tex font-mono text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400" aria-label="a squared plus b squared equals c squared">
               a² + b² = c²
             </span>
             <p class="text-xs text-zinc-500 mt-2">
-              Where <strong>a</strong> and <strong>b</strong> are the lengths of the two legs adjacent to the 90° right angle, and <strong>c</strong> is the length of the hypotenuse directly opposite the right angle.
+              Where <strong>a</strong> and <strong>b</strong> are the lengths of the two legs adjacent to the 90° right angle, and <strong>c</strong> is the length of the right triangle hypotenuse directly opposite the right angle.
             </p>
           </div>
           <p>
-            Geometrically, this implies that if you construct squares on each of the three sides of a right triangle, the area of the square built on the hypotenuse is exactly equal to the combined areas of the squares built on the other two legs.
+            Geometrically, constructing squares on all three sides means the area built on the right triangle hypotenuse equals the combined area of the squares on the other two perpendicular legs.
           </p>
         </div>
       </div>
@@ -136,39 +141,39 @@ const faqItems = [
           <!-- Solve for c -->
           <div class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-amber-200/80 dark:border-amber-900/50 shadow-sm">
             <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 block mb-2">
-              1. Solve for Hypotenuse (c)
+              1. Solve for Right Triangle Hypotenuse (c)
             </span>
-            <div class="font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2">
+            <div class="math-tex font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2" aria-label="c equals square root of a squared plus b squared">
               c = √(a² + b²)
             </div>
             <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-              Used when both perpendicular legs (a and b) are known. Always results in the longest side of the triangle.
+              Standard Pythagorean theorem formula when both perpendicular legs (a and b) are known. Always produces the longest side.
             </p>
           </div>
 
           <!-- Solve for a -->
           <div class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-indigo-200/80 dark:border-indigo-900/50 shadow-sm">
             <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-2">
-              2. Solve for Leg (a)
+              2. Solve Missing Side Leg (a)
             </span>
-            <div class="font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2">
+            <div class="math-tex font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2" aria-label="a equals square root of c squared minus b squared">
               a = √(c² - b²)
             </div>
             <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-              Used when hypotenuse c and base leg b are known. Requires c &gt; b.
+              Rearranged formula to solve missing side leg a when hypotenuse c and base leg b are known (requires c &gt; b).
             </p>
           </div>
 
           <!-- Solve for b -->
           <div class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-emerald-200/80 dark:border-emerald-900/50 shadow-sm">
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block mb-2">
-              3. Solve for Leg (b)
+              3. Solve Missing Side Leg (b)
             </span>
-            <div class="font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2">
+            <div class="math-tex font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2" aria-label="b equals square root of c squared minus a squared">
               b = √(c² - a²)
             </div>
             <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-              Used when hypotenuse c and vertical leg a are known. Requires c &gt; a.
+              Rearranged formula to solve missing side leg b when hypotenuse c and vertical leg a are known (requires c &gt; a).
             </p>
           </div>
         </div>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AuthorBadge from '../../components/AuthorBadge.astro';
 import { MasterPythagorasSolver } from '../../components/calculator/MasterPythagorasSolver';
 import { InteractiveProofVisualizer } from '../../components/InteractiveProofVisualizer';
 import { FaqAccordion } from '../../components/FaqAccordion';
@@ -63,7 +64,7 @@ const faqItems = [
       <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
       <span>{t(locale, 'hero.badge')}</span>
       <span class="text-zinc-300 dark:text-zinc-600">•</span>
-      <span class="text-indigo-600 dark:text-indigo-400 font-mono">a² + b² = c²</span>
+      <span class="math-tex text-indigo-600 dark:text-indigo-400 font-mono" aria-label="a squared plus b squared equals c squared">a² + b² = c²</span>
     </div>
 
     <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-zinc-900 dark:text-white leading-[1.15] mb-6">
@@ -92,6 +93,10 @@ const faqItems = [
         <span>{t(locale, 'hero.feature_3d')}</span>
       </span>
     </div>
+
+    <div class="max-w-3xl mx-auto mt-8 text-left">
+      <AuthorBadge locale={locale} />
+    </div>
   </section>
 
   <!-- Interactive Master Calculator Section -->
@@ -116,7 +121,7 @@ const faqItems = [
             {t(locale, 'guide.what_is_desc')}
           </p>
           <div class="p-6 rounded-2xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 text-center shadow-sm hover-gradient-card">
-            <span class="font-mono text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400">
+            <span class="math-tex font-mono text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400" aria-label="a squared plus b squared equals c squared">
               a² + b² = c²
             </span>
           </div>
@@ -134,7 +139,7 @@ const faqItems = [
             <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 block mb-2">
               {t(locale, 'guide.solve_c')}
             </span>
-            <div class="font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2">
+            <div class="math-tex font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2" aria-label="c equals square root of a squared plus b squared">
               c = √(a² + b²)
             </div>
             <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
@@ -147,7 +152,7 @@ const faqItems = [
             <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-2">
               {t(locale, 'guide.solve_a')}
             </span>
-            <div class="font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2">
+            <div class="math-tex font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2" aria-label="a equals square root of c squared minus b squared">
               a = √(c² - b²)
             </div>
             <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
@@ -160,7 +165,7 @@ const faqItems = [
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block mb-2">
               {t(locale, 'guide.solve_b')}
             </span>
-            <div class="font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2">
+            <div class="math-tex font-mono text-lg font-extrabold text-zinc-900 dark:text-white mb-2" aria-label="b equals square root of c squared minus a squared">
               b = √(c² - a²)
             </div>
             <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">

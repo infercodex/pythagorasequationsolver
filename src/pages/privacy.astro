@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { ObfuscatedEmail } from '../components/ObfuscatedEmail';
 
 const crumbs = [{ name: 'Privacy Policy' }];
 ---
@@ -17,7 +18,7 @@ const crumbs = [{ name: 'Privacy Policy' }];
         <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">
           Privacy Policy
         </h1>
-        <p class="text-xs text-zinc-500">Last updated: January 2026</p>
+        <p class="text-xs text-zinc-500">Last updated: November 2026</p>
       </div>
 
       <div class="prose prose-zinc dark:prose-invert max-w-none text-sm leading-relaxed space-y-6">
@@ -56,7 +57,7 @@ const crumbs = [{ name: 'Privacy Policy' }];
         <section class="space-y-2">
           <h2 class="text-lg font-bold text-zinc-900 dark:text-zinc-100">5. Contact Us</h2>
           <p>
-            If you have any questions or data privacy requests, please contact our Data Protection Officer at: <a href="mailto:support@pythagorasequationsolver.com" class="text-indigo-600 dark:text-indigo-400 font-mono">support@pythagorasequationsolver.com</a>.
+            If you have any questions or data privacy requests, please contact our Data Protection Officer via: <ObfuscatedEmail client:load variant="inline" />.
           </p>
         </section>
       </div>

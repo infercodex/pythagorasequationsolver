@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { ObfuscatedEmail } from '../../components/ObfuscatedEmail';
 import { SUPPORTED_LOCALES, type SupportedLocale, t } from '../../utils/i18n';
 
 export function getStaticPaths() {
@@ -30,7 +31,7 @@ const crumbs = [{ name: t(locale, 'footer.terms') }];
           By using <strong>pythagorasequationsolver.com</strong>, you agree to these Terms. All calculations are provided free for educational and informational purposes. While we maintain mathematical rigor, users are advised to verify critical engineering calculations with certified professionals.
         </p>
         <p>
-          For questions, contact <a href="mailto:support@pythagorasequationsolver.com" class="text-indigo-600 dark:text-indigo-400 font-mono">support@pythagorasequationsolver.com</a>.
+          For questions, contact <ObfuscatedEmail client:load variant="inline" />.
         </p>
       </div>
     </div>

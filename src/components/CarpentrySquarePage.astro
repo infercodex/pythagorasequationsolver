@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import AuthorBadge from './AuthorBadge.astro';
 import { CarpentrySquareTool } from './calculator/CarpentrySquareTool';
 import { STANDARD_345_MULTIPLIERS } from '../utils/carpentryMath';
 import { getLocalizedPath, t, type SupportedLocale } from '../utils/i18n';
@@ -30,6 +31,17 @@ const crumbs = [
 const softwareApplicationSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
+  datePublished: '2026-01-15T00:00:00Z',
+  dateModified: '2026-11-10T00:00:00Z',
+  author: {
+    '@type': 'Organization',
+    name: 'Pythagoras Equation Solver Editorial Team',
+    url: `${baseUrl}/about-us/`,
+  },
+  reviewedBy: {
+    '@type': 'Person',
+    name: 'Academic Mathematics Review Board',
+  },
   name: '3-4-5 Rule Carpentry & Deck Square Calculator',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
@@ -157,6 +169,7 @@ const breadcrumbSchema = {
           <span>3-4-5 Multiplier Table</span>
         </span>
       </div>
+      <AuthorBadge locale={locale} compact />
     </header>
 
     <CarpentrySquareTool client:load locale={locale} />

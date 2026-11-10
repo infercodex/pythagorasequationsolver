@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { ObfuscatedEmail } from '../../components/ObfuscatedEmail';
 import { SUPPORTED_LOCALES, type SupportedLocale, t } from '../../utils/i18n';
 import { Mail, Clock, Send } from 'lucide-react';
 
@@ -40,9 +41,7 @@ const crumbs = [{ name: t(locale, 'nav.contact') || 'Contact Us' }];
           </div>
           <div>
             <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider block">{t(locale, 'contact.email_title')}</span>
-            <a href="mailto:support@pythagorasequationsolver.com" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 font-mono hover:underline">
-              support@pythagorasequationsolver.com
-            </a>
+            <ObfuscatedEmail client:load variant="card" label={t(locale, 'contact.email_title')} />
           </div>
         </div>
 

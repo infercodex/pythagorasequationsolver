@@ -145,10 +145,13 @@ export const DynamicTriangleCanvas: React.FC<DynamicTriangleCanvasProps> = ({
       </div>
 
       {/* Dynamic SVG Container (Aspect-Ratio Locked + CSS Layout/Paint Containment) */}
+      <figure className="w-full">
       <div className="svg-stage-contain relative w-full max-h-[340px] flex items-center justify-center rounded-2xl bg-gradient-to-b from-zinc-50/80 to-zinc-100/40 dark:from-zinc-900/40 dark:to-zinc-950/80 border border-zinc-200/80 dark:border-zinc-800/80 p-2 overflow-hidden shadow-inner">
         <svg
           ref={svgRef}
           viewBox={`0 0 ${width} ${height}`}
+          role="img"
+          aria-label={`Proportional right triangle diagram: leg a equals ${formatNumber(a, precision)}, leg b equals ${formatNumber(b, precision)}, and right triangle hypotenuse c equals ${formatNumber(c, precision)} computed using the Pythagorean theorem formula.`}
           className="w-full h-full select-none"
           xmlns="http://www.w3.org/2000/svg"
         >
@@ -333,6 +336,10 @@ export const DynamicTriangleCanvas: React.FC<DynamicTriangleCanvasProps> = ({
           </g>
         </svg>
       </div>
+      <figcaption className="text-[11px] text-zinc-500 dark:text-zinc-400 text-center mt-2">
+        Interactive Pythagorean theorem formula diagram illustrating perpendicular legs and right triangle hypotenuse proportions.
+      </figcaption>
+      </figure>
 
       {/* Action footer */}
       <div className="flex items-center justify-between w-full mt-3 text-xs">

@@ -10,6 +10,9 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   site: 'https://pythagorasequationsolver.com',
   trailingSlash: 'always',
+  build: {
+    inlineStylesheets: 'always',
+  },
   adapter: vercel(),
   integrations: [
     react(),

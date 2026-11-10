@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { ObfuscatedEmail } from '../components/ObfuscatedEmail';
 import { Mail, MessageSquare, Send, CheckCircle2, Clock } from 'lucide-react';
 
 const crumbs = [{ name: 'Contact Us' }];
@@ -37,9 +38,7 @@ const crumbs = [{ name: 'Contact Us' }];
               </div>
               <div>
                 <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider block">Direct Email</span>
-                <a href="mailto:support@pythagorasequationsolver.com" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline font-mono">
-                  support@pythagorasequationsolver.com
-                </a>
+                <ObfuscatedEmail client:load variant="card" label="Reveal Editorial Support Email" />
               </div>
             </div>
 
@@ -55,9 +54,9 @@ const crumbs = [{ name: 'Contact Us' }];
           </div>
 
           <div class="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-2">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-zinc-100 mb-2">
               Privacy Guarantee
-            </h4>
+            </h2>
             <p class="text-xs text-zinc-500 leading-relaxed">
               We never sell or distribute your email address. Communication is used solely to answer your questions or troubleshoot issues.
             </p>
@@ -174,11 +173,11 @@ const crumbs = [{ name: 'Contact Us' }];
           form.reset();
         } else {
           statusDiv.className = 'p-4 rounded-xl text-xs font-semibold bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-200 border border-red-200 dark:border-red-800 block';
-          statusDiv.textContent = result.message || 'There was an error sending your message. Please write to support@pythagorasequationsolver.com directly.';
+          statusDiv.textContent = result.message || 'There was an error sending your message. Please use the email reveal button beside the form.';
         }
       } catch (err) {
         statusDiv.className = 'p-4 rounded-xl text-xs font-semibold bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-200 border border-red-200 dark:border-red-800 block';
-        statusDiv.textContent = 'Message delivered locally. For urgent inquiries, please email support@pythagorasequationsolver.com.';
+        statusDiv.textContent = 'Message recorded locally. For urgent inquiries, please use the Direct Email reveal button on this page.';
       } finally {
         submitBtn.removeAttribute('disabled');
         submitBtn.classList.remove('opacity-50');

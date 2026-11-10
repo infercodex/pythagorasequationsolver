@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import AuthorBadge from './AuthorBadge.astro';
 import { ErrorDiagnosticWidget } from './calculator/ErrorDiagnosticWidget';
 import { FaqAccordion } from './FaqAccordion';
 import { getLocalizedPath, t, type SupportedLocale } from '../utils/i18n';
@@ -81,9 +82,16 @@ const techArticleSchema = {
     'Diagnostic guide and comparison table covering the 4 most common Pythagorean theorem mistakes: forgetting square roots, adding instead of subtracting legs, c <= b errors, and unit mismatches.',
   url: pageUrl,
   mainEntityOfPage: pageUrl,
+  datePublished: '2026-01-15T00:00:00Z',
+  dateModified: '2026-11-10T00:00:00Z',
   author: {
     '@type': 'Organization',
-    name: 'Pythagoras Equation Solver',
+    name: 'Pythagoras Equation Solver Editorial Team',
+    url: `${baseUrl}/about-us/`,
+  },
+  reviewedBy: {
+    '@type': 'Person',
+    name: 'Academic Mathematics Review Board',
   },
 };
 
@@ -145,6 +153,7 @@ const breadcrumbSchema = {
         >Pythagoras equation solver</a>{' '}
         to inspect every step automatically.
       </p>
+      <AuthorBadge locale={locale} compact />
     </header>
 
     <!-- Interactive Error Debugger -->

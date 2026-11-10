@@ -179,6 +179,17 @@
   }
 }
 
+/* Native CSS Anchor Triggers (Zero Inline Style Attributes) */
+.anchor-nav-tools { anchor-name: --nav-tools; }
+.anchor-nav-calculators { anchor-name: --nav-calculators; }
+.anchor-nav-guides { anchor-name: --nav-guides; }
+
+/* Semantic Math Formula Container */
+.math-tex {
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+}
+
 /* MWG 1.0 Container Queries & Zero-CLS Layout Containment */
 .calc-container {
   container-type: inline-size;

@@ -28,37 +28,42 @@ const crumbs = [{ name: 'About Us' }];
       </div>
 
       <!-- Core Values -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm">
-          <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
-            <Target className="w-5 h-5" />
+      <section aria-labelledby="principles-heading" class="space-y-4">
+        <h2 id="principles-heading" class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+          Core Engineering &amp; Pedagogical Principles
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+              <Target className="w-5 h-5" />
+            </div>
+            <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">Mathematical Rigor</h3>
+            <p class="text-xs text-zinc-500 leading-relaxed">
+              Every formula is tested against exact radicals, IEEE floating-point edge cases, and certified Euclidean proofs.
+            </p>
           </div>
-          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">Mathematical Rigor</h3>
-          <p class="text-xs text-zinc-500 leading-relaxed">
-            Every formula is tested against exact radicals, IEEE floating-point edge cases, and certified Euclidean proofs.
-          </p>
-        </div>
 
-        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm">
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
-            <Sparkles className="w-5 h-5" />
+          <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+              <Sparkles className="w-5 h-5" />
+            </div>
+            <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">Modern User Experience</h3>
+            <p class="text-xs text-zinc-500 leading-relaxed">
+              No popup ads, no paywalls, and no sluggish widget wrappers. Zero-latency client-side calculations with live SVG rendering.
+            </p>
           </div>
-          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">Modern User Experience</h3>
-          <p class="text-xs text-zinc-500 leading-relaxed">
-            No popup ads, no paywalls, and no sluggish widget wrappers. Zero-latency client-side calculations with live SVG rendering.
-          </p>
-        </div>
 
-        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm">
-          <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
-            <BookOpen className="w-5 h-5" />
+          <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+              <BookOpen className="w-5 h-5" />
+            </div>
+            <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">Pedagogical Clarity</h3>
+            <p class="text-xs text-zinc-500 leading-relaxed">
+              We don't just output an answer; we explain <em>why</em> with full substitutions, radical simplifications, and geometric diagrams.
+            </p>
           </div>
-          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-2">Pedagogical Clarity</h3>
-          <p class="text-xs text-zinc-500 leading-relaxed">
-            We don't just output an answer; we explain <em>why</em> with full substitutions, radical simplifications, and geometric diagrams.
-          </p>
         </div>
-      </div>
+      </section>
 
       <!-- Who We Serve -->
       <div class="p-8 rounded-3xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 space-y-4">
@@ -84,7 +89,7 @@ const crumbs = [{ name: 'About Us' }];
       <!-- Contact Callout -->
       <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <h4 class="text-base font-bold text-zinc-900 dark:text-zinc-100">Have a suggestion or found a bug?</h4>
+          <h2 class="text-base font-bold text-zinc-900 dark:text-zinc-100">Have a suggestion or found a bug?</h2>
           <p class="text-xs text-zinc-500 mt-0.5">We continuously enhance our computational geometry algorithms based on user feedback.</p>
         </div>
         <a

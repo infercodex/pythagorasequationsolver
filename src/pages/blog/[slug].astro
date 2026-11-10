@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AuthorBadge from '../../components/AuthorBadge.astro';
 import { Calendar, Clock, User, ArrowLeft, ArrowRight, Share2 } from 'lucide-react';
 
 export async function getStaticPaths() {
@@ -29,11 +30,12 @@ const otherPosts = allPosts.filter(p => p.id !== post.id).slice(0, 2);
 ---
 
 <BaseLayout
-  title={`${post.data.title} | Pythagoras Equation Solver`}
+  title={post.data.seoTitle || post.data.title}
   description={post.data.description}
   type="article"
   articleMeta={{
     publishedTime: post.data.publishDate.toISOString(),
+    modifiedTime: "2026-11-10T00:00:00Z",
     author: post.data.author,
     category: post.data.category,
   }}
@@ -71,6 +73,8 @@ const otherPosts = allPosts.filter(p => p.id !== post.id).slice(0, 2);
           <span>{post.data.readTime || '5 min read'}</span>
         </span>
       </div>
+
+      <AuthorBadge compact />
     </header>
 
     <!-- Article Markdown Content -->
@@ -81,9 +85,9 @@ const otherPosts = allPosts.filter(p => p.id !== post.id).slice(0, 2);
     <!-- Related Articles -->
     {otherPosts.length > 0 && (
       <div class="mt-16 pt-12 border-t border-zinc-200/80 dark:border-zinc-800/80 space-y-6">
-        <h3 class="text-xl font-bold text-zinc-900 dark:text-zinc-100">
+        <h2 class="text-xl font-bold text-zinc-900 dark:text-zinc-100">
           Continue Reading
-        </h3>
+        </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           {otherPosts.map((related) => (
             <a
@@ -93,9 +97,9 @@ const otherPosts = allPosts.filter(p => p.id !== post.id).slice(0, 2);
               <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider block mb-1">
                 {related.data.category}
               </span>
-              <h4 class="text-sm font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <h3 class="text-sm font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                 {related.data.title}
-              </h4>
+              </h3>
             </a>
           ))}
         </div>

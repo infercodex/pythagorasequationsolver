@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import AuthorBadge from './AuthorBadge.astro';
 import { MissingLegWidget } from './calculator/MissingLegWidget';
 import { t, type SupportedLocale } from '../utils/i18n';
 import {
@@ -191,9 +192,16 @@ const techArticleSchema = {
     'Complete step-by-step guide on how to find leg a of a right triangle and Pythagorean theorem solving for a or b using a = √(c² - b²), with 5 worked examples.',
   url: pageUrl,
   mainEntityOfPage: pageUrl,
+  datePublished: '2026-01-15T00:00:00Z',
+  dateModified: '2026-11-10T00:00:00Z',
   author: {
     '@type': 'Organization',
-    name: 'Pythagoras Equation Solver',
+    name: 'Pythagoras Equation Solver Editorial Team',
+    url: `${baseUrl}/about-us/`,
+  },
+  reviewedBy: {
+    '@type': 'Person',
+    name: 'Academic Mathematics Review Board',
   },
 };
 
@@ -313,6 +321,7 @@ const breadcrumbSchema = {
           <span>Exact Radical &amp; Decimal Outputs</span>
         </span>
       </div>
+      <AuthorBadge locale={locale} compact />
     </header>
 
     <!-- Core Formula Cards (Solving for a vs Solving for b) -->

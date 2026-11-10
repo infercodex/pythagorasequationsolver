@@ -185,6 +185,9 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
 
   return (
     <div className="calc-container w-full max-w-6xl mx-auto space-y-6">
+      <h2 className="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white text-center tracking-tight">
+        {t(locale, 'calc.section_heading') || 'Interactive Right Triangle Calculator'}
+      </h2>
       <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
         {liveAnnouncement}
       </div>

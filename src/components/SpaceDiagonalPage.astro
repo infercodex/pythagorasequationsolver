@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "./Breadcrumbs.astro";
+import AuthorBadge from "./AuthorBadge.astro";
 import { SpaceDiagonalTool } from "./calculator/SpaceDiagonalTool";
 import { getLocalizedPath, t, type SupportedLocale } from "../utils/i18n";
 import { ArrowRight, Box, CheckCircle2, Compass } from "lucide-react";
@@ -32,6 +33,17 @@ const crumbs = [
 const softwareApplicationSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  datePublished: "2026-01-15T00:00:00Z",
+  dateModified: "2026-11-10T00:00:00Z",
+  author: {
+    "@type": "Organization",
+    name: "Pythagoras Equation Solver Editorial Team",
+    url: `${baseUrl}/about-us/`,
+  },
+  reviewedBy: {
+    "@type": "Person",
+    name: "Academic Mathematics Review Board",
+  },
   name: "3D Space Diagonal Solver",
   applicationCategory: "EducationalApplication",
   operatingSystem: "Web Browser",
@@ -159,6 +171,7 @@ const breadcrumbSchema = {
           <span>Volume &amp; Surface Area</span>
         </span>
       </div>
+      <AuthorBadge locale={locale} compact />
     </header>
 
     <SpaceDiagonalTool client:load locale={locale} />
