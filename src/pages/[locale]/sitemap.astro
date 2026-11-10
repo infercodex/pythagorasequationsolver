@@ -35,6 +35,8 @@ const blogPosts = await getCollection('blog');
             <li><a href={getLocalizedPath('/tools/exact-radical-solver/', locale)} class="text-indigo-600 dark:text-indigo-400 hover:underline">{t(locale, 'nav.tool_radical')}</a></li>
             <li><a href={getLocalizedPath('/tools/pythagorean-triples/', locale)} class="text-indigo-600 dark:text-indigo-400 hover:underline">{t(locale, 'nav.tool_triples')}</a></li>
             <li><a href={getLocalizedPath('/tools/special-right-triangles/', locale)} class="text-indigo-600 dark:text-indigo-400 hover:underline">{t(locale, 'nav.tool_special')}</a></li>
+            <li><a href={getLocalizedPath('/tools/coordinate-distance-solver/', locale)} class="text-indigo-600 dark:text-indigo-400 hover:underline">{t(locale, 'nav.tool_coordinate')}</a></li>
+            <li><a href={getLocalizedPath('/tools/3d-pythagoras-solver/', locale)} class="text-indigo-600 dark:text-indigo-400 hover:underline">{t(locale, 'nav.tool_space3d')}</a></li>
             <li><a href={getLocalizedPath('/about-us/', locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">{t(locale, 'footer.about_us')}</a></li>
             <li><a href={getLocalizedPath('/contact-us/', locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">{t(locale, 'footer.contact_support')}</a></li>
             <li><a href={getLocalizedPath('/privacy/', locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">{t(locale, 'footer.privacy')}</a></li>
@@ -47,6 +49,7 @@ const blogPosts = await getCollection('blog');
             <li><a href={getLocalizedPath('/guides/find-missing-leg/', locale)} class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">{t(locale, 'nav.guide_missing_leg')}</a></li>
             <li><a href={getLocalizedPath('/guides/common-pythagorean-errors/', locale)} class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">{t(locale, 'nav.guide_errors')}</a></li>
             <li><a href={getLocalizedPath('/guides/visual-proofs/', locale)} class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">{t(locale, 'nav.guide_visual_proofs')}</a></li>
+            <li><a href={getLocalizedPath('/guides/euclids-proof/', locale)} class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">{t(locale, 'nav.guide_euclid')}</a></li>
             <li><a href={getLocalizedPath('/blog/', locale)} class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">{t(locale, 'nav.blog')}</a></li>
             {blogPosts.map(p => (
               <li><a href={getLocalizedPath(`/blog/${p.id}/`, locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">{p.data.title}</a></li>

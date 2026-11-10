@@ -56,13 +56,13 @@ const { locale = 'en' } = Astro.props;
             </a>
           </li>
           <li>
-            <a href={getLocalizedPath('/blog/3d-pythagorean-theorem-explained/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-              {t(locale, 'footer.solver_3d')}
+            <a href={getLocalizedPath('/tools/coordinate-distance-solver/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              {t(locale, 'nav.tool_coordinate')}
             </a>
           </li>
           <li>
-            <a href={getLocalizedPath('/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-              {t(locale, 'footer.distance_calc')}
+            <a href={getLocalizedPath('/tools/3d-pythagoras-solver/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              {t(locale, 'nav.tool_space3d')}
             </a>
           </li>
         </ul>
@@ -87,6 +87,11 @@ const { locale = 'en' } = Astro.props;
           <li>
             <a href={getLocalizedPath('/guides/visual-proofs/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
               {t(locale, 'nav.guide_visual_proofs')}
+            </a>
+          </li>
+          <li>
+            <a href={getLocalizedPath('/guides/euclids-proof/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              {t(locale, 'nav.guide_euclid')}
             </a>
           </li>
           <li>

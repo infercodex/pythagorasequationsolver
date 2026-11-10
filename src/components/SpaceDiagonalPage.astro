@@ -1,0 +1,251 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import { SpaceDiagonalTool } from "./calculator/SpaceDiagonalTool";
+import { getLocalizedPath, t, type SupportedLocale } from "../utils/i18n";
+import { ArrowRight, Box, CheckCircle2, Compass } from "lucide-react";
+
+interface Props {
+  locale?: SupportedLocale;
+}
+
+const { locale = "en" } = Astro.props;
+
+const baseUrl = "https://www.pythagorasequationsolver.com";
+const pagePath =
+  locale === "en"
+    ? "/tools/3d-pythagoras-solver/"
+    : `/${locale}/tools/3d-pythagoras-solver/`;
+const pageUrl = `${baseUrl}${pagePath}`;
+
+const triplesHref = getLocalizedPath("/tools/pythagorean-triples/", locale);
+const coordHref = getLocalizedPath(
+  "/tools/coordinate-distance-solver/",
+  locale,
+);
+
+const crumbs = [
+  { name: t(locale, "nav.tools_menu") },
+  { name: t(locale, "wave.space3d.crumb") },
+];
+
+const softwareApplicationSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "3D Space Diagonal Solver",
+  applicationCategory: "EducationalApplication",
+  operatingSystem: "Web Browser",
+  url: pageUrl,
+  description:
+    "Interactive 3D Pythagorean theorem solver computing the floor base diagonal, internal 3D space diagonal √(x² + y² + z²), cuboid volume, and surface area with dual-stage derivations.",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+};
+
+const mathSolverSchema = {
+  "@context": "https://schema.org",
+  "@type": "MathSolver",
+  name: "3D Space Diagonal Pythagoras Calculator",
+  url: pageUrl,
+  mathInput: [
+    "Length x (positive real number)",
+    "Width y (positive real number)",
+    "Height z (positive real number)",
+    "d_space = √(x² + y² + z²)",
+  ],
+  potentialAction: {
+    "@type": "SolveMathAction",
+    target: pageUrl,
+    "mathExpression-input": "required name=x, required name=y, required name=z",
+    eduQuestionType: ["3D Solid Geometry", "Space Diagonal Formula"],
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: `${baseUrl}/`,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Tools",
+      item: `${baseUrl}/#calculator`,
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "3D Space Diagonal Solver",
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={t(locale, "wave.space3d.title")}
+  description={t(locale, "wave.space3d.desc")}
+  locale={locale}
+>
+  <Fragment slot="head">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(softwareApplicationSchema)}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(mathSolverSchema)}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(breadcrumbSchema)}
+    />
+  </Fragment>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <Breadcrumbs crumbs={crumbs} locale={locale} includeSchema={false} />
+
+    <header class="space-y-4 max-w-3xl">
+      <div
+        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-xs font-bold text-indigo-700 dark:text-indigo-300"
+      >
+        <Box className="w-3.5 h-3.5" />
+        <span>{t(locale, "wave.space3d.badge")}</span>
+        <span aria-hidden="true">•</span>
+        <span class="font-mono">d = √(x² + y² + z²)</span>
+      </div>
+
+      <h1
+        class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]"
+      >
+        {t(locale, "wave.space3d.h1")}
+      </h1>
+
+      <p
+        class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed"
+      >
+        Calculate the longest straight rod, beam, or internal vector fitting
+        inside a 3D rectangular prism with exact simplified radicals and cuboid
+        surface metrics. Working purely in a flat 2D plane instead? Use our
+        flagship{" "}
+        <a
+          href="https://www.pythagorasequationsolver.com/"
+          class="font-semibold text-indigo-600 dark:text-indigo-400 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-500 transition-colors"
+          >Pythagoras equation solver</a
+        >.
+      </p>
+
+      <div
+        class="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-zinc-600 dark:text-zinc-400"
+      >
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Interactive 3D Wireframe Box</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>2-Stage KaTeX Derivation</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Volume &amp; Surface Area</span>
+        </span>
+      </div>
+    </header>
+
+    <SpaceDiagonalTool client:load locale={locale} />
+
+    <section aria-labelledby="dual-stage-heading" class="space-y-4">
+      <h2
+        id="dual-stage-heading"
+        class="text-2xl font-extrabold text-zinc-900 dark:text-white"
+      >
+        {t(locale, "wave.space3d.explain_h2")}
+      </h2>
+      <div
+        class="p-6 rounded-3xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm space-y-3 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed"
+      >
+        <p>
+          First, apply 2D Pythagoras across the floor rectangle (<code
+            class="font-mono">x</code
+          > by <code class="font-mono">y</code>) to find the base face diagonal <code
+            class="font-mono">d_base² = x² + y²</code
+          >. Because the vertical height edge <code class="font-mono">z</code> stands
+          strictly perpendicular (90°) to every line on the floor, <code
+            class="font-mono">d_base</code
+          > and <code class="font-mono">z</code> form a second vertical right triangle
+          whose hypotenuse is the 3D space diagonal.
+        </p>
+        <p
+          class="font-mono text-xs sm:text-sm p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200/60 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100"
+        >
+          d_space² = d_base² + z² = (x² + y²) + z² ⟹ d_space = √(x² + y² + z²)
+        </p>
+      </div>
+    </section>
+
+    <aside
+      aria-label="Lateral Tools Navigation"
+      class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 grid grid-cols-1 md:grid-cols-2 gap-4"
+    >
+      <a
+        href={triplesHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span
+            class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400"
+          >
+            <Compass className="w-3.5 h-3.5" />
+            <span>Integer Triples</span>
+          </span>
+          <h3
+            class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors"
+          >
+            Pythagorean Triples Validator
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            See why pairs like (3, 4, 5) chain with (5, 12, 13) to build exact
+            3×4×12 Euler bricks.
+          </p>
+        </div>
+        <ArrowRight
+          className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all shrink-0 mt-1"
+        />
+      </a>
+
+      <a
+        href={coordHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-emerald-400 dark:hover:border-emerald-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span
+            class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400"
+          >
+            <Box className="w-3.5 h-3.5" />
+            <span>2D Plane Version</span>
+          </span>
+          <h3
+            class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors"
+          >
+            Coordinate Distance Solver
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Plot (x₁, y₁) and (x₂, y₂) on an interactive Cartesian SVG grid.
+          </p>
+        </div>
+        <ArrowRight
+          className="w-4 h-4 text-zinc-400 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all shrink-0 mt-1"
+        />
+      </a>
+    </aside>
+  </div>
+</BaseLayout>

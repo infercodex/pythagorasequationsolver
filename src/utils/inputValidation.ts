@@ -35,3 +35,24 @@ export function preventInvalidNumberKeys(e: React.KeyboardEvent<HTMLInputElement
   }
 }
 
+/**
+ * Validates any signed finite real number (allows negatives, zero, and decimals).
+ */
+export function validateFiniteInput(raw: string, fieldLabel: string): ValidatedNumberInput {
+  const trimmed = raw.trim();
+  if (trimmed === '' || trimmed === '-' || trimmed === '.' || trimmed === '-.') {
+    return {
+      value: null,
+      error: `Enter a valid number for ${fieldLabel}.`,
+    };
+  }
+  const parsed = Number(trimmed);
+  if (!Number.isFinite(parsed)) {
+    return {
+      value: null,
+      error: `${fieldLabel} must be a finite real number.`,
+    };
+  }
+  return { value: parsed, error: null };
+}
+

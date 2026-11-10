@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { CoordinateDistanceTool } from './calculator/CoordinateDistanceTool';
+import { getLocalizedPath, t, type SupportedLocale } from '../utils/i18n';
+import { ArrowRight, CheckCircle2, LocateFixed, Sparkles } from 'lucide-react';
+
+interface Props {
+  locale?: SupportedLocale;
+}
+
+const { locale = 'en' } = Astro.props;
+
+const baseUrl = 'https://www.pythagorasequationsolver.com';
+const pagePath =
+  locale === 'en'
+    ? '/tools/coordinate-distance-solver/'
+    : `/${locale}/tools/coordinate-distance-solver/`;
+const pageUrl = `${baseUrl}${pagePath}`;
+
+const exactRadicalHref = getLocalizedPath('/tools/exact-radical-solver/', locale);
+const space3dHref = getLocalizedPath('/tools/3d-pythagoras-solver/', locale);
+
+const crumbs = [
+  { name: t(locale, 'nav.tools_menu') },
+  { name: t(locale, 'wave.coord.crumb') },
+];
+
+const softwareApplicationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Coordinate Distance & Midpoint Solver',
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Web Browser',
+  url: pageUrl,
+  description:
+    'Interactive 2D Cartesian distance formula calculator computing exact simplified radical distances, decimals, midpoints, slopes, and inclination angles on an SVG plane.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+};
+
+const mathSolverSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MathSolver',
+  name: '2D Coordinate Distance Formula Solver',
+  url: pageUrl,
+  mathInput: [
+    'Point 1 coordinates (x1, y1)',
+    'Point 2 coordinates (x2, y2)',
+    'd = √((x2 - x1)² + (y2 - y1)²)',
+  ],
+  potentialAction: {
+    '@type': 'SolveMathAction',
+    target: pageUrl,
+    'mathExpression-input': 'required name=x1, required name=y1, required name=x2, required name=y2',
+    eduQuestionType: ['Euclidean Distance Formula', 'Analytic Geometry'],
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${baseUrl}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Tools',
+      item: `${baseUrl}/#calculator`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Coordinate Distance Solver',
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={t(locale, 'wave.coord.title')}
+  description={t(locale, 'wave.coord.desc')}
+  locale={locale}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(softwareApplicationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(mathSolverSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <Breadcrumbs crumbs={crumbs} locale={locale} includeSchema={false} />
+
+    <header class="space-y-4 max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-xs font-bold text-indigo-700 dark:text-indigo-300">
+        <LocateFixed className="w-3.5 h-3.5" />
+        <span>{t(locale, 'wave.coord.badge')}</span>
+        <span aria-hidden="true">•</span>
+        <span class="font-mono">d = √(Δx² + Δy²)</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
+        {t(locale, 'wave.coord.h1')}
+      </h1>
+
+      <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        Plot any two points <code class="font-mono">(x₁, y₁)</code> and <code class="font-mono">(x₂, y₂)</code> on the Cartesian plane to compute exact radical distance, midpoint, slope, and inclination angle. Looking for standard triangle side lengths or inverse trigonometry? Visit our root{' '}
+        <a
+          href="https://www.pythagorasequationsolver.com/"
+          class="font-semibold text-indigo-600 dark:text-indigo-400 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-500 transition-colors"
+        >Pythagoras equation solver</a>.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Interactive SVG Coordinate Grid</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Simplified Exact Radicals</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Midpoint, Slope &amp; Angle</span>
+        </span>
+      </div>
+    </header>
+
+    <CoordinateDistanceTool client:load locale={locale} />
+
+    <section aria-labelledby="distance-mapping-heading" class="space-y-4">
+      <h2 id="distance-mapping-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        {t(locale, 'wave.coord.formula_h2')}
+      </h2>
+      <div class="p-6 rounded-3xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm space-y-3 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        <p>
+          Every non-vertical, non-horizontal segment between two points forms the hypotenuse <code class="font-mono font-bold">c</code> of an invisible right triangle whose horizontal run is <code class="font-mono">a = dx = |x₂ - x₁|</code> and whose vertical rise is <code class="font-mono">b = dy = |y₂ - y₁|</code>.
+        </p>
+        <p class="font-mono text-xs sm:text-sm p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200/60 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100">
+          a² + b² = c²  ⟹  (|x₂ - x₁|)² + (|y₂ - y₁|)² = d²  ⟹  d = √((x₂ - x₁)² + (y₂ - y₁)²)
+        </p>
+      </div>
+    </section>
+
+    <aside
+      aria-label="Lateral Tools Navigation"
+      class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 grid grid-cols-1 md:grid-cols-2 gap-4"
+    >
+      <a
+        href={exactRadicalHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Symbolic Simplifier</span>
+          </span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+            Exact Radical Form Hypotenuse Solver
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Break down square roots into k√m using prime factorization in 5 steps.
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+
+      <a
+        href={space3dHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-emerald-400 dark:hover:border-emerald-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <LocateFixed className="w-3.5 h-3.5" />
+            <span>Next Dimension</span>
+          </span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            3D Space Diagonal Solver
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Extend 2D coordinate distance to 3D cuboid diagonals √(x² + y² + z²).
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+    </aside>
+  </div>
+</BaseLayout>
+
