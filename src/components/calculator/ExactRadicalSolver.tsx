@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { startTransition, useEffect, useMemo, useState } from 'react';
 import {
   solveExactRadical,
   type HypotenuseRadicalSolution,
@@ -39,6 +39,8 @@ export const ExactRadicalSolver: React.FC<ExactRadicalSolverProps> = ({
 }) => {
   const [legAInput, setLegAInput] = useState<string>('6');
   const [legBInput, setLegBInput] = useState<string>('3');
+  const [calcLegA, setCalcLegA] = useState<string>('6');
+  const [calcLegB, setCalcLegB] = useState<string>('3');
   const [displayMode, setDisplayMode] = useState<DisplayMode>('radical');
   const [precision, setPrecision] = useState<number>(4);
   const [stepsExpanded, setStepsExpanded] = useState<boolean>(true);
@@ -52,14 +54,19 @@ export const ExactRadicalSolver: React.FC<ExactRadicalSolverProps> = ({
     const paramB = params.get('b');
     if (paramA !== null && Number(paramA) > 0 && Number.isFinite(Number(paramA))) {
       setLegAInput(paramA);
+      startTransition(() => setCalcLegA(paramA));
     }
     if (paramB !== null && Number(paramB) > 0 && Number.isFinite(Number(paramB))) {
       setLegBInput(paramB);
+      startTransition(() => setCalcLegB(paramB));
     }
   }, []);
 
   const legACheck = useMemo(() => validatePositiveInput(legAInput, 'Leg a'), [legAInput]);
   const legBCheck = useMemo(() => validatePositiveInput(legBInput, 'Leg b'), [legBInput]);
+
+  const deferredLegACheck = useMemo(() => validatePositiveInput(calcLegA, 'Leg a'), [calcLegA]);
+  const deferredLegBCheck = useMemo(() => validatePositiveInput(calcLegB, 'Leg b'), [calcLegB]);
 
   const calculation = useMemo<{
     a: number;
@@ -71,11 +78,11 @@ export const ExactRadicalSolver: React.FC<ExactRadicalSolverProps> = ({
     inradius: number;
     circumradius: number;
   } | null>(() => {
-    if (legACheck.value === null || legBCheck.value === null) {
+    if (deferredLegACheck.value === null || deferredLegBCheck.value === null) {
       return null;
     }
-    const a = legACheck.value;
-    const b = legBCheck.value;
+    const a = deferredLegACheck.value;
+    const b = deferredLegBCheck.value;
     const solution = solveExactRadical(a, b);
     const c = solution.decimal;
     const alphaDeg = (Math.atan2(a, b) * 180) / Math.PI;
@@ -90,7 +97,7 @@ export const ExactRadicalSolver: React.FC<ExactRadicalSolverProps> = ({
       inradius: (a + b - c) / 2,
       circumradius: c / 2,
     };
-  }, [legACheck.value, legBCheck.value]);
+  }, [deferredLegACheck.value, deferredLegBCheck.value]);
 
   const derivationSteps = useMemo<DerivationStep[]>(() => {
     if (!calculation) return [];
@@ -168,24 +175,42 @@ export const ExactRadicalSolver: React.FC<ExactRadicalSolverProps> = ({
 
   const handleLegChange = (
     raw: string,
-    setter: React.Dispatch<React.SetStateAction<string>>
+    setter: React.Dispatch<React.SetStateAction<string>>,
+    deferredSetter: React.Dispatch<React.SetStateAction<string>>
   ) => {
     // Reject any pasted or typed negative sign immediately
     if (raw.includes('-')) return;
     setter(raw);
+    startTransition(() => {
+      deferredSetter(raw);
+    });
   };
 
   const applyPreset = (aVal: number, bVal: number) => {
-    setLegAInput(String(aVal));
-    setLegBInput(String(bVal));
+    const aStr = String(aVal);
+    const bStr = String(bVal);
+    setLegAInput(aStr);
+    setLegBInput(bStr);
+    startTransition(() => {
+      setCalcLegA(aStr);
+      setCalcLegB(bStr);
+    });
   };
 
   const handleReset = () => {
     setLegAInput('6');
     setLegBInput('3');
-    setDisplayMode('radical');
-    setPrecision(4);
+    startTransition(() => {
+      setCalcLegA('6');
+      setCalcLegB('3');
+      setDisplayMode('radical');
+      setPrecision(4);
+    });
   };
+
+  const liveAnnouncement = calculation
+    ? `Result updated: Hypotenuse is ${calculation.solution.exact.replace(/√/g, 'radical ')}, approximately ${formatNumber(calculation.solution.decimal, precision)}.`
+    : legACheck.error || legBCheck.error || 'Enter positive values for Leg a and Leg b.';
 
   const handleCopy = (type: 'steps' | 'latex') => {
     if (!calculation || typeof navigator === 'undefined') return;
@@ -208,12 +233,16 @@ export const ExactRadicalSolver: React.FC<ExactRadicalSolverProps> = ({
     <section
       id="calculator"
       aria-labelledby="exact-radical-tool-heading"
-      className="space-y-8"
+      className="calc-container space-y-8"
     >
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {liveAnnouncement}
+      </div>
+
       <div className="p-6 md:p-8 rounded-3xl glass-panel shadow-xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="calc-cq-split">
           {/* Left Column: Accessible Inputs & Controls */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="space-y-6">
             <div className="flex items-center justify-between gap-3">
               <h2
                 id="exact-radical-tool-heading"
@@ -257,7 +286,7 @@ export const ExactRadicalSolver: React.FC<ExactRadicalSolverProps> = ({
                   inputMode="decimal"
                   value={legAInput}
                   onKeyDown={preventInvalidNumberKeys}
-                  onChange={(e) => handleLegChange(e.target.value, setLegAInput)}
+                  onChange={(e) => handleLegChange(e.target.value, setLegAInput, setCalcLegA)}
                   aria-invalid={legACheck.error !== null}
                   aria-describedby={legACheck.error ? 'leg-a-error' : 'leg-a-help'}
                   placeholder="e.g. 6"
@@ -307,7 +336,7 @@ export const ExactRadicalSolver: React.FC<ExactRadicalSolverProps> = ({
                   inputMode="decimal"
                   value={legBInput}
                   onKeyDown={preventInvalidNumberKeys}
-                  onChange={(e) => handleLegChange(e.target.value, setLegBInput)}
+                  onChange={(e) => handleLegChange(e.target.value, setLegBInput, setCalcLegB)}
                   aria-invalid={legBCheck.error !== null}
                   aria-describedby={legBCheck.error ? 'leg-b-error' : 'leg-b-help'}
                   placeholder="e.g. 3"
@@ -344,15 +373,22 @@ export const ExactRadicalSolver: React.FC<ExactRadicalSolverProps> = ({
                 </label>
                 <select
                   id="precision-select"
+                  aria-describedby="precision-help"
                   value={precision}
-                  onChange={(e) => setPrecision(Number(e.target.value))}
-                  className="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-mono text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                  onChange={(e) => {
+                    const val = Number(e.target.value);
+                    startTransition(() => setPrecision(val));
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-mono text-zinc-800 dark:text-zinc-200 focus:ring-2 focus:ring-indigo-500/50"
                 >
                   <option value={2}>2 decimals</option>
                   <option value={4}>4 decimals</option>
                   <option value={6}>6 decimals</option>
                   <option value={8}>8 decimals</option>
                 </select>
+                <span id="precision-help" className="sr-only">
+                  Select decimal rounding precision for the hypotenuse output.
+                </span>
               </div>
             </div>
 
@@ -395,9 +431,9 @@ export const ExactRadicalSolver: React.FC<ExactRadicalSolverProps> = ({
           </div>
 
           {/* Right Column: Interactive Display Toggle, Primary Output & Live Canvas */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="space-y-6">
             {/* Result Card */}
-            <div className="p-6 rounded-2xl bg-zinc-50/90 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800/80 space-y-5">
+            <div className="p-6 rounded-2xl bg-zinc-50/90 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800/80 space-y-5 cls-card-contain">
               {/* Mode Toggle */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -551,7 +587,7 @@ export const ExactRadicalSolver: React.FC<ExactRadicalSolverProps> = ({
 
       {/* Collapsible / Expanded 5-Step Mathematical Derivation Card */}
       {calculation && (
-        <div className="rounded-3xl glass-panel shadow-lg overflow-hidden hover-gradient-card">
+        <div className="derivation-contain rounded-3xl glass-panel shadow-lg overflow-hidden hover-gradient-card">
           <button
             type="button"
             aria-expanded={stepsExpanded}

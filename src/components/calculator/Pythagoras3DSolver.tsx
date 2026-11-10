@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useDeferredValue, useState, useMemo } from 'react';
 import { solve3DPythagoras, formatNumber } from '../../utils/pythagorasMath';
 import { t } from '../../utils/i18n';
 import { Box, Copy, Check, ArrowRight } from 'lucide-react';
@@ -13,18 +13,21 @@ export const Pythagoras3DSolver: React.FC<Pythagoras3DSolverProps> = ({ locale =
   const [height, setHeight] = useState<string>('12');
   const [unit, setUnit] = useState<string>('cm');
   const [copied, setCopied] = useState<boolean>(false);
+  const dLength = useDeferredValue(length);
+  const dWidth = useDeferredValue(width);
+  const dHeight = useDeferredValue(height);
 
   const result = useMemo(() => {
-    const l = parseFloat(length);
-    const w = parseFloat(width);
-    const h = parseFloat(height);
+    const l = parseFloat(dLength);
+    const w = parseFloat(dWidth);
+    const h = parseFloat(dHeight);
     if (!l || !w || !h || l < 0 || w < 0 || h < 0) return null;
     try {
       return solve3DPythagoras(l, w, h, unit, 4);
     } catch {
       return null;
     }
-  }, [length, width, height, unit]);
+  }, [dLength, dWidth, dHeight, unit]);
 
   const handleCopySteps = () => {
     if (!result) return;
@@ -37,7 +40,12 @@ export const Pythagoras3DSolver: React.FC<Pythagoras3DSolverProps> = ({ locale =
   };
 
   return (
-    <div className="space-y-6">
+    <div className="calc-container space-y-6">
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {result
+          ? `3D space diagonal updated: ${formatNumber(result.spaceDiagonal, 4)} ${result.unit}`
+          : 'Enter positive 3D box dimensions.'}
+      </div>
       <div className="p-6 rounded-2xl bg-white/70 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm backdrop-blur-md">
         <div className="flex items-center gap-2 mb-2">
           <Box className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -50,52 +58,64 @@ export const Pythagoras3DSolver: React.FC<Pythagoras3DSolverProps> = ({ locale =
         </p>
 
         {/* Inputs */}
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
+        <span id="solver3d-help" className="sr-only">Enter length, width, and height dimensions greater than zero.</span>
+        <div className="calc-cq-inputs-2 mb-6">
           <div>
-            <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+            <label htmlFor="s3d-length" className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
               {t(locale, 'solver3d.length')}
             </label>
             <input
+              id="s3d-length"
               type="number"
               value={length}
+              aria-describedby="solver3d-help"
+              aria-invalid={!length || parseFloat(length) < 0}
               onChange={(e) => setLength(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:ring-2 focus:ring-indigo-500/50"
               placeholder="e.g. 4"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+            <label htmlFor="s3d-width" className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
               {t(locale, 'solver3d.width')}
             </label>
             <input
+              id="s3d-width"
               type="number"
               value={width}
+              aria-describedby="solver3d-help"
+              aria-invalid={!width || parseFloat(width) < 0}
               onChange={(e) => setWidth(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:ring-2 focus:ring-indigo-500/50"
               placeholder="e.g. 3"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+            <label htmlFor="s3d-height" className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
               {t(locale, 'solver3d.height')}
             </label>
             <input
+              id="s3d-height"
               type="number"
               value={height}
+              aria-describedby="solver3d-help"
+              aria-invalid={!height || parseFloat(height) < 0}
               onChange={(e) => setHeight(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:ring-2 focus:ring-indigo-500/50"
               placeholder="e.g. 12"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+            <label htmlFor="s3d-unit" className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
               {t(locale, 'calc.unit')}
             </label>
             <select
+              id="s3d-unit"
               value={unit}
               onChange={(e) => setUnit(e.target.value)}
               aria-label="3D Unit of measurement"
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              aria-describedby="solver3d-help"
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 text-sm focus:ring-2 focus:ring-indigo-500/50"
             >
               <option value="">Dimensionless</option>
               <option value="cm">cm (centimeter)</option>

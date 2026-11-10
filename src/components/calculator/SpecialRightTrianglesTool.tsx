@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { startTransition, useMemo, useState } from 'react';
 import {
   solve30_60_90,
   solve45_45_90,
@@ -26,6 +26,7 @@ export const SpecialRightTrianglesTool: React.FC<SpecialRightTrianglesToolProps>
   const [side45, setSide45] = useState<Special45InputSide>('leg');
   const [side30, setSide30] = useState<Special30InputSide>('shortLeg');
   const [valueInput, setValueInput] = useState<string>('5');
+  const [calcValue, setCalcValue] = useState<string>('5');
   const [copiedType, setCopiedType] = useState<'latex' | 'steps' | null>(null);
 
   const inputCheck = useMemo(
@@ -33,16 +34,25 @@ export const SpecialRightTrianglesTool: React.FC<SpecialRightTrianglesToolProps>
     [valueInput]
   );
 
+  const deferredInputCheck = useMemo(
+    () => validatePositiveInput(calcValue, 'Known side length'),
+    [calcValue]
+  );
+
   const solution = useMemo<SpecialRightTriangleSolution | null>(() => {
-    if (inputCheck.value === null) return null;
+    if (deferredInputCheck.value === null) return null;
     try {
       return triangleType === '45-45-90'
-        ? solve45_45_90(inputCheck.value, side45)
-        : solve30_60_90(inputCheck.value, side30);
+        ? solve45_45_90(deferredInputCheck.value, side45)
+        : solve30_60_90(deferredInputCheck.value, side30);
     } catch {
       return null;
     }
-  }, [inputCheck.value, triangleType, side45, side30]);
+  }, [deferredInputCheck.value, triangleType, side45, side30]);
+
+  const liveAnnouncement = solution
+    ? `Result updated: ${solution.type} triangle legs are ${solution.shortLeg.exact.replace(/√/g, 'radical ')} and ${solution.longLeg.exact.replace(/√/g, 'radical ')}, hypotenuse is ${solution.hypotenuse.exact.replace(/√/g, 'radical ')}.`
+    : inputCheck.error || 'Enter a positive side length.';
 
   const handleCopy = (kind: 'latex' | 'steps') => {
     if (!solution || typeof navigator === 'undefined') return;
@@ -87,8 +97,12 @@ export const SpecialRightTrianglesTool: React.FC<SpecialRightTrianglesToolProps>
     <section
       id="calculator"
       aria-labelledby="special-triangles-tool-title"
-      className="space-y-8"
+      className="calc-container space-y-8"
     >
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {liveAnnouncement}
+      </div>
+
       <div className="p-6 md:p-8 rounded-3xl glass-panel shadow-xl space-y-6">
         {/* Interactive Triangle Tabs */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-200/80 dark:border-zinc-800/80">
@@ -142,9 +156,9 @@ export const SpecialRightTrianglesTool: React.FC<SpecialRightTrianglesToolProps>
         </div>
 
         {/* Inputs & Proportional Diagram Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="calc-cq-split">
           {/* Left Controls */}
-          <div className="lg:col-span-5 space-y-5">
+          <div className="space-y-5">
             <div>
               <span className="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
                 Known Side Given
@@ -225,18 +239,24 @@ export const SpecialRightTrianglesTool: React.FC<SpecialRightTrianglesToolProps>
                 onKeyDown={preventInvalidNumberKeys}
                 onChange={(e) => {
                   if (e.target.value.includes('-')) return;
-                  setValueInput(e.target.value);
+                  const val = e.target.value;
+                  setValueInput(val);
+                  startTransition(() => setCalcValue(val));
                 }}
                 aria-invalid={inputCheck.error !== null}
-                className={`w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border font-mono text-base text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 transition-all ${
+                aria-describedby={inputCheck.error ? 'special-side-error' : 'special-side-help'}
+                className={`w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border font-mono text-base text-zinc-900 dark:text-zinc-100 focus:ring-2 transition-all ${
                   inputCheck.error
                     ? 'border-red-500 focus:ring-red-500/40'
                     : 'border-zinc-200 dark:border-zinc-700 focus:ring-indigo-500/50'
                 }`}
               />
+              <span id="special-side-help" className="sr-only">
+                Enter a strictly positive side length for the selected special right triangle.
+              </span>
               {inputCheck.error && (
                 <div className="mt-2 space-y-2">
-                  <p role="alert" className="text-xs text-red-600 dark:text-red-400 flex items-center gap-1.5 font-medium">
+                  <p id="special-side-error" role="alert" className="text-xs text-red-600 dark:text-red-400 flex items-center gap-1.5 font-medium">
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                     <span>{inputCheck.error}</span>
                   </p>
@@ -254,21 +274,21 @@ export const SpecialRightTrianglesTool: React.FC<SpecialRightTrianglesToolProps>
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => { setSide45('leg'); setValueInput('5'); }}
+                    onClick={() => { setSide45('leg'); setValueInput('5'); startTransition(() => setCalcValue('5')); }}
                     className="btn-gradient-hover px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-mono font-semibold cursor-pointer"
                   >
                     Leg a = 5 → c = 5√2
                   </button>
                   <button
                     type="button"
-                    onClick={() => { setSide45('hypotenuse'); setValueInput('8'); }}
+                    onClick={() => { setSide45('hypotenuse'); setValueInput('8'); startTransition(() => setCalcValue('8')); }}
                     className="btn-gradient-hover px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-mono font-semibold cursor-pointer"
                   >
                     c = 8 → a = 4√2
                   </button>
                   <button
                     type="button"
-                    onClick={() => { setSide45('hypotenuse'); setValueInput('7'); }}
+                    onClick={() => { setSide45('hypotenuse'); setValueInput('7'); startTransition(() => setCalcValue('7')); }}
                     className="btn-gradient-hover px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-mono font-semibold cursor-pointer"
                   >
                     c = 7 → (7√2)/2
@@ -278,21 +298,21 @@ export const SpecialRightTrianglesTool: React.FC<SpecialRightTrianglesToolProps>
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => { setSide30('shortLeg'); setValueInput('5'); }}
+                    onClick={() => { setSide30('shortLeg'); setValueInput('5'); startTransition(() => setCalcValue('5')); }}
                     className="btn-gradient-hover px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-mono font-semibold cursor-pointer"
                   >
                     a = 5 → 5√3, 10
                   </button>
                   <button
                     type="button"
-                    onClick={() => { setSide30('longLeg'); setValueInput('6'); }}
+                    onClick={() => { setSide30('longLeg'); setValueInput('6'); startTransition(() => setCalcValue('6')); }}
                     className="btn-gradient-hover px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-mono font-semibold cursor-pointer"
                   >
                     b = 6 → 2√3, 4√3
                   </button>
                   <button
                     type="button"
-                    onClick={() => { setSide30('hypotenuse'); setValueInput('12'); }}
+                    onClick={() => { setSide30('hypotenuse'); setValueInput('12'); startTransition(() => setCalcValue('12')); }}
                     className="btn-gradient-hover px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-mono font-semibold cursor-pointer"
                   >
                     c = 12 → 6, 6√3
@@ -303,11 +323,11 @@ export const SpecialRightTrianglesTool: React.FC<SpecialRightTrianglesToolProps>
           </div>
 
           {/* Right: Live Proportional SVG & Side Output Grid */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="space-y-5">
             {/* Live SVG Canvas with Exact Angles & Radical Labels */}
             {solution && (
               <>
-                <div className="p-4 rounded-2xl bg-zinc-50/90 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800 flex flex-col items-center">
+                <div className="svg-stage-contain p-4 rounded-2xl bg-zinc-50/90 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800 flex flex-col items-center">
                   <div className="w-full flex items-center justify-between text-xs mb-2">
                     <span className="font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                       Ratio {solution.ratioLabel}
@@ -485,7 +505,7 @@ export const SpecialRightTrianglesTool: React.FC<SpecialRightTrianglesToolProps>
 
       {/* Derivation Card: Geometric Shortcut vs Full Standard Pythagorean Computation */}
       {solution && (
-        <div className="p-6 md:p-8 rounded-3xl glass-panel shadow-lg space-y-6 hover-gradient-card">
+        <div className="derivation-contain p-6 md:p-8 rounded-3xl glass-panel shadow-lg space-y-6 hover-gradient-card">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-indigo-500" />
             <h3 className="text-lg font-extrabold text-zinc-900 dark:text-white">

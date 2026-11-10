@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { startTransition, useDeferredValue, useState, useMemo, useEffect } from 'react';
 import {
   solveRightTriangle,
   formatNumber,
@@ -76,14 +76,22 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
     }
   }, []);
 
+  // Deferred values keep keystrokes immediate while scheduling heavy solves non-blockingly
+  const deferredSideA = useDeferredValue(sideA);
+  const deferredSideB = useDeferredValue(sideB);
+  const deferredSideC = useDeferredValue(sideC);
+  const deferredAlpha = useDeferredValue(angleAlpha);
+  const deferredBeta = useDeferredValue(angleBeta);
+  const deferredArea = useDeferredValue(areaInput);
+
   // Solve calculation memo
   const { solution, error } = useMemo(() => {
-    const a = sideA.trim() !== '' ? parseFloat(sideA) : undefined;
-    const b = sideB.trim() !== '' ? parseFloat(sideB) : undefined;
-    const c = sideC.trim() !== '' ? parseFloat(sideC) : undefined;
-    const alphaDeg = angleAlpha.trim() !== '' ? parseFloat(angleAlpha) : undefined;
-    const betaDeg = angleBeta.trim() !== '' ? parseFloat(angleBeta) : undefined;
-    const area = areaInput.trim() !== '' ? parseFloat(areaInput) : undefined;
+    const a = deferredSideA.trim() !== '' ? parseFloat(deferredSideA) : undefined;
+    const b = deferredSideB.trim() !== '' ? parseFloat(deferredSideB) : undefined;
+    const c = deferredSideC.trim() !== '' ? parseFloat(deferredSideC) : undefined;
+    const alphaDeg = deferredAlpha.trim() !== '' ? parseFloat(deferredAlpha) : undefined;
+    const betaDeg = deferredBeta.trim() !== '' ? parseFloat(deferredBeta) : undefined;
+    const area = deferredArea.trim() !== '' ? parseFloat(deferredArea) : undefined;
 
     // Count provided inputs
     const count = [a, b, c, alphaDeg, betaDeg, area].filter(v => v !== undefined && !isNaN(v) && v > 0).length;
@@ -110,7 +118,11 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
     } catch (err: any) {
       return { solution: null, error: err.message || 'Invalid triangle parameters.' };
     }
-  }, [sideA, sideB, sideC, angleAlpha, angleBeta, areaInput, unit, precision]);
+  }, [deferredSideA, deferredSideB, deferredSideC, deferredAlpha, deferredBeta, deferredArea, unit, precision, locale]);
+
+  const liveAnnouncement = solution
+    ? `Result updated: a is ${formatNumber(solution.a, precision)}, b is ${formatNumber(solution.b, precision)}, hypotenuse c is ${formatNumber(solution.c, precision)}.`
+    : error || t(locale, 'calc.awaiting_inputs');
 
   // Handle Preset Load
   const loadPreset = (a: number | string, b: number | string, c: number | string) => {
@@ -172,18 +184,20 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto space-y-6">
+    <div className="calc-container w-full max-w-6xl mx-auto space-y-6">
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {liveAnnouncement}
+      </div>
       {/* Apple-style Tab Bar */}
       <div className="flex items-center justify-start sm:justify-center overflow-x-auto pb-2 scrollbar-none">
         <div className="flex items-center p-1.5 rounded-2xl bg-zinc-100/90 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/80 shadow-inner backdrop-blur-md">
           <button
             type="button"
-            onClick={() => setActiveTab('triangle')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
-              activeTab === 'triangle'
+            onClick={() => startTransition(() => setActiveTab('triangle'))}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap ${activeTab === 'triangle'
                 ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm ring-1 ring-zinc-900/5 dark:ring-white/10'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-gradient-to-r hover:from-indigo-50/50 hover:to-purple-50/50 dark:hover:from-indigo-950/30 dark:hover:to-purple-950/30'
-            }`}
+              }`}
           >
             <Calculator className="w-4 h-4 text-indigo-500" />
             <span>{t(locale, 'tab.triangle')}</span>
@@ -191,12 +205,11 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
 
           <button
             type="button"
-            onClick={() => setActiveTab('triples')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
-              activeTab === 'triples'
+            onClick={() => startTransition(() => setActiveTab('triples'))}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap ${activeTab === 'triples'
                 ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm ring-1 ring-zinc-900/5 dark:ring-white/10'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-gradient-to-r hover:from-amber-50/50 hover:to-orange-50/50 dark:hover:from-amber-950/30 dark:hover:to-orange-950/30'
-            }`}
+              }`}
           >
             <Sparkles className="w-4 h-4 text-amber-500" />
             <span>{t(locale, 'tab.triples')}</span>
@@ -204,12 +217,11 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
 
           <button
             type="button"
-            onClick={() => setActiveTab('3d')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
-              activeTab === '3d'
+            onClick={() => startTransition(() => setActiveTab('3d'))}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap ${activeTab === '3d'
                 ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm ring-1 ring-zinc-900/5 dark:ring-white/10'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-gradient-to-r hover:from-emerald-50/50 hover:to-teal-50/50 dark:hover:from-emerald-950/30 dark:hover:to-teal-950/30'
-            }`}
+              }`}
           >
             <Box className="w-4 h-4 text-emerald-500" />
             <span>{t(locale, 'tab.3d')}</span>
@@ -217,12 +229,11 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
 
           <button
             type="button"
-            onClick={() => setActiveTab('distance')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
-              activeTab === 'distance'
+            onClick={() => startTransition(() => setActiveTab('distance'))}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap ${activeTab === 'distance'
                 ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm ring-1 ring-zinc-900/5 dark:ring-white/10'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-gradient-to-r hover:from-blue-50/50 hover:to-indigo-50/50 dark:hover:from-blue-950/30 dark:hover:to-indigo-950/30'
-            }`}
+              }`}
           >
             <MapPin className="w-4 h-4 text-blue-500" />
             <span>{t(locale, 'tab.distance')}</span>
@@ -230,12 +241,11 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
 
           <button
             type="button"
-            onClick={() => setActiveTab('converse')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
-              activeTab === 'converse'
+            onClick={() => startTransition(() => setActiveTab('converse'))}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap ${activeTab === 'converse'
                 ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm ring-1 ring-zinc-900/5 dark:ring-white/10'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-gradient-to-r hover:from-purple-50/50 hover:to-pink-50/50 dark:hover:from-purple-950/30 dark:hover:to-pink-950/30'
-            }`}
+              }`}
           >
             <Compass className="w-4 h-4 text-purple-500" />
             <span>{t(locale, 'tab.converse')}</span>
@@ -248,10 +258,10 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
         <div className="space-y-6">
           {/* Main Card with Split Layout */}
           <div className="p-6 md:p-8 rounded-3xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800/80 shadow-xl backdrop-blur-xl">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              
-              {/* Left Column: Inputs & Settings (5 cols) */}
-              <div className="lg:col-span-5 space-y-6">
+            <div className="calc-cq-split">
+
+              {/* Left Column: Inputs & Settings */}
+              <div className="space-y-6">
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
@@ -276,20 +286,23 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
                     {/* Side a */}
                     <div>
                       <div className="flex items-center justify-between text-xs font-semibold mb-1">
-                        <label className="text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
+                        <label htmlFor="master-side-a" className="text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
                           <span className="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
                           <span>{t(locale, 'calc.side_a')}</span>
                         </label>
-                        <span className="text-[11px] text-zinc-400 font-mono">{t(locale, 'calc.side_a_desc')}</span>
+                        <span id="master-side-a-desc" className="text-[11px] text-zinc-400 font-mono">{t(locale, 'calc.side_a_desc')}</span>
                       </div>
                       <div className="relative">
                         <input
+                          id="master-side-a"
                           type="number"
                           step="any"
                           value={sideA}
+                          aria-describedby="master-side-a-desc"
+                          aria-invalid={sideA.trim() !== '' && (isNaN(Number(sideA)) || Number(sideA) <= 0)}
                           onChange={(e) => setSideA(e.target.value)}
                           placeholder="e.g. 3"
-                          className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50 hover:border-indigo-400/60 dark:hover:border-indigo-500/60 transition-all"
+                          className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:ring-2 focus:ring-indigo-500/50 hover:border-indigo-400/60 dark:hover:border-indigo-500/60 transition-all"
                         />
                         <span className="absolute right-3.5 top-2.5 text-xs font-medium text-zinc-400 pointer-events-none">
                           {unit}
@@ -300,20 +313,23 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
                     {/* Side b */}
                     <div>
                       <div className="flex items-center justify-between text-xs font-semibold mb-1">
-                        <label className="text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
+                        <label htmlFor="master-side-b" className="text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
                           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                           <span>{t(locale, 'calc.side_b')}</span>
                         </label>
-                        <span className="text-[11px] text-zinc-400 font-mono">{t(locale, 'calc.side_b_desc')}</span>
+                        <span id="master-side-b-desc" className="text-[11px] text-zinc-400 font-mono">{t(locale, 'calc.side_b_desc')}</span>
                       </div>
                       <div className="relative">
                         <input
+                          id="master-side-b"
                           type="number"
                           step="any"
                           value={sideB}
+                          aria-describedby="master-side-b-desc"
+                          aria-invalid={sideB.trim() !== '' && (isNaN(Number(sideB)) || Number(sideB) <= 0)}
                           onChange={(e) => setSideB(e.target.value)}
                           placeholder="e.g. 4"
-                          className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/50 hover:border-emerald-400/60 dark:hover:border-emerald-500/60 transition-all"
+                          className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:ring-2 focus:ring-emerald-500/50 hover:border-emerald-400/60 dark:hover:border-emerald-500/60 transition-all"
                         />
                         <span className="absolute right-3.5 top-2.5 text-xs font-medium text-zinc-400 pointer-events-none">
                           {unit}
@@ -324,20 +340,23 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
                     {/* Hypotenuse c */}
                     <div>
                       <div className="flex items-center justify-between text-xs font-semibold mb-1">
-                        <label className="text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
+                        <label htmlFor="master-side-c" className="text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
                           <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
                           <span>{t(locale, 'calc.side_c')}</span>
                         </label>
-                        <span className="text-[11px] text-zinc-400 font-mono">{t(locale, 'calc.side_c_desc')}</span>
+                        <span id="master-side-c-desc" className="text-[11px] text-zinc-400 font-mono">{t(locale, 'calc.side_c_desc')}</span>
                       </div>
                       <div className="relative">
                         <input
+                          id="master-side-c"
                           type="number"
                           step="any"
                           value={sideC}
+                          aria-describedby="master-side-c-desc"
+                          aria-invalid={sideC.trim() !== '' && (isNaN(Number(sideC)) || Number(sideC) <= 0)}
                           onChange={(e) => setSideC(e.target.value)}
                           placeholder="e.g. 5"
-                          className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:outline-none focus:ring-2 focus:ring-amber-500/50 hover:border-amber-400/60 dark:hover:border-amber-500/60 transition-all"
+                          className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:ring-2 focus:ring-amber-500/50 hover:border-amber-400/60 dark:hover:border-amber-500/60 transition-all"
                         />
                         <span className="absolute right-3.5 top-2.5 text-xs font-medium text-zinc-400 pointer-events-none">
                           {unit}
@@ -351,28 +370,35 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
                         <ChevronDown className="w-3.5 h-3.5 group-open:rotate-180 transition-transform" />
                         <span>{t(locale, 'calc.optional_angle_area')}</span>
                       </summary>
+                      <span id="master-adv-help" className="sr-only">Optional secondary angle or area constraints.</span>
                       <div className="pt-3 grid grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                          <label htmlFor="master-angle-alpha" className="block text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
                             {t(locale, 'calc.angle_alpha')}
                           </label>
                           <input
+                            id="master-angle-alpha"
                             type="number"
                             step="any"
                             value={angleAlpha}
+                            aria-describedby="master-adv-help"
+                            aria-invalid={angleAlpha.trim() !== '' && (isNaN(Number(angleAlpha)) || Number(angleAlpha) <= 0 || Number(angleAlpha) >= 90)}
                             onChange={(e) => setAngleAlpha(e.target.value)}
                             placeholder="e.g. 36.87"
                             className="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-mono"
                           />
                         </div>
                         <div>
-                          <label className="block text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
+                          <label htmlFor="master-area-input" className="block text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
                             {t(locale, 'calc.area_input')}
                           </label>
                           <input
+                            id="master-area-input"
                             type="number"
                             step="any"
                             value={areaInput}
+                            aria-describedby="master-adv-help"
+                            aria-invalid={areaInput.trim() !== '' && (isNaN(Number(areaInput)) || Number(areaInput) <= 0)}
                             onChange={(e) => setAreaInput(e.target.value)}
                             placeholder="e.g. 6"
                             className="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-mono"
@@ -384,16 +410,19 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
                 </div>
 
                 {/* Settings: Unit & Precision */}
+                <span id="master-settings-help" className="sr-only">Configure unit labels and rounding precision.</span>
                 <div className="grid grid-cols-2 gap-3 pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80">
                   <div>
-                    <label className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1">
+                    <label htmlFor="master-unit-select" className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1">
                       {t(locale, 'calc.unit')}
                     </label>
                     <select
+                      id="master-unit-select"
                       value={unit}
                       onChange={(e) => setUnit(e.target.value)}
                       aria-label="Measurement unit"
-                      className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-800 dark:text-zinc-200 focus:outline-none"
+                      aria-describedby="master-settings-help"
+                      className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-800 dark:text-zinc-200"
                     >
                       <option value="">Dimensionless</option>
                       <option value="cm">cm (centimeter)</option>
@@ -407,14 +436,16 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1">
+                    <label htmlFor="master-precision-select" className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1">
                       {t(locale, 'calc.precision')}
                     </label>
                     <select
+                      id="master-precision-select"
                       value={precision}
                       onChange={(e) => setPrecision(parseInt(e.target.value))}
                       aria-label="Decimal precision"
-                      className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-800 dark:text-zinc-200 focus:outline-none"
+                      aria-describedby="master-settings-help"
+                      className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-800 dark:text-zinc-200"
                     >
                       <option value="2">2 decimals</option>
                       <option value="4">4 decimals</option>
@@ -470,8 +501,8 @@ export const MasterPythagorasSolver: React.FC<MasterSolverProps> = ({
                 </div>
               </div>
 
-              {/* Right Column: Dynamic Geometry Diagram (7 cols) */}
-              <div className="lg:col-span-7 h-full flex flex-col justify-between">
+              {/* Right Column: Dynamic Geometry Diagram */}
+              <div className="h-full flex flex-col justify-between">
                 {solution ? (
                   <DynamicTriangleCanvas
                     a={solution.a}

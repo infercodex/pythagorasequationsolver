@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useDeferredValue, useState, useMemo } from 'react';
 import { testConversePythagoras, formatNumber } from '../../utils/pythagorasMath';
 import { t } from '../../utils/i18n';
 import { Compass, CheckCircle2, AlertTriangle, AlertCircle, HelpCircle } from 'lucide-react';
@@ -11,17 +11,23 @@ export const ConverseTester: React.FC<ConverseTesterProps> = ({ locale = 'en' })
   const [side1, setSide1] = useState<string>('6');
   const [side2, setSide2] = useState<string>('8');
   const [side3, setSide3] = useState<string>('10');
+  const dSide1 = useDeferredValue(side1);
+  const dSide2 = useDeferredValue(side2);
+  const dSide3 = useDeferredValue(side3);
 
   const result = useMemo(() => {
-    const s1 = parseFloat(side1);
-    const s2 = parseFloat(side2);
-    const s3 = parseFloat(side3);
+    const s1 = parseFloat(dSide1);
+    const s2 = parseFloat(dSide2);
+    const s3 = parseFloat(dSide3);
     if (!s1 || !s2 || !s3 || s1 <= 0 || s2 <= 0 || s3 <= 0) return null;
     return testConversePythagoras(s1, s2, s3);
-  }, [side1, side2, side3]);
+  }, [dSide1, dSide2, dSide3]);
 
   return (
-    <div className="space-y-6">
+    <div className="calc-container space-y-6">
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {result ? `Triangle classification updated: ${result.angleType}.` : 'Enter three positive triangle side lengths.'}
+      </div>
       <div className="p-6 rounded-2xl bg-white/70 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm backdrop-blur-md">
         <div className="flex items-center gap-2 mb-2">
           <Compass className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -34,40 +40,50 @@ export const ConverseTester: React.FC<ConverseTesterProps> = ({ locale = 'en' })
         </p>
 
         {/* Inputs */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <span id="converse-help" className="sr-only">Enter three positive side lengths to classify Right, Acute, or Obtuse triangles.</span>
+        <div className="calc-cq-inputs-3 mb-6">
           <div>
-            <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+            <label htmlFor="conv-side-1" className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
               {t(locale, 'converse.side1')}
             </label>
             <input
+              id="conv-side-1"
               type="number"
               value={side1}
+              aria-describedby="converse-help"
+              aria-invalid={!side1 || parseFloat(side1) <= 0}
               onChange={(e) => setSide1(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:ring-2 focus:ring-indigo-500/50"
               placeholder="e.g. 6"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+            <label htmlFor="conv-side-2" className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
               {t(locale, 'converse.side2')}
             </label>
             <input
+              id="conv-side-2"
               type="number"
               value={side2}
+              aria-describedby="converse-help"
+              aria-invalid={!side2 || parseFloat(side2) <= 0}
               onChange={(e) => setSide2(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:ring-2 focus:ring-indigo-500/50"
               placeholder="e.g. 8"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
+            <label htmlFor="conv-side-3" className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
               {t(locale, 'converse.side3')}
             </label>
             <input
+              id="conv-side-3"
               type="number"
               value={side3}
+              aria-describedby="converse-help"
+              aria-invalid={!side3 || parseFloat(side3) <= 0}
               onChange={(e) => setSide3(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:ring-2 focus:ring-indigo-500/50"
               placeholder="e.g. 10"
             />
           </div>

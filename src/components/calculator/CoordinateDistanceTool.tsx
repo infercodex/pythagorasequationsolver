@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { startTransition, useMemo, useState } from 'react';
 import {
   calculateCoordinateDistance,
   type CoordinateDistanceSolution,
@@ -19,6 +19,10 @@ export const CoordinateDistanceTool: React.FC<CoordinateDistanceToolProps> = ({
   const [y1Input, setY1Input] = useState<string>('2');
   const [x2Input, setX2Input] = useState<string>('5');
   const [y2Input, setY2Input] = useState<string>('8');
+  const [calcX1, setCalcX1] = useState<string>('1');
+  const [calcY1, setCalcY1] = useState<string>('2');
+  const [calcX2, setCalcX2] = useState<string>('5');
+  const [calcY2, setCalcY2] = useState<string>('8');
   const [copiedType, setCopiedType] = useState<'latex' | 'steps' | null>(null);
 
   const x1Check = useMemo(() => validateFiniteInput(x1Input, 'x₁'), [x1Input]);
@@ -26,30 +30,49 @@ export const CoordinateDistanceTool: React.FC<CoordinateDistanceToolProps> = ({
   const x2Check = useMemo(() => validateFiniteInput(x2Input, 'x₂'), [x2Input]);
   const y2Check = useMemo(() => validateFiniteInput(y2Input, 'y₂'), [y2Input]);
 
+  const dx1Check = useMemo(() => validateFiniteInput(calcX1, 'x₁'), [calcX1]);
+  const dy1Check = useMemo(() => validateFiniteInput(calcY1, 'y₁'), [calcY1]);
+  const dx2Check = useMemo(() => validateFiniteInput(calcX2, 'x₂'), [calcX2]);
+  const dy2Check = useMemo(() => validateFiniteInput(calcY2, 'y₂'), [calcY2]);
+
   const firstError =
     x1Check.error || y1Check.error || x2Check.error || y2Check.error;
 
   const solution = useMemo<CoordinateDistanceSolution | null>(() => {
     if (
-      x1Check.value === null ||
-      y1Check.value === null ||
-      x2Check.value === null ||
-      y2Check.value === null
+      dx1Check.value === null ||
+      dy1Check.value === null ||
+      dx2Check.value === null ||
+      dy2Check.value === null
     ) {
       return null;
     }
     return calculateCoordinateDistance(
-      { x: x1Check.value, y: y1Check.value },
-      { x: x2Check.value, y: y2Check.value }
+      { x: dx1Check.value, y: dy1Check.value },
+      { x: dx2Check.value, y: dy2Check.value }
     );
-  }, [x1Check.value, y1Check.value, x2Check.value, y2Check.value]);
+  }, [dx1Check.value, dy1Check.value, dx2Check.value, dy2Check.value]);
 
   const applyPreset = (x1: number, y1: number, x2: number, y2: number) => {
-    setX1Input(String(x1));
-    setY1Input(String(y1));
-    setX2Input(String(x2));
-    setY2Input(String(y2));
+    const sx1 = String(x1);
+    const sy1 = String(y1);
+    const sx2 = String(x2);
+    const sy2 = String(y2);
+    setX1Input(sx1);
+    setY1Input(sy1);
+    setX2Input(sx2);
+    setY2Input(sy2);
+    startTransition(() => {
+      setCalcX1(sx1);
+      setCalcY1(sy1);
+      setCalcX2(sx2);
+      setCalcY2(sy2);
+    });
   };
+
+  const liveAnnouncement = solution
+    ? `Result updated: Distance is ${solution.exact.replace(/√/g, 'radical ')}, approximately ${formatNumber(solution.decimal, 4)}, midpoint is (${formatNumber(solution.midpoint.x, 4)}, ${formatNumber(solution.midpoint.y, 4)}).`
+    : firstError || 'Enter finite coordinate numbers.';
 
   const handleCopy = (kind: 'latex' | 'steps') => {
     if (!solution || typeof navigator === 'undefined') return;
@@ -151,8 +174,12 @@ export const CoordinateDistanceTool: React.FC<CoordinateDistanceToolProps> = ({
     <section
       id="calculator"
       aria-labelledby="coordinate-tool-heading"
-      className="space-y-8"
+      className="calc-container space-y-8"
     >
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {liveAnnouncement}
+      </div>
+
       <div className="p-6 md:p-8 rounded-3xl glass-panel shadow-xl space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-200/80 dark:border-zinc-800/80">
           <div>
@@ -178,15 +205,16 @@ export const CoordinateDistanceTool: React.FC<CoordinateDistanceToolProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="calc-cq-split-even">
           {/* Inputs & Presets */}
-          <div className="lg:col-span-6 space-y-5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-5">
+            <div className="calc-cq-inputs-2">
               {/* Point 1 */}
               <div className="p-4 rounded-2xl bg-zinc-50/90 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 space-y-3">
                 <div className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                   {t(locale, 'wave.coord.p1_label')}
                 </div>
+                <span id="coord-help" className="sr-only">Enter finite coordinate numbers including negatives or decimals.</span>
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
                     <label
@@ -200,8 +228,14 @@ export const CoordinateDistanceTool: React.FC<CoordinateDistanceToolProps> = ({
                       type="number"
                       step="any"
                       value={x1Input}
-                      onChange={(e) => setX1Input(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                      aria-invalid={x1Check.error !== null}
+                      aria-describedby={firstError ? 'coord-error-msg' : 'coord-help'}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setX1Input(v);
+                        startTransition(() => setCalcX1(v));
+                      }}
+                      className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-indigo-500/50"
                     />
                   </div>
                   <div>
@@ -216,8 +250,14 @@ export const CoordinateDistanceTool: React.FC<CoordinateDistanceToolProps> = ({
                       type="number"
                       step="any"
                       value={y1Input}
-                      onChange={(e) => setY1Input(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                      aria-invalid={y1Check.error !== null}
+                      aria-describedby={firstError ? 'coord-error-msg' : 'coord-help'}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setY1Input(v);
+                        startTransition(() => setCalcY1(v));
+                      }}
+                      className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-indigo-500/50"
                     />
                   </div>
                 </div>
@@ -241,8 +281,14 @@ export const CoordinateDistanceTool: React.FC<CoordinateDistanceToolProps> = ({
                       type="number"
                       step="any"
                       value={x2Input}
-                      onChange={(e) => setX2Input(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                      aria-invalid={x2Check.error !== null}
+                      aria-describedby={firstError ? 'coord-error-msg' : 'coord-help'}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setX2Input(v);
+                        startTransition(() => setCalcX2(v));
+                      }}
+                      className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-emerald-500/50"
                     />
                   </div>
                   <div>
@@ -257,8 +303,14 @@ export const CoordinateDistanceTool: React.FC<CoordinateDistanceToolProps> = ({
                       type="number"
                       step="any"
                       value={y2Input}
-                      onChange={(e) => setY2Input(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+                      aria-invalid={y2Check.error !== null}
+                      aria-describedby={firstError ? 'coord-error-msg' : 'coord-help'}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setY2Input(v);
+                        startTransition(() => setCalcY2(v));
+                      }}
+                      className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-emerald-500/50"
                     />
                   </div>
                 </div>
@@ -267,6 +319,7 @@ export const CoordinateDistanceTool: React.FC<CoordinateDistanceToolProps> = ({
 
             {firstError && (
               <p
+                id="coord-error-msg"
                 role="alert"
                 className="text-xs text-red-600 dark:text-red-400 flex items-center gap-1.5 font-medium"
               >
@@ -359,8 +412,8 @@ export const CoordinateDistanceTool: React.FC<CoordinateDistanceToolProps> = ({
             )}
           </div>
 
-          {/* Interactive SVG Cartesian Grid */}
-          <div className="lg:col-span-6 p-4 rounded-2xl bg-zinc-50/90 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800/80 flex flex-col items-center justify-center">
+          {/* Interactive SVG Cartesian Grid (Aspect-Ratio Locked + CSS Containment) */}
+          <div className="svg-stage-contain p-4 rounded-2xl bg-zinc-50/90 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800/80 flex flex-col items-center justify-center">
             <svg
               viewBox={`0 0 ${gridGeom.svgW} ${gridGeom.svgH}`}
               className="w-full h-auto max-w-[460px]"
@@ -561,7 +614,7 @@ export const CoordinateDistanceTool: React.FC<CoordinateDistanceToolProps> = ({
 
         {/* Step-by-Step Derivation Card */}
         {solution && (
-          <div className="pt-5 border-t border-zinc-200/80 dark:border-zinc-800/80 space-y-4">
+          <div className="derivation-contain pt-5 border-t border-zinc-200/80 dark:border-zinc-800/80 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="text-sm font-extrabold text-zinc-900 dark:text-white flex items-center gap-2">
                 <Compass className="w-4 h-4 text-indigo-500" />

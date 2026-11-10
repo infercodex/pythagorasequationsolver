@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { startTransition, useState } from 'react';
 import { t } from '../../utils/i18n';
 import { ChevronLeft, ChevronRight, Compass } from 'lucide-react';
 
@@ -51,8 +51,11 @@ export const EuclidProofStepper: React.FC<EuclidProofStepperProps> = ({
     <section
       id="euclid-stepper"
       aria-labelledby="euclid-stepper-heading"
-      className="p-6 md:p-8 rounded-3xl glass-panel shadow-xl space-y-6"
+      className="calc-container p-6 md:p-8 rounded-3xl glass-panel shadow-xl space-y-6"
     >
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {`Step ${stepIndex + 1} of ${stepKeys.length}: ${t(locale, stepKeys[stepIndex])}. ${STEP_NOTES[stepIndex]}`}
+      </div>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold uppercase tracking-wider mb-2">
@@ -72,7 +75,7 @@ export const EuclidProofStepper: React.FC<EuclidProofStepperProps> = ({
           <button
             type="button"
             disabled={stepIndex === 0}
-            onClick={() => setStepIndex((i) => Math.max(0, i - 1))}
+            onClick={() => startTransition(() => setStepIndex((i) => Math.max(0, i - 1)))}
             className="px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-bold text-zinc-700 dark:text-zinc-200 inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -81,7 +84,7 @@ export const EuclidProofStepper: React.FC<EuclidProofStepperProps> = ({
           <button
             type="button"
             disabled={stepIndex === stepKeys.length - 1}
-            onClick={() => setStepIndex((i) => Math.min(stepKeys.length - 1, i + 1))}
+            onClick={() => startTransition(() => setStepIndex((i) => Math.min(stepKeys.length - 1, i + 1)))}
             className="btn-gradient-hover px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed shadow-md"
           >
             <span>{t(locale, 'wave.euclid.next')}</span>
@@ -97,7 +100,7 @@ export const EuclidProofStepper: React.FC<EuclidProofStepperProps> = ({
             key={key}
             type="button"
             aria-pressed={stepIndex === idx}
-            onClick={() => setStepIndex(idx)}
+            onClick={() => startTransition(() => setStepIndex(idx))}
             className={`py-2 px-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer border ${stepIndex === idx
                 ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
                 : 'bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-700'
@@ -108,9 +111,9 @@ export const EuclidProofStepper: React.FC<EuclidProofStepperProps> = ({
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div className="calc-cq-split-even">
         {/* Interactive Windmill SVG */}
-        <div className="lg:col-span-7 p-4 rounded-2xl bg-zinc-50/90 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800/80 flex items-center justify-center">
+        <div className="svg-stage-square p-4 rounded-2xl bg-zinc-50/90 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800/80 flex items-center justify-center">
           <svg
             viewBox="30 60 330 305"
             className="w-full h-auto max-w-[440px]"
@@ -308,7 +311,7 @@ export const EuclidProofStepper: React.FC<EuclidProofStepperProps> = ({
         </div>
 
         {/* Geometric Explanation Card */}
-        <div className="lg:col-span-5 space-y-4">
+        <div className="derivation-contain space-y-4">
           <div className="p-5 rounded-2xl bg-zinc-50/90 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800 space-y-3">
             <div className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
               Proposition I.47 — Step {stepIndex + 1} / {stepKeys.length}

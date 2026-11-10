@@ -97,7 +97,7 @@ export const DynamicTriangleCanvas: React.FC<DynamicTriangleCanvasProps> = ({
   };
 
   return (
-    <div className="flex flex-col items-center justify-between h-full w-full">
+    <div className="calc-container flex flex-col items-center justify-between h-full w-full">
       {/* Visualizer header & toggles */}
       <div className="flex flex-wrap items-center justify-between w-full gap-2 mb-3 text-xs text-zinc-600 dark:text-zinc-400">
         <span className="font-semibold tracking-wide text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
@@ -107,6 +107,7 @@ export const DynamicTriangleCanvas: React.FC<DynamicTriangleCanvasProps> = ({
         <div className="flex items-center gap-2">
           <button
             type="button"
+            aria-pressed={showAltitude}
             onClick={() => setShowAltitude(!showAltitude)}
             className={`px-2 py-1 rounded-md text-[11px] font-medium transition-all ${
               showAltitude
@@ -118,6 +119,7 @@ export const DynamicTriangleCanvas: React.FC<DynamicTriangleCanvasProps> = ({
           </button>
           <button
             type="button"
+            aria-pressed={showIncircle}
             onClick={() => setShowIncircle(!showIncircle)}
             className={`px-2 py-1 rounded-md text-[11px] font-medium transition-all ${
               showIncircle
@@ -129,6 +131,7 @@ export const DynamicTriangleCanvas: React.FC<DynamicTriangleCanvasProps> = ({
           </button>
           <button
             type="button"
+            aria-pressed={showCircumcircle}
             onClick={() => setShowCircumcircle(!showCircumcircle)}
             className={`px-2 py-1 rounded-md text-[11px] font-medium transition-all ${
               showCircumcircle
@@ -141,8 +144,8 @@ export const DynamicTriangleCanvas: React.FC<DynamicTriangleCanvasProps> = ({
         </div>
       </div>
 
-      {/* Dynamic SVG Container */}
-      <div className="relative w-full aspect-[420/320] max-h-[340px] flex items-center justify-center rounded-2xl bg-gradient-to-b from-zinc-50/80 to-zinc-100/40 dark:from-zinc-900/40 dark:to-zinc-950/80 border border-zinc-200/80 dark:border-zinc-800/80 p-2 overflow-hidden shadow-inner">
+      {/* Dynamic SVG Container (Aspect-Ratio Locked + CSS Layout/Paint Containment) */}
+      <div className="svg-stage-contain relative w-full max-h-[340px] flex items-center justify-center rounded-2xl bg-gradient-to-b from-zinc-50/80 to-zinc-100/40 dark:from-zinc-900/40 dark:to-zinc-950/80 border border-zinc-200/80 dark:border-zinc-800/80 p-2 overflow-hidden shadow-inner">
         <svg
           ref={svgRef}
           viewBox={`0 0 ${width} ${height}`}

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { startTransition, useMemo, useState } from 'react';
 import { formatNumber } from '../../utils/pythagorasMath';
 import { Layers, Play, RotateCcw } from 'lucide-react';
 
@@ -12,18 +12,21 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
   const [progress, setProgress] = useState<number>(100);
   const [legA, setLegA] = useState<number>(3);
   const [legB, setLegB] = useState<number>(4);
+  const [calcProgress, setCalcProgress] = useState<number>(100);
+  const [calcLegA, setCalcLegA] = useState<number>(3);
+  const [calcLegB, setCalcLegB] = useState<number>(4);
 
-  const p = progress / 100; // 0 = a^2 + b^2 configuration, 1 = central c^2 configuration
+  const p = calcProgress / 100; // 0 = a^2 + b^2 configuration, 1 = central c^2 configuration
   const inv = 1 - p; // displacement factor away from central c^2 into paired rectangles
 
   const size = 300;
   const pad = 28;
   const viewBoxSize = size + pad * 2;
-  const total = legA + legB;
+  const total = calcLegA + calcLegB;
   const scale = size / total;
-  const sA = legA * scale;
-  const sB = legB * scale;
-  const c = Math.sqrt(legA * legA + legB * legB);
+  const sA = calcLegA * scale;
+  const sB = calcLegB * scale;
+  const c = Math.sqrt(calcLegA * calcLegA + calcLegB * calcLegB);
 
   // Triangle definitions in central c^2 configuration (at progress = 100%, inv = 0)
   // Using coordinates relative to inner square [pad, pad + size]
@@ -69,15 +72,20 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
   }, [sA, sB, inv]);
 
   const animateToggle = () => {
-    setProgress((prev) => (prev < 50 ? 100 : 0));
+    const next = progress < 50 ? 100 : 0;
+    setProgress(next);
+    startTransition(() => setCalcProgress(next));
   };
 
   return (
     <section
       id="calculator"
       aria-labelledby="visual-proof-slider-heading"
-      className="p-6 md:p-8 rounded-3xl glass-panel shadow-xl space-y-6"
+      className="calc-container p-6 md:p-8 rounded-3xl glass-panel shadow-xl space-y-6"
     >
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {`Proof rearrangement at ${calcProgress} percent with legs a=${calcLegA} and b=${calcLegB}. Uncovered area is a squared plus b squared equals ${formatNumber(c * c, 2)}.`}
+      </div>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold uppercase tracking-wider mb-2">
@@ -95,7 +103,7 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => setProgress(0)}
+            onClick={() => { setProgress(0); startTransition(() => setCalcProgress(0)); }}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
               progress === 0
                 ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
@@ -106,7 +114,7 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
           </button>
           <button
             type="button"
-            onClick={() => setProgress(100)}
+            onClick={() => { setProgress(100); startTransition(() => setCalcProgress(100)); }}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
               progress === 100
                 ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
@@ -118,9 +126,9 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="calc-cq-split">
         {/* Left Controls */}
-        <div className="lg:col-span-5 space-y-5">
+        <div className="space-y-5">
           {/* Proof Morph Slider (0% - 100%) */}
           <div className="p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/60 space-y-3">
             <div className="flex items-center justify-between text-xs font-bold">
@@ -138,10 +146,15 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
               max="100"
               step="1"
               value={progress}
-              onChange={(e) => setProgress(Number(e.target.value))}
+              aria-describedby="proof-slider-help"
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                setProgress(v);
+                startTransition(() => setCalcProgress(v));
+              }}
               className="w-full accent-indigo-600 cursor-pointer"
             />
-            <div className="flex justify-between text-[11px] font-mono text-zinc-500">
+            <div id="proof-slider-help" className="flex justify-between text-[11px] font-mono text-zinc-500">
               <span>0%: Two Squares (a² + b²)</span>
               <span>100%: Tilted Square (c²)</span>
             </div>
@@ -168,6 +181,11 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
                   setLegA(3);
                   setLegB(4);
                   setProgress(100);
+                  startTransition(() => {
+                    setCalcLegA(3);
+                    setCalcLegB(4);
+                    setCalcProgress(100);
+                  });
                 }}
                 aria-label="Reset triangle sides"
                 className="text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-white inline-flex items-center gap-1 cursor-pointer"
@@ -182,7 +200,7 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
                 <label htmlFor="proof-leg-a" className="text-indigo-600 dark:text-indigo-400">
                   Leg a = {legA}
                 </label>
-                <span className="text-zinc-400">a² = {legA * legA}</span>
+                <span id="proof-leg-a-help" className="text-zinc-400">a² = {legA * legA}</span>
               </div>
               <input
                 id="proof-leg-a"
@@ -191,7 +209,12 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
                 max="6"
                 step="0.5"
                 value={legA}
-                onChange={(e) => setLegA(Number(e.target.value))}
+                aria-describedby="proof-leg-a-help"
+                onChange={(e) => {
+                  const v = Number(e.target.value);
+                  setLegA(v);
+                  startTransition(() => setCalcLegA(v));
+                }}
                 className="w-full accent-indigo-600 cursor-pointer"
               />
             </div>
@@ -201,7 +224,7 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
                 <label htmlFor="proof-leg-b" className="text-emerald-600 dark:text-emerald-400">
                   Leg b = {legB}
                 </label>
-                <span className="text-zinc-400">b² = {legB * legB}</span>
+                <span id="proof-leg-b-help" className="text-zinc-400">b² = {legB * legB}</span>
               </div>
               <input
                 id="proof-leg-b"
@@ -210,7 +233,12 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
                 max="6"
                 step="0.5"
                 value={legB}
-                onChange={(e) => setLegB(Number(e.target.value))}
+                aria-describedby="proof-leg-b-help"
+                onChange={(e) => {
+                  const v = Number(e.target.value);
+                  setLegB(v);
+                  startTransition(() => setCalcLegB(v));
+                }}
                 className="w-full accent-emerald-600 cursor-pointer"
               />
             </div>
@@ -218,16 +246,16 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
 
           {/* Live Geometric Takeaway */}
           <div className="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-xs space-y-1.5 font-mono">
-            <div className="text-zinc-500">Outer Square = ({legA} + {legB})² = {total * total}</div>
-            <div className="text-zinc-500">4 Identical Triangles = 4 × (½·{legA}·{legB}) = {2 * legA * legB}</div>
+            <div className="text-zinc-500">Outer Square = ({calcLegA} + {calcLegB})² = {total * total}</div>
+            <div className="text-zinc-500">4 Identical Triangles = 4 × (½·{calcLegA}·{calcLegB}) = {2 * calcLegA * calcLegB}</div>
             <div className="font-bold text-indigo-600 dark:text-indigo-400 pt-1">
-              Remaining Uncovered Area = {legA * legA} + {legB * legB} = {formatNumber(c * c, 2)} = c²
+              Remaining Uncovered Area = {calcLegA * calcLegA} + {calcLegB * calcLegB} = {formatNumber(c * c, 2)} = c²
             </div>
           </div>
         </div>
 
         {/* Right SVG Visual Canvas */}
-        <div className="lg:col-span-7 flex flex-col items-center justify-center p-5 rounded-3xl bg-zinc-50/90 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800">
+        <div className="svg-stage-square flex flex-col items-center justify-center p-5 rounded-3xl bg-zinc-50/90 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800">
           <svg
             viewBox={`0 0 ${viewBoxSize} ${viewBoxSize}`}
             className="w-full max-w-[360px] h-auto select-none"
@@ -265,7 +293,7 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
                   dominantBaseline="middle"
                   className="fill-indigo-600 dark:fill-indigo-400 font-mono text-base font-black"
                 >
-                  a² = {legA * legA}
+                  a² = {calcLegA * calcLegA}
                 </text>
 
                 {/* Top-Right Square (b^2) */}
@@ -286,7 +314,7 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
                   dominantBaseline="middle"
                   className="fill-emerald-600 dark:fill-emerald-400 font-mono text-base font-black"
                 >
-                  b² = {legB * legB}
+                  b² = {calcLegB * calcLegB}
                 </text>
               </g>
             )}

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { startTransition, useState, useMemo } from 'react';
 import {
   generatePrimitiveTriples,
   formatNumber,
@@ -19,21 +19,27 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
   const [checkA, setCheckA] = useState<string>('3');
   const [checkB, setCheckB] = useState<string>('4');
   const [checkC, setCheckC] = useState<string>('5');
+  const [calcA, setCalcA] = useState<string>('3');
+  const [calcB, setCalcB] = useState<string>('4');
+  const [calcC, setCalcC] = useState<string>('5');
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   // Search filter for table
   const [searchQuery, setSearchQuery] = useState('');
+  const [calcQuery, setCalcQuery] = useState('');
   const [maxHypotenuse, setMaxHypotenuse] = useState<number>(200);
 
   // Euclid's formula interactive generator
   const [mVal, setMVal] = useState<number>(3);
   const [nVal, setNVal] = useState<number>(2);
+  const [calcM, setCalcM] = useState<number>(3);
+  const [calcN, setCalcN] = useState<number>(2);
 
-  // Strict integer check result using validateTriple
+  // Strict integer check result using validateTriple (scheduled on deferred calc inputs)
   const checkAnalysis = useMemo(() => {
-    const aTrim = checkA.trim();
-    const bTrim = checkB.trim();
-    const cTrim = checkC.trim();
+    const aTrim = calcA.trim();
+    const bTrim = calcB.trim();
+    const cTrim = calcC.trim();
     if (!aTrim || !bTrim || !cTrim) {
       return { status: 'empty' as const };
     }
@@ -66,16 +72,16 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
       area: 0.5 * s1 * s2,
       perimeter: s1 + s2 + hyp,
     };
-  }, [checkA, checkB, checkC]);
+  }, [calcA, calcB, calcC]);
 
   // Generated Euclid triple
   const euclidTriple = useMemo(() => {
-    if (mVal <= nVal || nVal <= 0) return null;
-    const isCoprime = gcd(mVal, nVal) === 1;
-    const isOddDiff = (mVal - nVal) % 2 === 1;
-    const a = mVal * mVal - nVal * nVal;
-    const b = 2 * mVal * nVal;
-    const c = mVal * mVal + nVal * nVal;
+    if (calcM <= calcN || calcN <= 0) return null;
+    const isCoprime = gcd(calcM, calcN) === 1;
+    const isOddDiff = (calcM - calcN) % 2 === 1;
+    const a = calcM * calcM - calcN * calcN;
+    const b = 2 * calcM * calcN;
+    const c = calcM * calcM + calcN * calcN;
     const [side1, side2] = a < b ? [a, b] : [b, a];
     return {
       a: side1,
@@ -85,7 +91,7 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
       area: 0.5 * side1 * side2,
       perimeter: side1 + side2 + c
     };
-  }, [mVal, nVal]);
+  }, [calcM, calcN]);
 
   // Pre-generated list of primitive triples
   const primitiveList = useMemo(() => {
@@ -94,14 +100,25 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
 
   // Filtered list
   const filteredList = useMemo(() => {
-    return primitiveList.filter(t => {
-      const matchesMax = t.c <= maxHypotenuse;
-      if (!searchQuery) return matchesMax;
-      const q = searchQuery.toLowerCase();
-      const stringRep = `${t.a}, ${t.b}, ${t.c} ${t.a}-${t.b}-${t.c} area:${t.area}`;
+    return primitiveList.filter(item => {
+      const matchesMax = item.c <= maxHypotenuse;
+      if (!calcQuery) return matchesMax;
+      const q = calcQuery.toLowerCase();
+      const stringRep = `${item.a}, ${item.b}, ${item.c} ${item.a}-${item.b}-${item.c} area:${item.area}`;
       return matchesMax && stringRep.includes(q);
     });
-  }, [primitiveList, searchQuery, maxHypotenuse]);
+  }, [primitiveList, calcQuery, maxHypotenuse]);
+
+  const liveAnnouncement =
+    checkAnalysis.status === 'valid'
+      ? `Result updated: (${checkAnalysis.a}, ${checkAnalysis.b}, ${checkAnalysis.c}) is a valid ${checkAnalysis.result.isPrimitive ? 'primitive' : 'scaled'} Pythagorean triple.`
+      : checkAnalysis.status === 'invalid'
+        ? `Result updated: (${checkAnalysis.a}, ${checkAnalysis.b}, ${checkAnalysis.c}) is not a valid Pythagorean triple.`
+        : checkAnalysis.status === 'non-integer'
+          ? 'Positive whole integers required for Pythagorean triples.'
+          : 'Enter three integers to check Pythagorean triple validity.';
+
+  const nonIntError = checkAnalysis.status === 'non-integer';
 
   const handleCopy = (text: string, index: number) => {
     navigator.clipboard.writeText(text);
@@ -110,20 +127,24 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
   };
 
   return (
-    <div className="space-y-8">
+    <div className="calc-container space-y-8">
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {liveAnnouncement}
+      </div>
+
       {/* 1. Live Interactive Checker */}
-      <div className="p-6 rounded-2xl bg-white/70 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm backdrop-blur-md hover-gradient-card">
+      <div className="p-6 rounded-2xl bg-white/70 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm backdrop-blur-md hover-gradient-card cls-card-contain">
         <div className="flex items-center gap-2 mb-4">
           <ShieldCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
           <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
             {t(locale, 'triples.check_title')}
           </h3>
         </div>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
+        <p id="triples-checker-help" className="text-sm text-zinc-600 dark:text-zinc-400 mb-6">
           {t(locale, 'triples.check_desc')}
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div className="calc-cq-inputs-3 mb-6">
           <div>
             <label htmlFor="triple-a-input" className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1.5">
               {t(locale, 'calc.side_a').split('(')[0].trim()}
@@ -134,9 +155,15 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
               min="1"
               step="1"
               value={checkA}
+              aria-invalid={nonIntError}
+              aria-describedby="triples-checker-help"
               onKeyDown={preventInvalidNumberKeys}
-              onChange={(e) => setCheckA(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              onChange={(e) => {
+                const v = e.target.value;
+                setCheckA(v);
+                startTransition(() => setCalcA(v));
+              }}
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:ring-2 focus:ring-indigo-500/50"
               placeholder="e.g. 3"
             />
           </div>
@@ -150,9 +177,15 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
               min="1"
               step="1"
               value={checkB}
+              aria-invalid={nonIntError}
+              aria-describedby="triples-checker-help"
               onKeyDown={preventInvalidNumberKeys}
-              onChange={(e) => setCheckB(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              onChange={(e) => {
+                const v = e.target.value;
+                setCheckB(v);
+                startTransition(() => setCalcB(v));
+              }}
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:ring-2 focus:ring-indigo-500/50"
               placeholder="e.g. 4"
             />
           </div>
@@ -166,9 +199,15 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
               min="1"
               step="1"
               value={checkC}
+              aria-invalid={nonIntError}
+              aria-describedby="triples-checker-help"
               onKeyDown={preventInvalidNumberKeys}
-              onChange={(e) => setCheckC(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              onChange={(e) => {
+                const v = e.target.value;
+                setCheckC(v);
+                startTransition(() => setCalcC(v));
+              }}
+              className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-base focus:ring-2 focus:ring-indigo-500/50"
               placeholder="e.g. 5"
             />
           </div>
@@ -248,33 +287,45 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
           {t(locale, 'triples.euclid_desc')}
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div className="calc-cq-split-even mb-6">
           <div className="space-y-4">
             <div>
               <div className="flex justify-between text-xs font-semibold mb-1">
-                <span className="text-zinc-700 dark:text-zinc-300 font-mono">Parameter m = {mVal}</span>
-                <span className="text-zinc-400">Must be &gt; n</span>
+                <label htmlFor="euclid-m-slider" className="text-zinc-700 dark:text-zinc-300 font-mono">Parameter m = {mVal}</label>
+                <span id="euclid-m-help" className="text-zinc-400">Must be &gt; n</span>
               </div>
               <input
+                id="euclid-m-slider"
                 type="range"
                 min="2"
                 max="25"
                 value={mVal}
-                onChange={(e) => setMVal(parseInt(e.target.value))}
+                aria-describedby="euclid-m-help"
+                onChange={(e) => {
+                  const val = parseInt(e.target.value);
+                  setMVal(val);
+                  startTransition(() => setCalcM(val));
+                }}
                 className="w-full accent-indigo-600 cursor-pointer"
               />
             </div>
             <div>
               <div className="flex justify-between text-xs font-semibold mb-1">
-                <span className="text-zinc-700 dark:text-zinc-300 font-mono">Parameter n = {nVal}</span>
-                <span className="text-zinc-400">Must be &gt; 0</span>
+                <label htmlFor="euclid-n-slider" className="text-zinc-700 dark:text-zinc-300 font-mono">Parameter n = {nVal}</label>
+                <span id="euclid-n-help" className="text-zinc-400">Must be &gt; 0</span>
               </div>
               <input
+                id="euclid-n-slider"
                 type="range"
                 min="1"
                 max={Math.max(1, mVal - 1)}
                 value={Math.min(nVal, mVal - 1)}
-                onChange={(e) => setNVal(parseInt(e.target.value))}
+                aria-describedby="euclid-n-help"
+                onChange={(e) => {
+                  const val = parseInt(e.target.value);
+                  setNVal(val);
+                  startTransition(() => setCalcN(val));
+                }}
                 className="w-full accent-emerald-600 cursor-pointer"
               />
             </div>
@@ -320,19 +371,36 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <div className="relative w-full sm:w-48">
               <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-2.5" />
+              <label htmlFor="triples-search-input" className="sr-only">
+                {t(locale, 'triples.search_placeholder')}
+              </label>
               <input
+                id="triples-search-input"
                 type="text"
                 placeholder={t(locale, 'triples.search_placeholder')}
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 rounded-lg text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                aria-describedby="triples-filter-help"
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSearchQuery(val);
+                  startTransition(() => setCalcQuery(val));
+                }}
+                className="w-full pl-9 pr-3 py-1.5 rounded-lg text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:ring-1 focus:ring-indigo-500"
               />
+              <span id="triples-filter-help" className="sr-only">
+                Filter primitive Pythagorean triples by side length or area.
+              </span>
             </div>
             <select
+              id="triples-max-hyp-select"
               value={maxHypotenuse}
-              onChange={(e) => setMaxHypotenuse(parseInt(e.target.value))}
+              onChange={(e) => {
+                const val = parseInt(e.target.value);
+                startTransition(() => setMaxHypotenuse(val));
+              }}
               aria-label="Filter triples by maximum hypotenuse"
-              className="px-3 py-1.5 rounded-lg text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none"
+              aria-describedby="triples-filter-help"
+              className="px-3 py-1.5 rounded-lg text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100"
             >
               <option value="50">c ≤ 50</option>
               <option value="100">c ≤ 100</option>

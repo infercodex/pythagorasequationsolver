@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { startTransition, useMemo, useState } from 'react';
 import {
   calculateSpaceDiagonal,
   type SpaceDiagonalSolution,
@@ -22,6 +22,9 @@ export const SpaceDiagonalTool: React.FC<SpaceDiagonalToolProps> = ({
   const [lengthInput, setLengthInput] = useState<string>('3');
   const [widthInput, setWidthInput] = useState<string>('4');
   const [heightInput, setHeightInput] = useState<string>('12');
+  const [calcLength, setCalcLength] = useState<string>('3');
+  const [calcWidth, setCalcWidth] = useState<string>('4');
+  const [calcHeight, setCalcHeight] = useState<string>('12');
   const [copiedType, setCopiedType] = useState<'latex' | 'steps' | null>(null);
 
   const lengthCheck = useMemo(
@@ -37,29 +40,54 @@ export const SpaceDiagonalTool: React.FC<SpaceDiagonalToolProps> = ({
     [heightInput, locale]
   );
 
+  const dLengthCheck = useMemo(
+    () => validatePositiveInput(calcLength, t(locale, 'wave.space3d.length_label')),
+    [calcLength, locale]
+  );
+  const dWidthCheck = useMemo(
+    () => validatePositiveInput(calcWidth, t(locale, 'wave.space3d.width_label')),
+    [calcWidth, locale]
+  );
+  const dHeightCheck = useMemo(
+    () => validatePositiveInput(calcHeight, t(locale, 'wave.space3d.height_label')),
+    [calcHeight, locale]
+  );
+
   const firstError =
     lengthCheck.error || widthCheck.error || heightCheck.error;
 
   const solution = useMemo<SpaceDiagonalSolution | null>(() => {
     if (
-      lengthCheck.value === null ||
-      widthCheck.value === null ||
-      heightCheck.value === null
+      dLengthCheck.value === null ||
+      dWidthCheck.value === null ||
+      dHeightCheck.value === null
     ) {
       return null;
     }
     return calculateSpaceDiagonal(
-      lengthCheck.value,
-      widthCheck.value,
-      heightCheck.value
+      dLengthCheck.value,
+      dWidthCheck.value,
+      dHeightCheck.value
     );
-  }, [lengthCheck.value, widthCheck.value, heightCheck.value]);
+  }, [dLengthCheck.value, dWidthCheck.value, dHeightCheck.value]);
 
   const applyPreset = (l: number, w: number, h: number) => {
-    setLengthInput(String(l));
-    setWidthInput(String(w));
-    setHeightInput(String(h));
+    const sl = String(l);
+    const sw = String(w);
+    const sh = String(h);
+    setLengthInput(sl);
+    setWidthInput(sw);
+    setHeightInput(sh);
+    startTransition(() => {
+      setCalcLength(sl);
+      setCalcWidth(sw);
+      setCalcHeight(sh);
+    });
   };
+
+  const liveAnnouncement = solution
+    ? `Result updated: 3D space diagonal is ${solution.spaceDiagonal.exact.replace(/√/g, 'radical ')}, approximately ${formatNumber(solution.spaceDiagonal.decimal, 4)}. Base diagonal is ${solution.baseDiagonal.exact.replace(/√/g, 'radical ')}.`
+    : firstError || 'Enter positive cuboid dimensions.';
 
   const handleCopy = (kind: 'latex' | 'steps') => {
     if (!solution || typeof navigator === 'undefined') return;
@@ -135,8 +163,12 @@ export const SpaceDiagonalTool: React.FC<SpaceDiagonalToolProps> = ({
     <section
       id="calculator"
       aria-labelledby="space3d-tool-heading"
-      className="space-y-8"
+      className="calc-container space-y-8"
     >
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {liveAnnouncement}
+      </div>
+
       <div className="p-6 md:p-8 rounded-3xl glass-panel shadow-xl space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-200/80 dark:border-zinc-800/80">
           <div>
@@ -162,10 +194,11 @@ export const SpaceDiagonalTool: React.FC<SpaceDiagonalToolProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="calc-cq-split-even">
           {/* Inputs & Results */}
-          <div className="lg:col-span-6 space-y-5">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="space-y-5">
+            <span id="cuboid-dims-help" className="sr-only">Enter strictly positive cuboid side dimensions.</span>
+            <div className="calc-cq-inputs-3">
               <div>
                 <label
                   htmlFor="cuboid-length"
@@ -183,10 +216,13 @@ export const SpaceDiagonalTool: React.FC<SpaceDiagonalToolProps> = ({
                   onKeyDown={preventInvalidNumberKeys}
                   onChange={(e) => {
                     if (e.target.value.includes('-')) return;
-                    setLengthInput(e.target.value);
+                    const v = e.target.value;
+                    setLengthInput(v);
+                    startTransition(() => setCalcLength(v));
                   }}
                   aria-invalid={lengthCheck.error !== null}
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 ${
+                  aria-describedby={firstError ? 'cuboid-error-alert' : 'cuboid-dims-help'}
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:ring-2 ${
                     lengthCheck.error
                       ? 'border-red-500 focus:ring-red-500/40'
                       : 'border-zinc-200 dark:border-zinc-700 focus:ring-indigo-500/50'
@@ -211,10 +247,13 @@ export const SpaceDiagonalTool: React.FC<SpaceDiagonalToolProps> = ({
                   onKeyDown={preventInvalidNumberKeys}
                   onChange={(e) => {
                     if (e.target.value.includes('-')) return;
-                    setWidthInput(e.target.value);
+                    const v = e.target.value;
+                    setWidthInput(v);
+                    startTransition(() => setCalcWidth(v));
                   }}
                   aria-invalid={widthCheck.error !== null}
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 ${
+                  aria-describedby={firstError ? 'cuboid-error-alert' : 'cuboid-dims-help'}
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:ring-2 ${
                     widthCheck.error
                       ? 'border-red-500 focus:ring-red-500/40'
                       : 'border-zinc-200 dark:border-zinc-700 focus:ring-indigo-500/50'
@@ -239,10 +278,13 @@ export const SpaceDiagonalTool: React.FC<SpaceDiagonalToolProps> = ({
                   onKeyDown={preventInvalidNumberKeys}
                   onChange={(e) => {
                     if (e.target.value.includes('-')) return;
-                    setHeightInput(e.target.value);
+                    const v = e.target.value;
+                    setHeightInput(v);
+                    startTransition(() => setCalcHeight(v));
                   }}
                   aria-invalid={heightCheck.error !== null}
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 ${
+                  aria-describedby={firstError ? 'cuboid-error-alert' : 'cuboid-dims-help'}
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800 border font-mono text-sm text-zinc-900 dark:text-zinc-100 focus:ring-2 ${
                     heightCheck.error
                       ? 'border-red-500 focus:ring-red-500/40'
                       : 'border-zinc-200 dark:border-zinc-700 focus:ring-indigo-500/50'
@@ -254,6 +296,7 @@ export const SpaceDiagonalTool: React.FC<SpaceDiagonalToolProps> = ({
             {firstError && (
               <div className="space-y-2">
                 <p
+                  id="cuboid-error-alert"
                   role="alert"
                   className="text-xs text-red-600 dark:text-red-400 flex items-center gap-1.5 font-medium"
                 >
@@ -337,8 +380,8 @@ export const SpaceDiagonalTool: React.FC<SpaceDiagonalToolProps> = ({
             )}
           </div>
 
-          {/* 3D Isometric Prism SVG */}
-          <div className="lg:col-span-6 p-4 rounded-2xl bg-zinc-50/90 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800/80 flex flex-col items-center justify-center">
+          {/* 3D Isometric Prism SVG (Aspect-Ratio Locked + CSS Containment) */}
+          <div className="svg-stage-contain p-4 rounded-2xl bg-zinc-50/90 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800/80 flex flex-col items-center justify-center">
             <svg
               viewBox={`0 0 ${boxGeom.svgW} ${boxGeom.svgH}`}
               className="w-full h-auto max-w-[460px]"
@@ -508,7 +551,7 @@ export const SpaceDiagonalTool: React.FC<SpaceDiagonalToolProps> = ({
 
         {/* Dual-Stage KaTeX Derivation Card */}
         {solution && (
-          <div className="pt-5 border-t border-zinc-200/80 dark:border-zinc-800/80 space-y-4">
+          <div className="derivation-contain pt-5 border-t border-zinc-200/80 dark:border-zinc-800/80 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="text-sm font-extrabold text-zinc-900 dark:text-white flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-indigo-500" />

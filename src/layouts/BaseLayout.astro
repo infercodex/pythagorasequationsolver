@@ -1,16 +1,21 @@
 ---
-import '../styles/global.css';
-import Navbar from '../components/Navbar.astro';
-import Footer from '../components/Footer.astro';
-import SEO from '../components/SEO.astro';
-import { type SupportedLocale, LOCALES_META, DEFAULT_LOCALE } from '../utils/i18n';
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import SEO from "../components/SEO.astro";
+import {
+  type SupportedLocale,
+  LOCALES_META,
+  DEFAULT_LOCALE,
+  getLocalizedPath,
+} from "../utils/i18n";
 
 interface Props {
   title: string;
   description: string;
   locale?: SupportedLocale;
   canonical?: string;
-  type?: 'website' | 'article';
+  type?: "website" | "article";
   faqItems?: Array<{ question: string; answer: string }>;
   articleMeta?: {
     publishedTime: string;
@@ -23,16 +28,39 @@ interface Props {
 const {
   title,
   description,
-  locale = 'en',
+  locale = "en",
   canonical,
-  type = 'website',
+  type = "website",
   faqItems,
-  articleMeta
+  articleMeta,
 } = Astro.props;
 
 const meta = LOCALES_META[locale] || LOCALES_META[DEFAULT_LOCALE];
-const dir = meta.dir || 'ltr';
+const dir = meta.dir || "ltr";
 const currentPath = Astro.url.pathname;
+
+const speculationRules = {
+  prerender: [
+    {
+      source: "list",
+      urls: [
+        getLocalizedPath("/tools/exact-radical-solver/", locale),
+        getLocalizedPath("/tools/pythagorean-triples/", locale),
+        getLocalizedPath("/tools/special-right-triangles/", locale),
+        getLocalizedPath("/guides/find-missing-leg/", locale),
+      ],
+      eagerness: "moderate",
+    },
+  ],
+  prefetch: [
+    {
+      where: {
+        and: [{ href_matches: "/*" }, { not: { href_matches: "/api/*" } }],
+      },
+      eagerness: "conservative",
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -40,16 +68,30 @@ const currentPath = Astro.url.pathname;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="preload"
+      href="/favicon.svg"
+      as="image"
+      type="image/svg+xml"
+      fetchpriority="high"
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
+    <script
+      type="speculationrules"
+      set:html={JSON.stringify(speculationRules)}
+    />
 
     <!-- Anti-FOUC Theme Script -->
     <script is:inline>
-      const theme = localStorage.getItem('theme');
-      if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
+      const theme = localStorage.getItem("theme");
+      if (
+        theme === "dark" ||
+        (!theme && window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        document.documentElement.classList.add("dark");
       } else {
-        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.remove("dark");
       }
     </script>
 
@@ -64,25 +106,44 @@ const currentPath = Astro.url.pathname;
     />
     <slot name="head" />
   </head>
-  <body class="min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-indigo-400 relative overflow-x-hidden antialiased">
-    
+  <body
+    class="min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-indigo-400 relative overflow-x-hidden antialiased"
+  >
     <!-- Apple-style Ambient Background Gradients & Glow Orbs (Prominent & Aesthetically Refined) -->
-    <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
+    <div
+      class="fixed inset-0 pointer-events-none -z-10 overflow-hidden"
+      aria-hidden="true"
+    >
       <!-- Top Center/Right Aurora Glow -->
-      <div class="absolute -top-[12%] left-1/2 -translate-x-1/2 w-[1200px] h-[700px] bg-gradient-to-tr from-indigo-500/35 via-purple-500/30 to-sky-400/35 dark:from-indigo-600/45 dark:via-purple-700/40 dark:to-cyan-500/35 rounded-full blur-[110px] opacity-100"></div>
-      
+      <div
+        class="absolute -top-[12%] left-1/2 -translate-x-1/2 w-[1200px] h-[700px] bg-gradient-to-tr from-indigo-500/35 via-purple-500/30 to-sky-400/35 dark:from-indigo-600/45 dark:via-purple-700/40 dark:to-cyan-500/35 rounded-full blur-[110px] opacity-100"
+      >
+      </div>
+
       <!-- Mid-Left Emerald/Teal Glow Orb -->
-      <div class="absolute top-[30%] -left-[10%] w-[700px] h-[700px] bg-gradient-to-br from-emerald-400/30 via-teal-500/25 to-indigo-500/20 dark:from-emerald-500/35 dark:via-teal-600/30 rounded-full blur-[110px] opacity-90"></div>
-      
+      <div
+        class="absolute top-[30%] -left-[10%] w-[700px] h-[700px] bg-gradient-to-br from-emerald-400/30 via-teal-500/25 to-indigo-500/20 dark:from-emerald-500/35 dark:via-teal-600/30 rounded-full blur-[110px] opacity-90"
+      >
+      </div>
+
       <!-- Mid-Right Violet/Indigo Glow Orb -->
-      <div class="absolute top-[48%] -right-[10%] w-[700px] h-[700px] bg-gradient-to-bl from-purple-500/30 via-indigo-500/30 to-pink-500/25 dark:from-indigo-600/40 dark:via-purple-700/35 dark:to-zinc-950 rounded-full blur-[110px] opacity-90"></div>
-      
+      <div
+        class="absolute top-[48%] -right-[10%] w-[700px] h-[700px] bg-gradient-to-bl from-purple-500/30 via-indigo-500/30 to-pink-500/25 dark:from-indigo-600/40 dark:via-purple-700/35 dark:to-zinc-950 rounded-full blur-[110px] opacity-90"
+      >
+      </div>
+
       <!-- Bottom Center Ambient Flow -->
-      <div class="absolute -bottom-[8%] left-1/2 -translate-x-1/2 w-[1050px] h-[600px] bg-gradient-to-t from-indigo-500/30 via-emerald-500/25 to-purple-500/20 dark:from-indigo-950/45 dark:via-emerald-950/35 rounded-full blur-[120px] opacity-85"></div>
+      <div
+        class="absolute -bottom-[8%] left-1/2 -translate-x-1/2 w-[1050px] h-[600px] bg-gradient-to-t from-indigo-500/30 via-emerald-500/25 to-purple-500/20 dark:from-indigo-950/45 dark:via-emerald-950/35 rounded-full blur-[120px] opacity-85"
+      >
+      </div>
     </div>
 
     <!-- Accessible Skip Link (WCAG 2.1 AA) -->
-    <a href="#calculator" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-indigo-600 focus:text-white focus:rounded-xl focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 font-semibold text-xs">
+    <a
+      href="#calculator"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-indigo-600 focus:text-white focus:rounded-xl focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 font-semibold text-xs"
+    >
       Skip to Calculator
     </a>
 
@@ -98,4 +159,3 @@ const currentPath = Astro.url.pathname;
     <Footer locale={locale} />
   </body>
 </html>
-

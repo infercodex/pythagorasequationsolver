@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { startTransition, useMemo, useState } from 'react';
 import { solveMissingLeg, type MissingLegSolution } from '../../utils/pythagoras';
 import { formatNumber } from '../../utils/pythagorasMath';
 import {
@@ -29,6 +29,8 @@ export const MissingLegWidget: React.FC<MissingLegWidgetProps> = ({
   const [targetLeg, setTargetLeg] = useState<TargetLeg>('a');
   const [hypotenuseInput, setHypotenuseInput] = useState<string>('13');
   const [knownLegInput, setKnownLegInput] = useState<string>('5');
+  const [calcHyp, setCalcHyp] = useState<string>('13');
+  const [calcKnown, setCalcKnown] = useState<string>('5');
   const [copied, setCopied] = useState(false);
 
   const knownLabel = targetLeg === 'a' ? 'Known Leg b' : 'Known Leg a';
@@ -44,18 +46,27 @@ export const MissingLegWidget: React.FC<MissingLegWidgetProps> = ({
     [knownLegInput, knownLabel]
   );
 
+  const deferredHypCheck = useMemo(
+    () => validatePositiveInput(calcHyp, 'Hypotenuse c'),
+    [calcHyp]
+  );
+  const deferredLegCheck = useMemo(
+    () => validatePositiveInput(calcKnown, knownLabel),
+    [calcKnown, knownLabel]
+  );
+
   const calculation = useMemo<{
     result: MissingLegSolution | null;
     relationError: string | null;
     c: number;
     known: number;
   }>(() => {
-    if (hypCheck.value === null || legCheck.value === null) {
+    if (deferredHypCheck.value === null || deferredLegCheck.value === null) {
       return { result: null, relationError: null, c: 0, known: 0 };
     }
 
-    const c = hypCheck.value;
-    const known = legCheck.value;
+    const c = deferredHypCheck.value;
+    const known = deferredLegCheck.value;
 
     if (c <= known) {
       return {
@@ -78,21 +89,33 @@ export const MissingLegWidget: React.FC<MissingLegWidgetProps> = ({
         known,
       };
     }
-  }, [hypCheck.value, legCheck.value, knownSymbol]);
+  }, [deferredHypCheck.value, deferredLegCheck.value, knownSymbol]);
 
   const handlePositiveInput = (
     raw: string,
-    setter: React.Dispatch<React.SetStateAction<string>>
+    setter: React.Dispatch<React.SetStateAction<string>>,
+    deferredSetter: React.Dispatch<React.SetStateAction<string>>
   ) => {
     if (raw.includes('-')) return;
     setter(raw);
+    startTransition(() => {
+      deferredSetter(raw);
+    });
   };
 
   const handleReset = () => {
     setTargetLeg('a');
     setHypotenuseInput('13');
     setKnownLegInput('5');
+    startTransition(() => {
+      setCalcHyp('13');
+      setCalcKnown('5');
+    });
   };
+
+  const liveAnnouncement = calculation.result
+    ? `Result updated: Missing leg ${targetSymbol} is ${calculation.result.exact.replace(/√/g, 'radical ')}, approximately ${formatNumber(calculation.result.decimal, 4)}.`
+    : calculation.relationError || hypCheck.error || legCheck.error || 'Enter positive lengths with hypotenuse greater than known leg.';
 
   const handleCopy = () => {
     if (!calculation.result || typeof navigator === 'undefined') return;
@@ -128,8 +151,11 @@ export const MissingLegWidget: React.FC<MissingLegWidgetProps> = ({
     <section
       id="calculator"
       aria-labelledby="missing-leg-widget-title"
-      className="p-6 md:p-7 rounded-3xl glass-panel shadow-xl space-y-6"
+      className="calc-container p-6 md:p-7 rounded-3xl glass-panel shadow-xl space-y-6"
     >
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {liveAnnouncement}
+      </div>
       {/* Header & Solve-For Switch */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
@@ -190,7 +216,7 @@ export const MissingLegWidget: React.FC<MissingLegWidgetProps> = ({
       </div>
 
       {/* Inputs Row */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="calc-cq-inputs-2">
         <div>
           <div className="flex items-center justify-between text-xs font-semibold mb-1.5">
             <label
@@ -200,7 +226,7 @@ export const MissingLegWidget: React.FC<MissingLegWidgetProps> = ({
               <span className="w-2.5 h-2.5 rounded-full bg-amber-500" aria-hidden="true" />
               <span>Hypotenuse (c)</span>
             </label>
-            <span className="text-[11px] font-mono text-zinc-400">Longest side (c &gt; {knownSymbol})</span>
+            <span id="hyp-c-help" className="text-[11px] font-mono text-zinc-400">Longest side (c &gt; {knownSymbol})</span>
           </div>
           <input
             id="hypotenuse-c-input"
@@ -210,16 +236,17 @@ export const MissingLegWidget: React.FC<MissingLegWidgetProps> = ({
             inputMode="decimal"
             value={hypotenuseInput}
             onKeyDown={preventInvalidNumberKeys}
-            onChange={(e) => handlePositiveInput(e.target.value, setHypotenuseInput)}
+            onChange={(e) => handlePositiveInput(e.target.value, setHypotenuseInput, setCalcHyp)}
             aria-invalid={hypCheck.error !== null || calculation.relationError !== null}
-            className={`w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border font-mono text-base text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 transition-all ${
+            aria-describedby={hypCheck.error ? 'hyp-c-error' : 'hyp-c-help'}
+            className={`w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border font-mono text-base text-zinc-900 dark:text-zinc-100 focus:ring-2 transition-all ${
               hypCheck.error || calculation.relationError
                 ? 'border-red-500 focus:ring-red-500/40'
                 : 'border-zinc-200 dark:border-zinc-700 focus:ring-amber-500/50'
             }`}
           />
           {hypCheck.error && (
-            <p role="alert" className="mt-1.5 text-xs text-red-600 dark:text-red-400 font-medium">
+            <p id="hyp-c-error" role="alert" className="mt-1.5 text-xs text-red-600 dark:text-red-400 font-medium">
               {hypCheck.error}
             </p>
           )}
@@ -239,7 +266,7 @@ export const MissingLegWidget: React.FC<MissingLegWidgetProps> = ({
               />
               <span>{knownLabel}</span>
             </label>
-            <span className="text-[11px] font-mono text-zinc-400">0 &lt; {knownSymbol} &lt; c</span>
+            <span id="known-leg-help" className="text-[11px] font-mono text-zinc-400">0 &lt; {knownSymbol} &lt; c</span>
           </div>
           <input
             id="known-leg-input"
@@ -249,16 +276,17 @@ export const MissingLegWidget: React.FC<MissingLegWidgetProps> = ({
             inputMode="decimal"
             value={knownLegInput}
             onKeyDown={preventInvalidNumberKeys}
-            onChange={(e) => handlePositiveInput(e.target.value, setKnownLegInput)}
+            onChange={(e) => handlePositiveInput(e.target.value, setKnownLegInput, setCalcKnown)}
             aria-invalid={legCheck.error !== null || calculation.relationError !== null}
-            className={`w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border font-mono text-base text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 transition-all ${
+            aria-describedby={legCheck.error ? 'known-leg-error' : 'known-leg-help'}
+            className={`w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border font-mono text-base text-zinc-900 dark:text-zinc-100 focus:ring-2 transition-all ${
               legCheck.error || calculation.relationError
                 ? 'border-red-500 focus:ring-red-500/40'
                 : 'border-zinc-200 dark:border-zinc-700 focus:ring-indigo-500/50'
             }`}
           />
           {legCheck.error && (
-            <p role="alert" className="mt-1.5 text-xs text-red-600 dark:text-red-400 font-medium">
+            <p id="known-leg-error" role="alert" className="mt-1.5 text-xs text-red-600 dark:text-red-400 font-medium">
               {legCheck.error}
             </p>
           )}
@@ -287,10 +315,9 @@ export const MissingLegWidget: React.FC<MissingLegWidgetProps> = ({
 
       {/* Result Display & Proportional Triangle */}
       {calculation.result && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="calc-cq-split-even">
           <div
-            aria-live="polite"
-            className="lg:col-span-6 p-5 rounded-2xl bg-zinc-50/90 dark:bg-zinc-950/60 border border-zinc-200/80 dark:border-zinc-800 space-y-4 hover-gradient-card"
+            className="derivation-contain p-5 rounded-2xl bg-zinc-50/90 dark:bg-zinc-950/60 border border-zinc-200/80 dark:border-zinc-800 space-y-4 hover-gradient-card"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -344,8 +371,14 @@ export const MissingLegWidget: React.FC<MissingLegWidgetProps> = ({
                     type="button"
                     onClick={() => {
                       setTargetLeg('a');
-                      setHypotenuseInput(String(preset.c));
-                      setKnownLegInput(String(preset.known));
+                      const cStr = String(preset.c);
+                      const kStr = String(preset.known);
+                      setHypotenuseInput(cStr);
+                      setKnownLegInput(kStr);
+                      startTransition(() => {
+                        setCalcHyp(cStr);
+                        setCalcKnown(kStr);
+                      });
                     }}
                     className="btn-gradient-hover px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-200 cursor-pointer"
                   >
@@ -356,7 +389,7 @@ export const MissingLegWidget: React.FC<MissingLegWidgetProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div>
             <DynamicTriangleCanvas
               a={canvasA}
               b={canvasB}

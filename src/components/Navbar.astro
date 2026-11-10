@@ -82,23 +82,26 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
     <!-- Brand Logo -->
     <a
       href={getLocalizedPath('/', locale)}
-      class="focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl shrink-0"
+      class="rounded-xl shrink-0"
       aria-label="Pythagoras Equation Solver Home"
     >
       <Logo />
     </a>
 
-    <!-- Desktop Navigation (Zero CLS single-row hub) -->
+    <!-- Desktop Navigation (Native HTML Popover API + CSS @starting-style) -->
     <nav class="hidden md:flex items-center gap-1 text-sm font-medium" aria-label="Primary Navigation">
-      <!-- Tools & Solvers Dropdown -->
-      <div class="relative nav-dropdown" data-nav-dropdown>
+      <!-- Tools & Solvers Popover Dropdown -->
+      <div class="relative nav-dropdown" data-nav-popover-group>
         <button
           type="button"
           id="nav-tools-btn"
+          popovertarget="nav-tools-menu"
+          popovertargetaction="toggle"
           aria-expanded="false"
           aria-haspopup="true"
           aria-controls="nav-tools-menu"
-          class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+          style="anchor-name: --nav-tools;"
+          class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all duration-150 cursor-pointer ${
             isToolsActive
               ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/40 font-semibold'
               : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/70'
@@ -118,9 +121,10 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
 
         <div
           id="nav-tools-menu"
+          popover="auto"
           role="menu"
           aria-labelledby="nav-tools-btn"
-          class="hidden absolute start-0 top-full mt-2 w-72 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-200/90 dark:border-zinc-800 shadow-2xl backdrop-blur-xl py-2 z-50"
+          class="nav-popover w-72 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-200/90 dark:border-zinc-800 shadow-2xl backdrop-blur-xl py-2 z-50"
         >
           {toolsItems.map((item) => {
             const active = currentPath === item.href;
@@ -128,8 +132,7 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
               <a
                 href={item.href}
                 role="menuitem"
-                tabindex="-1"
-                class={`flex items-center justify-between gap-3 px-4 py-2.5 text-xs transition-colors focus:outline-none focus-visible:bg-indigo-50 dark:focus-visible:bg-indigo-950/60 ${
+                class={`flex items-center justify-between gap-3 px-4 py-2.5 text-xs transition-colors rounded-lg mx-1 ${
                   active
                     ? 'bg-indigo-50/80 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-bold'
                     : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/80'
@@ -145,15 +148,18 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
         </div>
       </div>
 
-      <!-- Guides Dropdown -->
-      <div class="relative nav-dropdown" data-nav-dropdown>
+      <!-- Guides Popover Dropdown -->
+      <div class="relative nav-dropdown" data-nav-popover-group>
         <button
           type="button"
           id="nav-guides-btn"
+          popovertarget="nav-guides-menu"
+          popovertargetaction="toggle"
           aria-expanded="false"
           aria-haspopup="true"
           aria-controls="nav-guides-menu"
-          class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+          style="anchor-name: --nav-guides;"
+          class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl transition-all duration-150 cursor-pointer ${
             isGuidesActive
               ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/40 font-semibold'
               : 'text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/70'
@@ -173,9 +179,10 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
 
         <div
           id="nav-guides-menu"
+          popover="auto"
           role="menu"
           aria-labelledby="nav-guides-btn"
-          class="hidden absolute start-0 top-full mt-2 w-72 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-200/90 dark:border-zinc-800 shadow-2xl backdrop-blur-xl py-2 z-50"
+          class="nav-popover w-72 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-200/90 dark:border-zinc-800 shadow-2xl backdrop-blur-xl py-2 z-50"
         >
           {guidesItems.map((item) => {
             const active = currentPath === item.href;
@@ -183,8 +190,7 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
               <a
                 href={item.href}
                 role="menuitem"
-                tabindex="-1"
-                class={`flex items-center justify-between gap-3 px-4 py-2.5 text-xs transition-colors focus:outline-none focus-visible:bg-indigo-50 dark:focus-visible:bg-indigo-950/60 ${
+                class={`flex items-center justify-between gap-3 px-4 py-2.5 text-xs transition-colors rounded-lg mx-1 ${
                   active
                     ? 'bg-indigo-50/80 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-bold'
                     : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/80'
@@ -206,7 +212,7 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
         return (
           <a
             href={item.href}
-            class={`px-3 py-1.5 rounded-xl transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+            class={`px-3 py-1.5 rounded-xl transition-all duration-150 ${
               isActive
                 ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/40 font-semibold'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/70'
@@ -223,10 +229,12 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
       <LanguageSwitcher client:load currentLocale={locale} currentPath={currentPath} />
       <ThemeToggle client:load />
 
-      <!-- Mobile Hamburger Button -->
+      <!-- Mobile Popover Trigger -->
       <button
         type="button"
         id="mobile-menu-btn"
+        popovertarget="mobile-menu"
+        popovertargetaction="toggle"
         aria-expanded="false"
         aria-controls="mobile-menu"
         class="md:hidden p-2 rounded-xl text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
@@ -239,10 +247,11 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
     </div>
   </div>
 
-  <!-- Mobile Drawer Menu (Overlay-positioned below sticky h-16 bar to keep 0 CLS) -->
+  <!-- Mobile Drawer Popover (Native HTML Popover API with Zero CLS) -->
   <div
     id="mobile-menu"
-    class="hidden md:hidden absolute inset-x-0 top-full px-4 pt-3 pb-6 border-t border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl shadow-2xl space-y-4 max-h-[80vh] overflow-y-auto z-40"
+    popover="auto"
+    class="mobile-nav-popover md:hidden px-4 pt-3 pb-6 border-t border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl shadow-2xl space-y-4 max-h-[80vh] overflow-y-auto z-40"
   >
     <div class="space-y-1">
       <div class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
@@ -288,114 +297,55 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
 </header>
 
 <script>
-  const mobileBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  if (mobileBtn && mobileMenu) {
-    mobileBtn.addEventListener('click', () => {
-      const isHidden = mobileMenu.classList.toggle('hidden');
-      mobileBtn.setAttribute('aria-expanded', String(!isHidden));
-    });
-  }
+  const supportsPopover = 'popover' in HTMLElement.prototype;
+  const supportsAnchor =
+    typeof CSS !== 'undefined' &&
+    typeof CSS.supports === 'function' &&
+    CSS.supports('anchor-name', '--nav-tools') &&
+    CSS.supports('position-anchor', '--nav-tools');
 
-  const dropdownContainers = Array.from(document.querySelectorAll('[data-nav-dropdown]'));
+  const pairs: Array<[string, string, boolean]> = [
+    ['nav-tools-btn', 'nav-tools-menu', true],
+    ['nav-guides-btn', 'nav-guides-menu', true],
+    ['mobile-menu-btn', 'mobile-menu', false],
+  ];
 
-  function closeAllDropdowns(exceptContainer?: Element) {
-    dropdownContainers.forEach((container) => {
-      if (container === exceptContainer) return;
-      const trigger = container.querySelector('button[aria-haspopup="true"]');
-      const menu = container.querySelector('[role="menu"]');
-      const chevron = container.querySelector('.nav-chevron');
-      trigger?.setAttribute('aria-expanded', 'false');
-      menu?.classList.add('hidden');
-      chevron?.classList.remove('rotate-180');
-    });
-  }
-
-  dropdownContainers.forEach((container) => {
-    const trigger = container.querySelector('button[aria-haspopup="true"]') as HTMLButtonElement | null;
-    const menu = container.querySelector('[role="menu"]') as HTMLElement | null;
-    const chevron = container.querySelector('.nav-chevron');
+  pairs.forEach(([triggerId, menuId, anchorToTrigger]) => {
+    const trigger = document.getElementById(triggerId);
+    const menu = document.getElementById(menuId) as HTMLElement | null;
     if (!trigger || !menu) return;
+    const chevron = trigger.querySelector('.nav-chevron');
 
-    const items = Array.from(menu.querySelectorAll('[role="menuitem"]')) as HTMLAnchorElement[];
-
-    const openMenu = (focusIdx: number | null = null) => {
-      closeAllDropdowns(container);
-      trigger.setAttribute('aria-expanded', 'true');
-      menu.classList.remove('hidden');
-      chevron?.classList.add('rotate-180');
-      if (focusIdx !== null && items[focusIdx]) {
-        items[focusIdx].focus();
+    if (supportsPopover) {
+      if (anchorToTrigger && !supportsAnchor) {
+        menu.addEventListener('beforetoggle', (event: Event) => {
+          const toggleEvent = event as ToggleEvent;
+          if (toggleEvent.newState !== 'open') return;
+          const rect = trigger.getBoundingClientRect();
+          menu.style.top = `${Math.round(rect.bottom + 8)}px`;
+          if (document.documentElement.dir === 'rtl') {
+            menu.style.left = 'auto';
+            menu.style.right = `${Math.max(8, Math.round(window.innerWidth - rect.right))}px`;
+          } else {
+            const maxLeft = Math.max(8, window.innerWidth - 296);
+            menu.style.left = `${Math.min(Math.round(rect.left), maxLeft)}px`;
+            menu.style.right = 'auto';
+          }
+        });
       }
-    };
 
-    const closeMenu = (restoreFocus = false) => {
-      trigger.setAttribute('aria-expanded', 'false');
-      menu.classList.add('hidden');
-      chevron?.classList.remove('rotate-180');
-      if (restoreFocus) trigger.focus();
-    };
-
-    trigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
-      if (isExpanded) {
-        closeMenu(false);
-      } else {
-        openMenu(null);
-      }
-    });
-
-    trigger.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
-        if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          openMenu(0);
-        }
-      } else if (e.key === 'Escape') {
-        closeMenu(true);
-      }
-    });
-
-    menu.addEventListener('keydown', (e) => {
-      const currentIdx = items.indexOf(document.activeElement as HTMLAnchorElement);
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closeMenu(true);
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        const nextIdx = (currentIdx + 1) % items.length;
-        items[nextIdx]?.focus();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        const prevIdx = (currentIdx - 1 + items.length) % items.length;
-        items[prevIdx]?.focus();
-      } else if (e.key === 'Home') {
-        e.preventDefault();
-        items[0]?.focus();
-      } else if (e.key === 'End') {
-        e.preventDefault();
-        items[items.length - 1]?.focus();
-      } else if (e.key === 'Tab') {
-        closeMenu(false);
-      }
-    });
-  });
-
-  document.addEventListener('click', (e) => {
-    const target = e.target as Node;
-    if (!dropdownContainers.some((c) => c.contains(target))) {
-      closeAllDropdowns();
-    }
-    if (
-      mobileMenu &&
-      mobileBtn &&
-      !mobileMenu.classList.contains('hidden') &&
-      !mobileMenu.contains(target) &&
-      !mobileBtn.contains(target)
-    ) {
-      mobileMenu.classList.add('hidden');
-      mobileBtn.setAttribute('aria-expanded', 'false');
+      menu.addEventListener('toggle', (event: Event) => {
+        const isOpen = (event as ToggleEvent).newState === 'open';
+        trigger.setAttribute('aria-expanded', String(isOpen));
+        chevron?.classList.toggle('rotate-180', isOpen);
+      });
+    } else {
+      // Progressive enhancement fallback for pre-Popover engines
+      trigger.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
+        chevron?.classList.toggle('rotate-180', isOpen);
+      });
     }
   });
 </script>

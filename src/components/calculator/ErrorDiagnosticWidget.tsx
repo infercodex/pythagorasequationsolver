@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { startTransition, useMemo, useState } from 'react';
 import {
   diagnosePythagoreanCalculation,
   type DiagnosticOperation,
@@ -14,16 +14,19 @@ export const ErrorDiagnosticWidget: React.FC<ErrorDiagnosticWidgetProps> = () =>
   const [argA, setArgA] = useState<string>('3');
   const [argB, setArgB] = useState<string>('4');
   const [userResult, setUserResult] = useState<string>('25');
+  const [calcA, setCalcA] = useState<string>('3');
+  const [calcB, setCalcB] = useState<string>('4');
+  const [calcResult, setCalcResult] = useState<string>('25');
 
   const diagnosis = useMemo(() => {
-    const a = Number(argA);
-    const b = Number(argB);
-    const res = Number(userResult);
-    if (argA.trim() === '' || argB.trim() === '' || userResult.trim() === '') {
+    const a = Number(calcA);
+    const b = Number(calcB);
+    const res = Number(calcResult);
+    if (calcA.trim() === '' || calcB.trim() === '' || calcResult.trim() === '') {
       return null;
     }
     return diagnosePythagoreanCalculation(a, b, res, operation);
-  }, [argA, argB, userResult, operation]);
+  }, [calcA, calcB, calcResult, operation]);
 
   const applyDiagnosticExample = (
     op: DiagnosticOperation,
@@ -35,14 +38,26 @@ export const ErrorDiagnosticWidget: React.FC<ErrorDiagnosticWidgetProps> = () =>
     setArgA(first);
     setArgB(second);
     setUserResult(res);
+    startTransition(() => {
+      setCalcA(first);
+      setCalcB(second);
+      setCalcResult(res);
+    });
   };
+
+  const liveAnnouncement = diagnosis
+    ? `Diagnosis updated: ${diagnosis.errorType}. ${diagnosis.explanation}`
+    : 'Enter triangle side lengths and your calculated result to run diagnostics.';
 
   return (
     <section
       id="calculator"
       aria-labelledby="diagnostic-widget-title"
-      className="p-6 md:p-8 rounded-3xl glass-panel shadow-xl space-y-6"
+      className="calc-container p-6 md:p-8 rounded-3xl glass-panel shadow-xl space-y-6"
     >
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {liveAnnouncement}
+      </div>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2
@@ -101,7 +116,10 @@ export const ErrorDiagnosticWidget: React.FC<ErrorDiagnosticWidgetProps> = () =>
       </div>
 
       {/* Inputs */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <span id="diag-input-help" className="sr-only">
+        Enter numeric values to diagnose Pythagorean calculation mistakes.
+      </span>
+      <div className="calc-cq-inputs-3">
         <div>
           <label
             htmlFor="diag-a-input"
@@ -114,8 +132,14 @@ export const ErrorDiagnosticWidget: React.FC<ErrorDiagnosticWidgetProps> = () =>
             type="number"
             step="any"
             value={argA}
-            onChange={(e) => setArgA(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 font-mono text-base text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+            aria-invalid={argA.trim() === '' || !Number.isFinite(Number(argA))}
+            aria-describedby="diag-input-help"
+            onChange={(e) => {
+              const v = e.target.value;
+              setArgA(v);
+              startTransition(() => setCalcA(v));
+            }}
+            className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 font-mono text-base text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-indigo-500/50"
           />
         </div>
 
@@ -131,8 +155,14 @@ export const ErrorDiagnosticWidget: React.FC<ErrorDiagnosticWidgetProps> = () =>
             type="number"
             step="any"
             value={argB}
-            onChange={(e) => setArgB(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 font-mono text-base text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+            aria-invalid={argB.trim() === '' || !Number.isFinite(Number(argB))}
+            aria-describedby="diag-input-help"
+            onChange={(e) => {
+              const v = e.target.value;
+              setArgB(v);
+              startTransition(() => setCalcB(v));
+            }}
+            className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 font-mono text-base text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-emerald-500/50"
           />
         </div>
 
@@ -148,8 +178,14 @@ export const ErrorDiagnosticWidget: React.FC<ErrorDiagnosticWidgetProps> = () =>
             type="number"
             step="any"
             value={userResult}
-            onChange={(e) => setUserResult(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 font-mono text-base text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50"
+            aria-invalid={userResult.trim() === '' || !Number.isFinite(Number(userResult))}
+            aria-describedby="diag-input-help"
+            onChange={(e) => {
+              const v = e.target.value;
+              setUserResult(v);
+              startTransition(() => setCalcResult(v));
+            }}
+            className="w-full px-4 py-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 font-mono text-base text-zinc-900 dark:text-zinc-100 focus:ring-2 focus:ring-amber-500/50"
           />
         </div>
       </div>
@@ -192,8 +228,7 @@ export const ErrorDiagnosticWidget: React.FC<ErrorDiagnosticWidgetProps> = () =>
       {/* Live Output Diagnosis */}
       {diagnosis && (
         <div
-          aria-live="polite"
-          className={`p-5 rounded-2xl border space-y-4 ${
+          className={`derivation-contain p-5 rounded-2xl border space-y-4 ${
             diagnosis.isCorrect
               ? 'bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/70'
               : 'bg-amber-50/80 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900/60'

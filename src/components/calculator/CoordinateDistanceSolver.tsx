@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useDeferredValue, useState, useMemo } from 'react';
 import { solveCoordinateDistance, formatNumber } from '../../utils/pythagorasMath';
 import { t } from '../../utils/i18n';
 import { MapPin, Copy, Check } from 'lucide-react';
@@ -13,15 +13,19 @@ export const CoordinateDistanceSolver: React.FC<CoordinateDistanceSolverProps> =
   const [x2, setX2] = useState<string>('5');
   const [y2, setY2] = useState<string>('6');
   const [copied, setCopied] = useState<boolean>(false);
+  const dx1 = useDeferredValue(x1);
+  const dy1 = useDeferredValue(y1);
+  const dx2 = useDeferredValue(x2);
+  const dy2 = useDeferredValue(y2);
 
   const result = useMemo(() => {
-    const px1 = parseFloat(x1);
-    const py1 = parseFloat(y1);
-    const px2 = parseFloat(x2);
-    const py2 = parseFloat(y2);
+    const px1 = parseFloat(dx1);
+    const py1 = parseFloat(dy1);
+    const px2 = parseFloat(dx2);
+    const py2 = parseFloat(dy2);
     if (isNaN(px1) || isNaN(py1) || isNaN(px2) || isNaN(py2)) return null;
     return solveCoordinateDistance(px1, py1, px2, py2, 4);
-  }, [x1, y1, x2, y2]);
+  }, [dx1, dy1, dx2, dy2]);
 
   const handleCopySteps = () => {
     if (!result) return;
@@ -34,7 +38,12 @@ export const CoordinateDistanceSolver: React.FC<CoordinateDistanceSolverProps> =
   };
 
   return (
-    <div className="space-y-6">
+    <div className="calc-container space-y-6">
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {result
+          ? `Distance updated: ${formatNumber(result.distance, 4)}. Exact form: ${result.exactRadical?.formatted}.`
+          : 'Enter valid coordinate points.'}
+      </div>
       <div className="p-6 rounded-2xl bg-white/70 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm backdrop-blur-md">
         <div className="flex items-center gap-2 mb-2">
           <MapPin className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -47,29 +56,36 @@ export const CoordinateDistanceSolver: React.FC<CoordinateDistanceSolverProps> =
         </p>
 
         {/* Inputs */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <span id="coord-solver-help" className="sr-only">Enter finite 2D coordinates including negatives or decimals.</span>
+        <div className="calc-cq-inputs-2 mb-6">
           <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700">
             <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider block mb-3">
               {t(locale, 'distance.point1')}
             </span>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-500 mb-1">x₁</label>
+                <label htmlFor="cd-x1" className="block text-[11px] font-semibold text-zinc-500 mb-1">x₁</label>
                 <input
+                  id="cd-x1"
                   type="number"
                   value={x1}
+                  aria-describedby="coord-solver-help"
+                  aria-invalid={x1.trim() === '' || isNaN(parseFloat(x1))}
                   onChange={(e) => setX1(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 font-mono text-sm focus:ring-2 focus:ring-indigo-500"
                   placeholder="1"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-500 mb-1">y₁</label>
+                <label htmlFor="cd-y1" className="block text-[11px] font-semibold text-zinc-500 mb-1">y₁</label>
                 <input
+                  id="cd-y1"
                   type="number"
                   value={y1}
+                  aria-describedby="coord-solver-help"
+                  aria-invalid={y1.trim() === '' || isNaN(parseFloat(y1))}
                   onChange={(e) => setY1(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 font-mono text-sm focus:ring-2 focus:ring-indigo-500"
                   placeholder="2"
                 />
               </div>
@@ -82,22 +98,28 @@ export const CoordinateDistanceSolver: React.FC<CoordinateDistanceSolverProps> =
             </span>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-500 mb-1">x₂</label>
+                <label htmlFor="cd-x2" className="block text-[11px] font-semibold text-zinc-500 mb-1">x₂</label>
                 <input
+                  id="cd-x2"
                   type="number"
                   value={x2}
+                  aria-describedby="coord-solver-help"
+                  aria-invalid={x2.trim() === '' || isNaN(parseFloat(x2))}
                   onChange={(e) => setX2(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 font-mono text-sm focus:ring-2 focus:ring-emerald-500"
                   placeholder="5"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-zinc-500 mb-1">y₂</label>
+                <label htmlFor="cd-y2" className="block text-[11px] font-semibold text-zinc-500 mb-1">y₂</label>
                 <input
+                  id="cd-y2"
                   type="number"
                   value={y2}
+                  aria-describedby="coord-solver-help"
+                  aria-invalid={y2.trim() === '' || isNaN(parseFloat(y2))}
                   onChange={(e) => setY2(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 rounded-lg bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 font-mono text-sm focus:ring-2 focus:ring-emerald-500"
                   placeholder="6"
                 />
               </div>
