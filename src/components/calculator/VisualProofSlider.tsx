@@ -146,7 +146,11 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
               max="100"
               step="1"
               value={progress}
+              aria-label="Adjust visual proof animation progress"
               aria-describedby="proof-slider-help"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progress}
               onChange={(e) => {
                 const v = Number(e.target.value);
                 setProgress(v);
@@ -209,7 +213,11 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
                 max="6"
                 step="0.5"
                 value={legA}
+                aria-label="Adjust length of triangle leg a"
                 aria-describedby="proof-leg-a-help"
+                aria-valuemin={2}
+                aria-valuemax={6}
+                aria-valuenow={legA}
                 onChange={(e) => {
                   const v = Number(e.target.value);
                   setLegA(v);
@@ -233,7 +241,11 @@ export const VisualProofSlider: React.FC<VisualProofSliderProps> = () => {
                 max="6"
                 step="0.5"
                 value={legB}
+                aria-label="Adjust length of triangle leg b"
                 aria-describedby="proof-leg-b-help"
+                aria-valuemin={2}
+                aria-valuemax={6}
+                aria-valuenow={legB}
                 onChange={(e) => {
                   const v = Number(e.target.value);
                   setLegB(v);

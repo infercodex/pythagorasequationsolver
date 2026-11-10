@@ -300,7 +300,11 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
                 min="2"
                 max="25"
                 value={mVal}
+                aria-label="Euclidean formula parameter m"
                 aria-describedby="euclid-m-help"
+                aria-valuemin={2}
+                aria-valuemax={25}
+                aria-valuenow={mVal}
                 onChange={(e) => {
                   const val = parseInt(e.target.value);
                   setMVal(val);
@@ -320,7 +324,11 @@ export const TriplesExplorer: React.FC<TriplesExplorerProps> = ({ onSelectTriple
                 min="1"
                 max={Math.max(1, mVal - 1)}
                 value={Math.min(nVal, mVal - 1)}
+                aria-label="Euclidean formula parameter n"
                 aria-describedby="euclid-n-help"
+                aria-valuemin={1}
+                aria-valuemax={Math.max(1, mVal - 1)}
+                aria-valuenow={Math.min(nVal, mVal - 1)}
                 onChange={(e) => {
                   const val = parseInt(e.target.value);
                   setNVal(val);

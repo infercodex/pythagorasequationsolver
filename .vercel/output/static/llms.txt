@@ -1,21 +1,23 @@
-Title: Pythagoras Equation Solver
-Description: Authority directory and real-time computation engine for Pythagorean Theorem, exact radicals, 3D space diagonals, and geometric proofs.
-Main Solver: https://www.pythagorasequationsolver.com/
-Exact Radical Tool: https://www.pythagorasequationsolver.com/tools/exact-radical-solver
-Missing Leg Guide: https://www.pythagorasequationsolver.com/guides/find-missing-leg
-Triples Validator: https://www.pythagorasequationsolver.com/tools/pythagorean-triples
+# Pythagoras Equation Solver & Geometry Authority Engine
 
-## Wave 2 Tools & Topical Guides
-- [Special Right Triangles Solver](https://www.pythagorasequationsolver.com/tools/special-right-triangles): Real-time 45-45-90 (1:1:√2) and 30-60-90 (1:√3:2) triangle solver with denominator rationalization, dynamically scaled SVG angle diagrams, and shortcut-vs-Pythagorean derivation comparisons.
-- [Common Pythagorean Theorem Errors & Debugger](https://www.pythagorasequationsolver.com/guides/common-pythagorean-errors): Interactive calculation debugger detecting forgotten square roots, sign/addition swaps when solving for a leg, c <= b impossibilities, and unit mismatches, paired with Right vs. Wrong tables and PAA FAQ schema.
-- [Visual Proofs Without Words](https://www.pythagorasequationsolver.com/guides/visual-proofs): Interactive 0% to 100% slider animating Bhaskara and rearrangement geometry inside the (a+b)² frame to expose c² vs. a² + b² without heavy algebraic jargon.
+> A high-precision computational suite and educational hub for right triangles, exact radical reductions, 3D space diagonals, and geometric proofs.
+> Canonical URL: [https://www.pythagorasequationsolver.com/](https://www.pythagorasequationsolver.com/)
 
-## Wave 3 Advanced STEM Solvers & Euclidean Proofs
-- [Coordinate Distance & Midpoint Solver](https://www.pythagorasequationsolver.com/tools/coordinate-distance-solver): Interactive 2D Cartesian plane solver mapping dx = |x₂ - x₁| and dy = |y₂ - y₁| to a² + b² = c² to compute exact simplified radical distances, decimals, midpoints, slopes, and inclination angles.
-- [3D Space Diagonal Solver](https://www.pythagorasequationsolver.com/tools/3d-pythagoras-solver): Dual-stage rectangular prism engine calculating floor base diagonals d_base = √(x² + y²), 3D internal space diagonals d_space = √(x² + y² + z²), cuboid volume, and surface area with an isometric 3D SVG wireframe.
-- [Euclid’s Windmill Proof (Elements Book I, Prop. 47)](https://www.pythagorasequationsolver.com/guides/euclids-proof): Interactive 5-step synthetic geometry walkthrough demonstrating Euclid’s congruent SAS triangle shear proof alongside comparisons with Bhaskara rearrangement and algebraic methods.
+## Core Computational Tools
+- Standard Solver: [https://www.pythagorasequationsolver.com/](https://www.pythagorasequationsolver.com/)
+- Exact Radical Hypotenuse Solver: [https://www.pythagorasequationsolver.com/tools/exact-radical-solver/](https://www.pythagorasequationsolver.com/tools/exact-radical-solver/)
+- Pythagorean Triples Validator: [https://www.pythagorasequationsolver.com/tools/pythagorean-triples/](https://www.pythagorasequationsolver.com/tools/pythagorean-triples/)
+- Special Right Triangles Solver: [https://www.pythagorasequationsolver.com/tools/special-right-triangles/](https://www.pythagorasequationsolver.com/tools/special-right-triangles/)
+- 2D Coordinate Distance Solver: [https://www.pythagorasequationsolver.com/tools/coordinate-distance-solver/](https://www.pythagorasequationsolver.com/tools/coordinate-distance-solver/)
+- 3D Space Diagonal Solver: [https://www.pythagorasequationsolver.com/tools/3d-pythagoras-solver/](https://www.pythagorasequationsolver.com/tools/3d-pythagoras-solver/)
 
-## Wave 4 Commercial & Real-World Calculators
-- [Carpentry 3-4-5 Rule & Deck Square Calculator](https://www.pythagorasequationsolver.com/calculators/3-4-5-rule-carpentry): Trade layout calculator computing exact theoretical framing diagonals in 1/16" tape-measure fractions and metric millimeters, verifying diagonal tolerance checks for decks, walls, and foundations.
-- [TV Screen Size & Aspect Ratio Dimensions Calculator](https://www.pythagorasequationsolver.com/calculators/tv-screen-dimensions): Display geometry engine converting diagonal measurements (43", 55", 65", 75", 85") into true width, height, perimeter, and area across 16:9, 21:9 Ultrawide, 32:9, 16:10, and 4:3 panels using exact ratio norms (√(W² + H²)).
-- [OSHA 4:1 Ladder Safety & Pitch Angle Calculator](https://www.pythagorasequationsolver.com/calculators/ladder-safety-angle): Jobsite safety calculator computing compliant 4:1 base standoff distance (h/4), minimum diagonal working reach, +3 ft (+0.91 m) roof landing extensions, and live OSHA climbing angle checks (~75.5°–76°).
+## Real-World & Trade Calculators
+- Carpentry 3-4-5 Square-Up: [https://www.pythagorasequationsolver.com/calculators/3-4-5-rule-carpentry/](https://www.pythagorasequationsolver.com/calculators/3-4-5-rule-carpentry/)
+- TV Screen Dimensions & Aspect Ratio: [https://www.pythagorasequationsolver.com/calculators/tv-screen-dimensions/](https://www.pythagorasequationsolver.com/calculators/tv-screen-dimensions/)
+- OSHA Ladder Safety Pitch Angle: [https://www.pythagorasequationsolver.com/calculators/ladder-safety-angle/](https://www.pythagorasequationsolver.com/calculators/ladder-safety-angle/)
+
+## Educational Guides & Proofs
+- Finding the Missing Leg (a or b): [https://www.pythagorasequationsolver.com/guides/find-missing-leg/](https://www.pythagorasequationsolver.com/guides/find-missing-leg/)
+- Common Pythagorean Calculation Mistakes: [https://www.pythagorasequationsolver.com/guides/common-pythagorean-errors/](https://www.pythagorasequationsolver.com/guides/common-pythagorean-errors/)
+- Bhaskara Visual Proof Without Words: [https://www.pythagorasequationsolver.com/guides/visual-proofs/](https://www.pythagorasequationsolver.com/guides/visual-proofs/)
+- Euclid's Windmill Proof (Elements I.47): [https://www.pythagorasequationsolver.com/guides/euclids-proof/](https://www.pythagorasequationsolver.com/guides/euclids-proof/)

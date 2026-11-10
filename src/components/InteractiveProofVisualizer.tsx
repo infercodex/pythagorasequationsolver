@@ -74,30 +74,46 @@ export const InteractiveProofVisualizer: React.FC<InteractiveProofVisualizerProp
             </span>
             <div>
               <div className="flex justify-between text-xs font-mono font-semibold mb-1">
-                <span className="text-indigo-600 dark:text-indigo-400">{t(locale, 'proof.slider_a')} = {a}</span>
-                <span className="text-zinc-400">a² = {a * a}</span>
+                <label htmlFor="proof-interactive-slider-a" className="text-indigo-600 dark:text-indigo-400 cursor-pointer">
+                  {t(locale, 'proof.slider_a')} = {a}
+                </label>
+                <span id="proof-slider-a-help" className="text-zinc-400">a² = {a * a}</span>
               </div>
               <input
+                id="proof-interactive-slider-a"
                 type="range"
                 min="2"
                 max="6"
                 step="0.5"
                 value={a}
+                aria-label="Adjust length of Leg a"
+                aria-describedby="proof-slider-a-help"
+                aria-valuemin={2}
+                aria-valuemax={6}
+                aria-valuenow={a}
                 onChange={(e) => setA(parseFloat(e.target.value))}
                 className="w-full accent-indigo-600 cursor-pointer"
               />
             </div>
             <div>
               <div className="flex justify-between text-xs font-mono font-semibold mb-1">
-                <span className="text-emerald-600 dark:text-emerald-400">{t(locale, 'proof.slider_b')} = {b}</span>
-                <span className="text-zinc-400">b² = {b * b}</span>
+                <label htmlFor="proof-interactive-slider-b" className="text-emerald-600 dark:text-emerald-400 cursor-pointer">
+                  {t(locale, 'proof.slider_b')} = {b}
+                </label>
+                <span id="proof-slider-b-help" className="text-zinc-400">b² = {b * b}</span>
               </div>
               <input
+                id="proof-interactive-slider-b"
                 type="range"
                 min="2"
                 max="6"
                 step="0.5"
                 value={b}
+                aria-label="Adjust length of Leg b"
+                aria-describedby="proof-slider-b-help"
+                aria-valuemin={2}
+                aria-valuemax={6}
+                aria-valuenow={b}
                 onChange={(e) => setB(parseFloat(e.target.value))}
                 className="w-full accent-emerald-600 cursor-pointer"
               />

@@ -216,7 +216,11 @@ export const LadderSafetyTool: React.FC<LadderSafetyToolProps> = ({
                 max="120"
                 step="5"
                 value={pitchBias}
+                aria-label="Adjust ladder pitch angle bias"
                 aria-describedby="ladder-pitch-help"
+                aria-valuemin={-60}
+                aria-valuemax={120}
+                aria-valuenow={pitchBias}
                 onChange={(e) => {
                   const v = Number(e.target.value);
                   setPitchBias(v);
