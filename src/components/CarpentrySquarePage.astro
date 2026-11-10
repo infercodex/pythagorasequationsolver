@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { CarpentrySquareTool } from './calculator/CarpentrySquareTool';
+import { STANDARD_345_MULTIPLIERS } from '../utils/carpentryMath';
+import { getLocalizedPath, t, type SupportedLocale } from '../utils/i18n';
+import { ArrowRight, CheckCircle2, Compass, Hammer, Ruler } from 'lucide-react';
+
+interface Props {
+  locale?: SupportedLocale;
+}
+
+const { locale = 'en' } = Astro.props;
+
+const baseUrl = 'https://www.pythagorasequationsolver.com';
+const pagePath =
+  locale === 'en'
+    ? '/calculators/3-4-5-rule-carpentry/'
+    : `/${locale}/calculators/3-4-5-rule-carpentry/`;
+const pageUrl = `${baseUrl}${pagePath}`;
+
+const triplesHref = getLocalizedPath('/tools/pythagorean-triples/', locale);
+const ladderHref = getLocalizedPath('/calculators/ladder-safety-angle/', locale);
+
+const crumbs = [
+  { name: t(locale, 'nav.calculators_menu') },
+  { name: t(locale, 'wave.carpentry.crumb') },
+];
+
+const softwareApplicationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: '3-4-5 Rule Carpentry & Deck Square Calculator',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  url: pageUrl,
+  description:
+    'Interactive carpentry 3-4-5 square-up calculator that computes exact theoretical framing diagonals in inches (1/16" tape-measure fractions) or metric mm and verifies whether deck or wall corners are within trade tolerance.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+};
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Square a Deck or Wall Corner Using the 3-4-5 Rule',
+  description:
+    'Step-by-step framing procedure applying the 3-4-5 Pythagorean triple (a² + b² = c²) to verify a true 90-degree layout corner.',
+  url: pageUrl,
+  totalTime: 'PT5M',
+  supply: [
+    { '@type': 'HowToSupply', name: '25-foot or metric tape measure' },
+    { '@type': 'HowToSupply', name: 'Pencil, chalk line, or framing square' },
+  ],
+  step: [
+    {
+      '@type': 'HowToStep',
+      position: 1,
+      name: 'Measure 3 units along Side A (Run)',
+      text: 'From the intersection corner point, measure 3 feet (or 3× multiplier such as 6 ft or 9 ft) along the baseline board and mark accurately.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 2,
+      name: 'Measure 4 units along Side B (Rise)',
+      text: 'From the exact same corner point, measure 4 feet (or 4× multiplier such as 8 ft or 12 ft) along the adjoining perpendicular rim joist or plate and mark.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 3,
+      name: 'Check the Diagonal Hypotenuse for 5 units',
+      text: 'Stretch the tape measure diagonally between the two marks. Because 3² + 4² = 5², an exact 5-foot (or 10-foot / 15-foot) diagonal confirms a true 90-degree square corner within ±1/16 inch (±1.5 mm) trade tolerance.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 4,
+      name: 'Rack or Adjust Until Square',
+      text: 'If the measured diagonal is longer than the theoretical diagonal, push the far corner inward; if shorter, pull the far corner outward until the tape reads the exact theoretical diagonal.',
+    },
+  ],
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${baseUrl}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Calculators',
+      item: pageUrl,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: '3-4-5 Carpentry Square-Up',
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={t(locale, 'wave.carpentry.title')}
+  description={t(locale, 'wave.carpentry.desc')}
+  locale={locale}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(softwareApplicationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <Breadcrumbs crumbs={crumbs} locale={locale} includeSchema={false} />
+
+    <header class="space-y-4 max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-xs font-bold text-indigo-700 dark:text-indigo-300">
+        <Hammer className="w-3.5 h-3.5" />
+        <span>{t(locale, 'wave.carpentry.badge')}</span>
+        <span aria-hidden="true">•</span>
+        <span class="font-mono">3² + 4² = 5²</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
+        {t(locale, 'wave.carpentry.h1')}
+      </h1>
+
+      <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        Verify true 90° framing layouts for decks, sheds, tile grids, and wall plates with tape-measure fractional inches (<code class="font-mono">1/16"</code>) or metric millimeters. Need to solve abstract right triangles, angles, or exact surds? Use our main{' '}
+        <a
+          href="https://www.pythagorasequationsolver.com/"
+          class="font-semibold text-indigo-600 dark:text-indigo-400 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-500 transition-colors"
+        >Pythagoras equation solver</a>.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>1/16" Tape Measure Fractions</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Live Deviation Check (±1/16" / ±1.5 mm)</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>3-4-5 Multiplier Table</span>
+        </span>
+      </div>
+    </header>
+
+    <CarpentrySquareTool client:load locale={locale} />
+
+    <section aria-labelledby="carpentry-multipliers-heading" class="space-y-4">
+      <h2 id="carpentry-multipliers-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        {t(locale, 'wave.carpentry.table_h2')}
+      </h2>
+      <div class="overflow-x-auto rounded-3xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm cls-card-contain">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/60 text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              <th class="py-3.5 px-5 font-bold">Scale (k×)</th>
+              <th class="py-3.5 px-5 font-bold">{t(locale, 'wave.carpentry.run_label')} (3k)</th>
+              <th class="py-3.5 px-5 font-bold">{t(locale, 'wave.carpentry.rise_label')} (4k)</th>
+              <th class="py-3.5 px-5 font-bold">Diagonal (5k)</th>
+              <th class="py-3.5 px-5 font-bold">Typical Trade Use</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-200/60 dark:divide-zinc-800/60 font-mono text-zinc-800 dark:text-zinc-200">
+            {STANDARD_345_MULTIPLIERS.map((row) => (
+              <tr class="hover:bg-indigo-50/40 dark:hover:bg-indigo-950/20 transition-colors">
+                <td class="py-3 px-5 font-bold text-indigo-600 dark:text-indigo-400">{row.multiplier}×</td>
+                <td class="py-3 px-5">{row.run} ft / m</td>
+                <td class="py-3 px-5">{row.rise} ft / m</td>
+                <td class="py-3 px-5 font-bold text-emerald-600 dark:text-emerald-400">{row.diagonal} ft / m</td>
+                <td class="py-3 px-5 font-sans text-xs text-zinc-600 dark:text-zinc-400">
+                  {row.multiplier === 1 && 'Cabinets, tile corners, small frames'}
+                  {row.multiplier === 2 && 'Interior wall plates & doorway framing'}
+                  {row.multiplier === 3 && 'Medium decks, patios, concrete forms'}
+                  {row.multiplier === 4 && 'Full deck bays, garages & outbuildings'}
+                  {row.multiplier === 5 && 'Large foundations & timber pole barns'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="carpentry-steps-heading" class="space-y-4">
+      <h2 id="carpentry-steps-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        Step-by-Step Framing Verification Guide
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm space-y-2 cls-card-contain">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Why 3-4-5 Always Works</span>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            Any integer triple obeying <code class="font-mono font-bold">a² + b² = c²</code> locks the angle opposite <code class="font-mono">c</code> at an exact <code class="font-mono font-bold">90.00°</code> by the converse of the Pythagorean theorem. Because <code class="font-mono">3² + 4² = 9 + 16 = 25 = 5²</code>, scaling by any constant factor guarantees squareness regardless of units.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm space-y-2 cls-card-contain">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Rectangle Corner-to-Corner Rule</span>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            When checking an entire four-sided deck frame or stud wall, compute the full diagonal from your real dimensions above. Measure both opposite corner-to-corner diagonals—even if opposite sides match, a parallelogram only becomes a rectangle when both diagonals equal <code class="font-mono">√(a² + b²)</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <aside
+      aria-label="Lateral Tools Navigation"
+      class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 grid grid-cols-1 md:grid-cols-2 gap-4"
+    >
+      <a
+        href={triplesHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <Compass className="w-3.5 h-3.5" />
+            <span>Exact Integer Ratios</span>
+          </span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+            Pythagorean Triples Validator &amp; Generator
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Explore 5-12-13, 8-15-17, and other exact whole-number framing triangles beyond 3-4-5.
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+
+      <a
+        href={ladderHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-emerald-400 dark:hover:border-emerald-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <Ruler className="w-3.5 h-3.5" />
+            <span>Jobsite Safety</span>
+          </span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            OSHA 4:1 Ladder Safety &amp; Angle Calculator
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Compute safe ladder standoff distance and minimum extension length before climbing roof eaves.
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+    </aside>
+  </div>
+</BaseLayout>
+

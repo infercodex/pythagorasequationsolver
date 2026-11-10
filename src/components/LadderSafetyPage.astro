@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { LadderSafetyTool } from './calculator/LadderSafetyTool';
+import { getLocalizedPath, t, type SupportedLocale } from '../utils/i18n';
+import { AlertTriangle, ArrowRight, CheckCircle2, Hammer, ShieldCheck } from 'lucide-react';
+
+interface Props {
+  locale?: SupportedLocale;
+}
+
+const { locale = 'en' } = Astro.props;
+
+const baseUrl = 'https://www.pythagorasequationsolver.com';
+const pagePath =
+  locale === 'en'
+    ? '/calculators/ladder-safety-angle/'
+    : `/${locale}/calculators/ladder-safety-angle/`;
+const pageUrl = `${baseUrl}${pagePath}`;
+
+const commonErrorsHref = getLocalizedPath('/guides/common-pythagorean-errors/', locale);
+const carpentryHref = getLocalizedPath('/calculators/3-4-5-rule-carpentry/', locale);
+
+const crumbs = [
+  { name: t(locale, 'nav.calculators_menu') },
+  { name: t(locale, 'wave.ladder.crumb') },
+];
+
+const softwareApplicationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'OSHA 4:1 Ladder Angle & Safety Length Calculator',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  url: pageUrl,
+  description:
+    'Calculate safe OSHA 4:1 ladder base standoff (h/4), 75.5°–76° pitch angle, and minimum working ladder length including +3 ft (+0.91 m) roof landing extension.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+};
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Position an Extension Ladder Safely Using the OSHA 4:1 Rule',
+  description:
+    'Apply the 4-to-1 Pythagorean right-triangle setup rule to achieve the ideal ~75.5° ladder climbing angle.',
+  url: pageUrl,
+  totalTime: 'PT3M',
+  step: [
+    {
+      '@type': 'HowToStep',
+      position: 1,
+      name: 'Measure Vertical Wall or Roof Eave Height (h)',
+      text: 'Measure the vertical height from the ground up to the wall support point or roof eave where the ladder rails rest.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 2,
+      name: 'Set Base Standoff at One Quarter of Height (b = h / 4)',
+      text: 'Place the ladder feet 1 foot out for every 4 feet of vertical wall height. This produces an ideal arctan(4) ≈ 75.96° climbing angle.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 3,
+      name: 'Compute Required Diagonal Reach L = √(h² + b²)',
+      text: 'Use the Pythagorean theorem to find the hypotenuse length spanning from the ground standoff to the upper contact point.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 4,
+      name: 'Add 3 Feet (0.91 m) for Roof Access',
+      text: 'When stepping onto a roof or upper landing, OSHA 1926.1053 requires ladder side rails to extend at least 3 feet above the landing surface.',
+    },
+  ],
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${baseUrl}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Calculators',
+      item: pageUrl,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'OSHA 4:1 Ladder Safety',
+      item: pageUrl,
+    },
+  ],
+};
+
+const safetySteps = [
+  {
+    step: '01',
+    title: 'Measure Eave or Support Height (h)',
+    detail: 'Determine the vertical contact height. Never guess ladder reach by height alone because angling the base consumes vertical length.',
+  },
+  {
+    step: '02',
+    title: 'Set 4:1 Base Standoff (b = h ÷ 4)',
+    detail: 'Position feet out 1 ft per 4 ft of wall height (0.25 m per 1 m). This hits ~75.96°, squarely inside the OSHA 72°–78° safe pitch band.',
+  },
+  {
+    step: '03',
+    title: 'Include +3 ft (+0.91 m) Roof Extension',
+    detail: 'When transitioning onto a roof deck, add 3 feet past the gutter/eave line so your hands maintain three-point grip while stepping off.',
+  },
+  {
+    step: '04',
+    title: 'Perform Elbow & Foot Check',
+    detail: 'Stand upright with toes touching the ladder rails and extend arms straight ahead—your palms should comfortably touch the rung at shoulder height (~75.5°).',
+  },
+];
+---
+
+<BaseLayout
+  title={t(locale, 'wave.ladder.title')}
+  description={t(locale, 'wave.ladder.desc')}
+  locale={locale}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(softwareApplicationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <Breadcrumbs crumbs={crumbs} locale={locale} includeSchema={false} />
+
+    <header class="space-y-4 max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-xs font-bold text-indigo-700 dark:text-indigo-300">
+        <ShieldCheck className="w-3.5 h-3.5" />
+        <span>{t(locale, 'wave.ladder.badge')}</span>
+        <span aria-hidden="true">•</span>
+        <span class="font-mono">L = √(h² + (h/4)²)</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
+        {t(locale, 'wave.ladder.h1')}
+      </h1>
+
+      <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        Calculate compliant OSHA 4:1 ladder standoff, safe ~75.96° inclination angle, and minimum working reach before climbing. Studying general right-triangle math or missing side problems? Return to our{' '}
+        <a
+          href="https://www.pythagorasequationsolver.com/"
+          class="font-semibold text-indigo-600 dark:text-indigo-400 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-500 transition-colors"
+        >Pythagoras equation solver</a>.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Interactive Pitch Angle Gauge</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>+3 ft / +0.91 m Roof Extension Toggle</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Feet &amp; Meters Support</span>
+        </span>
+      </div>
+    </header>
+
+    <LadderSafetyTool client:load locale={locale} />
+
+    <section aria-labelledby="ladder-checklist-heading" class="space-y-4">
+      <h2 id="ladder-checklist-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        {t(locale, 'wave.ladder.checklist_h2')}
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {safetySteps.map((item) => (
+          <div class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm space-y-2 cls-card-contain">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-black font-mono">
+                {item.step}
+              </span>
+              <h3 class="text-base font-bold text-zinc-900 dark:text-white">{item.title}</h3>
+            </div>
+            <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <aside
+      aria-label="Lateral Guides and Tools Navigation"
+      class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 grid grid-cols-1 md:grid-cols-2 gap-4"
+    >
+      <a
+        href={commonErrorsHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-amber-400 dark:hover:border-amber-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+            <AlertTriangle className="w-3.5 h-3.5" />
+            <span>Avoid Calculation Traps</span>
+          </span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+            Common Pythagorean Theorem Errors &amp; Fixes
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Why swapping hypotenuse c and vertical wall height causes dangerous ladder length underestimates.
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-amber-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+
+      <a
+        href={carpentryHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <Hammer className="w-3.5 h-3.5" />
+            <span>Framing &amp; Square-Up</span>
+          </span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+            Carpentry 3-4-5 Rule &amp; Deck Square Calculator
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Check layout squareness with 1/16" tape-measure fractions and standard builder triples.
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+    </aside>
+  </div>
+</BaseLayout>
+

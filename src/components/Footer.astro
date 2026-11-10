@@ -65,6 +65,21 @@ const { locale = 'en' } = Astro.props;
               {t(locale, 'nav.tool_space3d')}
             </a>
           </li>
+          <li>
+            <a href={getLocalizedPath('/calculators/3-4-5-rule-carpentry/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              {t(locale, 'nav.calc_carpentry')}
+            </a>
+          </li>
+          <li>
+            <a href={getLocalizedPath('/calculators/tv-screen-dimensions/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              {t(locale, 'nav.calc_tv')}
+            </a>
+          </li>
+          <li>
+            <a href={getLocalizedPath('/calculators/ladder-safety-angle/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              {t(locale, 'nav.calc_ladder')}
+            </a>
+          </li>
         </ul>
       </div>
 

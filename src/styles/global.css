@@ -161,12 +161,18 @@
     top: calc(anchor(bottom) + 0.5rem);
     left: anchor(left);
   }
+  #nav-calculators-menu {
+    position-anchor: --nav-calculators;
+    top: calc(anchor(bottom) + 0.5rem);
+    left: anchor(left);
+  }
   #nav-guides-menu {
     position-anchor: --nav-guides;
     top: calc(anchor(bottom) + 0.5rem);
     left: anchor(left);
   }
   html[dir="rtl"] #nav-tools-menu,
+  html[dir="rtl"] #nav-calculators-menu,
   html[dir="rtl"] #nav-guides-menu {
     left: auto;
     right: anchor(right);

@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { ScreenDimensionTool } from './calculator/ScreenDimensionTool';
+import { calculateScreenDimensions } from '../utils/screenSizeMath';
+import { formatNumber } from '../utils/pythagorasMath';
+import { getLocalizedPath, t, type SupportedLocale } from '../utils/i18n';
+import { ArrowRight, CheckCircle2, Monitor, Sparkles, Triangle } from 'lucide-react';
+
+interface Props {
+  locale?: SupportedLocale;
+}
+
+const { locale = 'en' } = Astro.props;
+
+const baseUrl = 'https://www.pythagorasequationsolver.com';
+const pagePath =
+  locale === 'en'
+    ? '/calculators/tv-screen-dimensions/'
+    : `/${locale}/calculators/tv-screen-dimensions/`;
+const pageUrl = `${baseUrl}${pagePath}`;
+
+const exactRadicalHref = getLocalizedPath('/tools/exact-radical-solver/', locale);
+const specialTrianglesHref = getLocalizedPath('/tools/special-right-triangles/', locale);
+
+const crumbs = [
+  { name: t(locale, 'nav.calculators_menu') },
+  { name: t(locale, 'wave.tv.crumb') },
+];
+
+const referenceDiagonals = [43, 50, 55, 65, 75, 85].map((diag) => {
+  const hd = calculateScreenDimensions(diag, 16, 9, 'in');
+  const ultrawide = calculateScreenDimensions(diag, 21, 9, 'in');
+  return {
+    diagonal: diag,
+    w16: formatNumber(hd.width, 1),
+    h16: formatNumber(hd.height, 1),
+    area16: formatNumber(hd.area, 0),
+    w21: formatNumber(ultrawide.width, 1),
+    h21: formatNumber(ultrawide.height, 1),
+  };
+});
+
+const softwareApplicationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'TV Screen Size & Aspect Ratio Dimensions Calculator',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  url: pageUrl,
+  description:
+    'Convert advertised diagonal TV or monitor measurements into exact physical width, height, perimeter, and viewing surface area across 16:9, 21:9 Ultrawide, 32:9, 16:10, and custom aspect ratios.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+};
+
+const mathSolverSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MathSolver',
+  name: 'Screen Width & Height Diagonal Solver',
+  url: pageUrl,
+  mathInput: [
+    'Advertised screen diagonal D',
+    'Aspect ratio W : H (e.g., 16:9 or 21:9)',
+    'w = W * D / √(W² + H²), h = H * D / √(W² + H²)',
+  ],
+  potentialAction: {
+    '@type': 'SolveMathAction',
+    target: pageUrl,
+    'mathExpression-input': 'required name=diagonal, required name=ratioW, required name=ratioH',
+    eduQuestionType: ['Pythagorean Aspect Ratio', 'Display Geometry'],
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${baseUrl}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Calculators',
+      item: pageUrl,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'TV Screen Dimensions',
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={t(locale, 'wave.tv.title')}
+  description={t(locale, 'wave.tv.desc')}
+  locale={locale}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(softwareApplicationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(mathSolverSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <Breadcrumbs crumbs={crumbs} locale={locale} includeSchema={false} />
+
+    <header class="space-y-4 max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-xs font-bold text-indigo-700 dark:text-indigo-300">
+        <Monitor className="w-3.5 h-3.5" />
+        <span>{t(locale, 'wave.tv.badge')}</span>
+        <span aria-hidden="true">•</span>
+        <span class="font-mono">W² + H² = D²</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
+        {t(locale, 'wave.tv.h1')}
+      </h1>
+
+      <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        Convert any manufacturer diagonal measurement into true panel width, height, and viewable square area before buying mounts or media cabinets. Solving general triangles or missing legs? Try our root{' '}
+        <a
+          href="https://www.pythagorasequationsolver.com/"
+          class="font-semibold text-indigo-600 dark:text-indigo-400 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-500 transition-colors"
+        >Pythagoras equation solver</a>.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>16:9, 21:9, 32:9, 16:10 &amp; 4:3</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Exact Radical Normalization (√337)</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Inches &amp; Centimeters Toggle</span>
+        </span>
+      </div>
+    </header>
+
+    <ScreenDimensionTool client:load locale={locale} />
+
+    <section aria-labelledby="tv-reference-heading" class="space-y-4">
+      <h2 id="tv-reference-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        {t(locale, 'wave.tv.table_h2')}
+      </h2>
+      <div class="overflow-x-auto rounded-3xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm cls-card-contain">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/60 text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              <th class="py-3.5 px-5 font-bold">Class Diagonal</th>
+              <th class="py-3.5 px-5 font-bold">16:9 {t(locale, 'wave.tv.width_label')}</th>
+              <th class="py-3.5 px-5 font-bold">16:9 {t(locale, 'wave.tv.height_label')}</th>
+              <th class="py-3.5 px-5 font-bold">16:9 {t(locale, 'wave.tv.area_label')}</th>
+              <th class="py-3.5 px-5 font-bold">21:9 Ultrawide (W × H)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-200/60 dark:divide-zinc-800/60 font-mono text-zinc-800 dark:text-zinc-200">
+            {referenceDiagonals.map((row) => (
+              <tr class="hover:bg-indigo-50/40 dark:hover:bg-indigo-950/20 transition-colors">
+                <td class="py-3 px-5 font-bold text-indigo-600 dark:text-indigo-400">{row.diagonal}"</td>
+                <td class="py-3 px-5">{row.w16}"</td>
+                <td class="py-3 px-5">{row.h16}"</td>
+                <td class="py-3 px-5 text-emerald-600 dark:text-emerald-400">{row.area16} in²</td>
+                <td class="py-3 px-5">{row.w21}" × {row.h21}"</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="tv-formula-heading" class="space-y-4">
+      <h2 id="tv-formula-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        How Screen Diagonals Map to Width &amp; Height
+      </h2>
+      <div class="p-6 rounded-3xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm space-y-3 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed cls-card-contain">
+        <p>
+          TVs and monitors are always sold by corner-to-corner diagonal screen glass size <code class="font-mono font-bold">D</code>. Knowing the aspect ratio <code class="font-mono">W : H</code> (such as <code class="font-mono">16 : 9</code>), the ratio diagonal norm equals <code class="font-mono">√(16² + 9²) = √337 ≈ 18.3576</code>.
+        </p>
+        <p class="font-mono text-xs sm:text-sm p-3 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200/60 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100">
+          Width = D × (W / √(W² + H²))   |   Height = D × (H / √(W² + H²))   |   Area = Width × Height
+        </p>
+      </div>
+    </section>
+
+    <aside
+      aria-label="Lateral Tools Navigation"
+      class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 grid grid-cols-1 md:grid-cols-2 gap-4"
+    >
+      <a
+        href={exactRadicalHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Exact Radical Engine</span>
+          </span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+            Exact Radical Form Hypotenuse Solver
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Simplify surds like √(16² + 9²) = √337 into exact prime-factored radical form.
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+
+      <a
+        href={specialTrianglesHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-emerald-400 dark:hover:border-emerald-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <Triangle className="w-3.5 h-3.5" />
+            <span>Aspect Ratio Proportions</span>
+          </span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            Special Right Triangles (45-45-90 &amp; 30-60-90)
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            See how square 1:1 displays scale by √2 compared to rectangular widescreen panels.
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+    </aside>
+  </div>
+</BaseLayout>
+

@@ -1,0 +1,16 @@
+---
+import CarpentrySquarePage from '../../../components/CarpentrySquarePage.astro';
+import { SUPPORTED_LOCALES, type SupportedLocale } from '../../../utils/i18n';
+
+export function getStaticPaths() {
+  const nonDefault = SUPPORTED_LOCALES.filter((loc) => loc !== 'en');
+  return nonDefault.map((locale) => ({
+    params: { locale },
+  }));
+}
+
+const { locale } = Astro.params as { locale: SupportedLocale };
+---
+
+<CarpentrySquarePage locale={locale} />
+
