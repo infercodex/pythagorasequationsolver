@@ -1,0 +1,6 @@
+Title: Pythagoras Equation Solver
+Description: Authority directory and real-time computation engine for Pythagorean Theorem, exact radicals, 3D space diagonals, and geometric proofs.
+Main Solver: https://www.pythagorasequationsolver.com/
+Exact Radical Tool: https://www.pythagorasequationsolver.com/tools/exact-radical-solver
+Missing Leg Guide: https://www.pythagorasequationsolver.com/guides/find-missing-leg
+Triples Validator: https://www.pythagorasequationsolver.com/tools/pythagorean-triples

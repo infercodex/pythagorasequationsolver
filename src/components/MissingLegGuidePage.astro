@@ -1,0 +1,541 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { MissingLegWidget } from './calculator/MissingLegWidget';
+import { type SupportedLocale } from '../utils/i18n';
+import {
+  AlertTriangle,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Compass,
+  Sparkles,
+} from 'lucide-react';
+
+interface Props {
+  locale?: SupportedLocale;
+}
+
+const { locale = 'en' } = Astro.props;
+
+const baseUrl = 'https://www.pythagorasequationsolver.com';
+const pagePath =
+  locale === 'en'
+    ? '/guides/find-missing-leg/'
+    : `/${locale}/guides/find-missing-leg/`;
+const pageUrl = `${baseUrl}${pagePath}`;
+
+const exactRadicalHref =
+  locale === 'en'
+    ? '/tools/exact-radical-solver/'
+    : `/${locale}/tools/exact-radical-solver/`;
+const triplesHref =
+  locale === 'en'
+    ? '/tools/pythagorean-triples/'
+    : `/${locale}/tools/pythagorean-triples/`;
+
+const crumbs = [{ name: 'Guides' }, { name: 'Find Missing Leg' }];
+
+interface WorkedExample {
+  number: number;
+  title: string;
+  context: string;
+  solveFor: 'a' | 'b';
+  c: number;
+  knownLeg: number;
+  knownSymbol: 'a' | 'b';
+  cSq: number;
+  knownSq: number;
+  diff: number;
+  exactAnswer: string;
+  decimalValue: number;
+  steps: string[];
+  svgCoords: { ax: number; ay: number; bx: number; by: number; cx: number; cy: number };
+}
+
+function computePreviewTriangle(legVertical: number, legHorizontal: number) {
+  const w = 180;
+  const h = 130;
+  const padX = 34;
+  const padY = 24;
+  const maxW = w - padX * 2;
+  const maxH = h - padY * 2;
+  const scale = Math.min(maxW / legHorizontal, maxH / legVertical);
+  const scaledV = Math.max(24, legVertical * scale);
+  const scaledH = Math.max(28, legHorizontal * scale);
+  const cx = padX;
+  const cy = h - padY;
+  return {
+    cx,
+    cy,
+    ax: cx,
+    ay: cy - scaledV,
+    bx: cx + scaledH,
+    by: cy,
+  };
+}
+
+const workedExamples: WorkedExample[] = [
+  {
+    number: 1,
+    title: 'Example 1: Classic Integer Triple (Find Leg a)',
+    context: 'Given hypotenuse c = 5 and base leg b = 4, find height leg a.',
+    solveFor: 'a',
+    c: 5,
+    knownLeg: 4,
+    knownSymbol: 'b',
+    cSq: 25,
+    knownSq: 16,
+    diff: 9,
+    exactAnswer: '3',
+    decimalValue: 3,
+    steps: [
+      'Start with rearranged formula: a = √(c² - b²)',
+      'Substitute c = 5 and b = 4: a = √(5² - 4²)',
+      'Square and subtract: a = √(25 - 16) = √9',
+      'Extract exact root: a = 3',
+    ],
+    svgCoords: computePreviewTriangle(3, 4),
+  },
+  {
+    number: 2,
+    title: 'Example 2: Wall & Ladder Word Problem (Solve for a)',
+    context: 'A 13 ft ladder leans against a wall with its base 5 ft away. Find wall height a.',
+    solveFor: 'a',
+    c: 13,
+    knownLeg: 5,
+    knownSymbol: 'b',
+    cSq: 169,
+    knownSq: 25,
+    diff: 144,
+    exactAnswer: '12',
+    decimalValue: 12,
+    steps: [
+      'Identify longest side c = 13 ft and base leg b = 5 ft',
+      'Apply subtraction rule: a = √(13² - 5²)',
+      'Compute squares and difference: a = √(169 - 25) = √144',
+      'Simplify perfect square: a = 12 ft',
+    ],
+    svgCoords: computePreviewTriangle(12, 5),
+  },
+  {
+    number: 3,
+    title: 'Example 3: Simplifying a Factored Radical Result',
+    context: 'Find leg b when hypotenuse c = 9 and leg a = 6 in exact simplified radical form.',
+    solveFor: 'b',
+    c: 9,
+    knownLeg: 6,
+    knownSymbol: 'a',
+    cSq: 81,
+    knownSq: 36,
+    diff: 45,
+    exactAnswer: '3√5',
+    decimalValue: 6.7082,
+    steps: [
+      'Rearrange equation for missing leg b: b = √(c² - a²)',
+      'Substitute c = 9 and a = 6: b = √(9² - 6²)',
+      'Subtract squares: b = √(81 - 36) = √45',
+      'Extract perfect square factor 9: b = √(9 × 5) = 3√5 ≈ 6.7082',
+    ],
+    svgCoords: computePreviewTriangle(6, 6.7082),
+  },
+  {
+    number: 4,
+    title: 'Example 4: Prime Irreducible Radical Answer',
+    context: 'Solve for leg a when hypotenuse c = 4 and leg b = 3.',
+    solveFor: 'a',
+    c: 4,
+    knownLeg: 3,
+    knownSymbol: 'b',
+    cSq: 16,
+    knownSq: 9,
+    diff: 7,
+    exactAnswer: '√7',
+    decimalValue: 2.6458,
+    steps: [
+      'Write the formula for leg a: a = √(c² - b²)',
+      'Substitute values: a = √(4² - 3²)',
+      'Compute difference of squares: a = √(16 - 9) = √7',
+      '7 is prime (no square factor > 1), so exact leg a = √7 ≈ 2.6458',
+    ],
+    svgCoords: computePreviewTriangle(2.6458, 3),
+  },
+  {
+    number: 5,
+    title: 'Example 5: Decimal Construction Measurement',
+    context: 'A sloped roof truss has rafter hypotenuse c = 10.5 m and half-span b = 6.3 m. Find rise a.',
+    solveFor: 'a',
+    c: 10.5,
+    knownLeg: 6.3,
+    knownSymbol: 'b',
+    cSq: 110.25,
+    knownSq: 39.69,
+    diff: 70.56,
+    exactAnswer: '8.4',
+    decimalValue: 8.4,
+    steps: [
+      'Set up Pythagorean subtraction equation: a = √(c² - b²)',
+      'Substitute decimal measurements: a = √(10.5² - 6.3²)',
+      'Subtract squares: a = √(110.25 - 39.69) = √70.56',
+      'Evaluate square root: a = 8.4 m',
+    ],
+    svgCoords: computePreviewTriangle(8.4, 6.3),
+  },
+];
+
+const techArticleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'How to Find Missing Leg a or b Using the Pythagorean Theorem',
+  description:
+    'Complete step-by-step guide on how to find leg a of a right triangle and Pythagorean theorem solving for a or b using a = √(c² - b²), with 5 worked examples.',
+  url: pageUrl,
+  mainEntityOfPage: pageUrl,
+  author: {
+    '@type': 'Organization',
+    name: 'Pythagoras Equation Solver',
+  },
+};
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Find Leg a or b of a Right Triangle',
+  description:
+    'Solve for an unknown leg (a or b) in a right-angled triangle given the hypotenuse c and one known leg.',
+  step: [
+    {
+      '@type': 'HowToStep',
+      position: 1,
+      name: 'Rearrange the Pythagorean Equation',
+      text: 'Isolate the unknown leg by subtracting the known leg squared from the hypotenuse squared: a² = c² - b² or b² = c² - a².',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 2,
+      name: 'Verify Hypotenuse Constraint (c > leg)',
+      text: 'Confirm the hypotenuse c is strictly longer than the known leg so c² - leg² remains positive.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 3,
+      name: 'Square and Subtract',
+      text: 'Square both numbers and subtract the leg square from c².',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 4,
+      name: 'Take the Principal Square Root',
+      text: 'Compute √(c² - leg²) in simplified radical form or decimal approximation.',
+    },
+  ],
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${baseUrl}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Guides',
+      item: `${baseUrl}/blog/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Find Missing Leg',
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="How to Find Leg a or b of a Right Triangle | Pythagorean Theorem Guide"
+  description="Learn how to find leg a of a right triangle with a = √(c² - b²). Complete guide to Pythagorean theorem solving for a or b with an inline calculator and 5 worked examples."
+  locale={locale}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(techArticleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+    <Breadcrumbs crumbs={crumbs} locale={locale} includeSchema={false} />
+
+    <!-- Hero & Opening Reverse Silo Section -->
+    <header class="space-y-5 max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-xs font-bold text-indigo-700 dark:text-indigo-300">
+        <span>Geometry Formula Guide</span>
+        <span aria-hidden="true">•</span>
+        <span class="font-mono">a = √(c² - b²)</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
+        How to Find Missing Leg <span class="text-indigo-600 dark:text-indigo-400">a</span> or{' '}
+        <span class="text-emerald-600 dark:text-emerald-400">b</span> of a Right Triangle
+      </h1>
+
+      <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        When you already know the hypotenuse <strong>c</strong> and one side of a right triangle,{' '}
+        <strong>Pythagorean theorem solving for a or b</strong> shifts from addition to subtraction:{' '}
+        <code class="font-mono text-indigo-600 dark:text-indigo-400 font-bold">a = √(c² - b²)</code>.
+        Need to solve angles, area, or 3D space diagonals too? Open our full{' '}
+        <a
+          href="https://www.pythagorasequationsolver.com/"
+          class="font-semibold text-indigo-600 dark:text-indigo-400 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-500 transition-colors"
+        >Pythagoras equation solver</a>{' '}
+        on the homepage.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Instant Interactive Widget</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>5 Visual Worked Examples</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Exact Radical &amp; Decimal Outputs</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Core Formula Cards (Solving for a vs Solving for b) -->
+    <section aria-labelledby="formula-derivation-heading" class="space-y-4">
+      <h2
+        id="formula-derivation-heading"
+        class="text-2xl font-extrabold text-zinc-900 dark:text-white tracking-tight"
+      >
+        How to Find Leg a of a Right Triangle (Formula &amp; Proof)
+      </h2>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        The standard Pythagorean identity <code class="font-mono">a² + b² = c²</code> isolates either perpendicular leg simply by subtracting the other squared leg from <code class="font-mono">c²</code> and taking the positive square root:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-6 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-indigo-200/80 dark:border-indigo-900/50 shadow-sm hover-gradient-card space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block">
+            Solving for Leg a
+          </span>
+          <div class="font-mono text-2xl font-black text-zinc-900 dark:text-white">
+            a = √(c² - b²)
+          </div>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            Subtract base leg <strong>b²</strong> from hypotenuse <strong>c²</strong> when c and b are known. Always verify that <strong>c &gt; b</strong> first.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-emerald-200/80 dark:border-emerald-900/50 shadow-sm hover-gradient-card space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block">
+            Solving for Leg b
+          </span>
+          <div class="font-mono text-2xl font-black text-zinc-900 dark:text-white">
+            b = √(c² - a²)
+          </div>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            Because legs <strong>a</strong> and <strong>b</strong> are symmetric perpendicular sides, solving for leg <strong>b</strong> uses the exact same subtraction identity when c and a are known.
+          </p>
+        </div>
+      </div>
+
+      <!-- Critical c > leg Rule Banner -->
+      <div class="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 flex items-start gap-3 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+        <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+        <div>
+          <strong class="block mb-0.5">Common Mistake Check: Never Add When Solving for a Leg</strong>
+          If you mistakenly compute <code class="font-mono">c² + b²</code> instead of <code class="font-mono">c² - b²</code>, your missing leg will come out longer than the hypotenuse — which is geometrically impossible in Euclidean right triangles where <code class="font-mono">c &gt; a</code> and <code class="font-mono">c &gt; b</code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini Inline Interactive Widget -->
+    <MissingLegWidget client:load locale={locale} />
+
+    <!-- Exact Radical Solver Reverse Silo Callout Box -->
+    <aside
+      aria-label="Exact Radical Simplifier Callout"
+      class="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-indigo-50/90 via-purple-50/70 to-emerald-50/70 dark:from-indigo-950/60 dark:via-purple-950/40 dark:to-emerald-950/40 border border-indigo-200/80 dark:border-indigo-800/70 shadow-md hover-gradient-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
+    >
+      <div class="space-y-2 max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+          <Sparkles className="w-4 h-4" />
+          <span>Need Exact Radical Simplification?</span>
+        </span>
+        <h2 class="text-xl font-extrabold text-zinc-900 dark:text-white">
+          Simplify Square Roots with Prime Factorization
+        </h2>
+        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+          When <code class="font-mono">c² - b²</code> does not yield a whole number (such as <code class="font-mono">√45 = 3√5</code>), use our dedicated Exact Radical Form Solver for full 5-step prime factor extraction and LaTeX export.
+        </p>
+      </div>
+
+      <a
+        href={exactRadicalHref}
+        class="btn-gradient-hover shrink-0 px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-lg transition-all"
+      >
+        <span>Open Exact Radical Solver</span>
+        <ArrowRight className="w-4 h-4" />
+      </a>
+    </aside>
+
+    <!-- 5 Worked Examples with Visual SVG Breakdowns -->
+    <section aria-labelledby="worked-examples-heading" class="space-y-6">
+      <div class="space-y-2">
+        <h2
+          id="worked-examples-heading"
+          class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight"
+        >
+          5 Worked Examples: Solving for Missing Leg a or b
+        </h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400">
+          Walk through integers, word problems, simplified radicals, prime square roots, and decimals step by step.
+        </p>
+      </div>
+
+      <div class="space-y-5">
+        {workedExamples.map((ex) => {
+          const { ax, ay, bx, by, cx, cy } = ex.svgCoords;
+          const marker = 10;
+          return (
+            <div class="p-6 rounded-3xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 shadow-sm hover-gradient-card grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              {/* Visual Right Triangle SVG Diagram */}
+              <div class="md:col-span-4 flex flex-col items-center justify-center p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200/70 dark:border-zinc-800/70">
+                <svg
+                  viewBox="0 0 180 130"
+                  className="w-full max-w-[200px] h-auto"
+                  role="img"
+                  aria-label={`Right triangle diagram with hypotenuse c = ${ex.c}, known leg ${ex.knownSymbol} = ${ex.knownLeg}, and solved leg ${ex.solveFor} = ${ex.exactAnswer}`}
+                >
+                  <polygon
+                    points={`${cx},${cy} ${bx},${by} ${ax},${ay}`}
+                    fill="rgba(99, 102, 241, 0.1)"
+                  />
+                  {/* Right Angle Marker */}
+                  <path
+                    d={`M ${cx + marker} ${cy} L ${cx + marker} ${cy - marker} L ${cx} ${cy - marker}`}
+                    fill="none"
+                    stroke="#6366f1"
+                    strokeWidth="1.5"
+                  />
+                  {/* Vertical leg */}
+                  <line x1={cx} y1={cy} x2={ax} y2={ay} stroke="#6366f1" strokeWidth="3" strokeLinecap="round" />
+                  {/* Horizontal leg */}
+                  <line x1={cx} y1={cy} x2={bx} y2={by} stroke="#10b981" strokeWidth="3" strokeLinecap="round" />
+                  {/* Hypotenuse */}
+                  <line x1={ax} y1={ay} x2={bx} y2={by} stroke="#f59e0b" strokeWidth="3.5" strokeLinecap="round" />
+
+                  {/* Labels */}
+                  <text
+                    x={cx - 8}
+                    y={(cy + ay) / 2}
+                    textAnchor="end"
+                    dominantBaseline="middle"
+                    className="fill-indigo-600 dark:fill-indigo-400 font-mono text-[11px] font-bold"
+                  >
+                    {ex.solveFor === 'a' ? `a=${ex.exactAnswer}` : `a=${ex.knownLeg}`}
+                  </text>
+                  <text
+                    x={(cx + bx) / 2}
+                    y={cy + 14}
+                    textAnchor="middle"
+                    className="fill-emerald-600 dark:fill-emerald-400 font-mono text-[11px] font-bold"
+                  >
+                    {ex.solveFor === 'b' ? `b=${ex.exactAnswer}` : `b=${ex.knownLeg}`}
+                  </text>
+                  <text
+                    x={(ax + bx) / 2 + 8}
+                    y={(ay + by) / 2 - 6}
+                    textAnchor="start"
+                    className="fill-amber-600 dark:fill-amber-400 font-mono text-[11px] font-bold"
+                  >
+                    c={ex.c}
+                  </text>
+                </svg>
+              </div>
+
+              {/* Steps Breakdown */}
+              <div class="md:col-span-8 space-y-3">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-zinc-900 dark:text-white">
+                    {ex.title}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 mt-1">
+                    {ex.context}
+                  </p>
+                </div>
+
+                <ol class="space-y-1.5 text-xs sm:text-sm font-mono text-zinc-700 dark:text-zinc-300 bg-zinc-50/90 dark:bg-zinc-950/60 p-4 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70">
+                  {ex.steps.map((step, idx) => (
+                    <li class="flex items-start gap-2">
+                      <span class="text-indigo-600 dark:text-indigo-400 font-bold shrink-0">
+                        {idx + 1}.
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Bottom Related Resources -->
+    <aside
+      aria-label="Related Pythagorean Calculators"
+      class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 grid grid-cols-1 md:grid-cols-2 gap-4"
+    >
+      <a
+        href={exactRadicalHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Exact Radical Tool</span>
+          </span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+            Exact Radical Form Hypotenuse Solver
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Simplify √(a² + b²) with 5-step prime factorization and LaTeX output.
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+
+      <a
+        href={triplesHref}
+        class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-emerald-400 dark:hover:border-emerald-500 transition-all shadow-sm group hover-gradient-card flex items-start justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <Compass className="w-3.5 h-3.5" />
+            <span>Integer Triangles</span>
+          </span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            Pythagorean Triples Validator
+          </h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            Verify integer triangles where both legs and hypotenuse have exact whole lengths.
+          </p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+    </aside>
+  </article>
+</BaseLayout>
+

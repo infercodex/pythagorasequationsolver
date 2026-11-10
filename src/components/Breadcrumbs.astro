@@ -10,9 +10,10 @@ interface Crumb {
 interface Props {
   crumbs: Crumb[];
   locale?: SupportedLocale;
+  includeSchema?: boolean;
 }
 
-const { crumbs, locale = 'en' } = Astro.props;
+const { crumbs, locale = 'en', includeSchema = true } = Astro.props;
 
 const siteUrl = 'https://pythagorasequationsolver.com';
 
@@ -69,5 +70,7 @@ const breadcrumbSchema = {
   </ol>
 </nav>
 
-<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+{includeSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+)}
 

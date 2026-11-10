@@ -15,6 +15,7 @@ export default defineConfig({
     react(),
     mdx(),
     sitemap({
+      lastmod: new Date(),
       i18n: {
         defaultLocale: 'en',
         locales: {

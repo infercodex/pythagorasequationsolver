@@ -62,6 +62,7 @@ const currentPath = Astro.url.pathname;
       faqItems={faqItems}
       articleMeta={articleMeta}
     />
+    <slot name="head" />
   </head>
   <body class="min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-indigo-400 relative overflow-x-hidden antialiased">
     

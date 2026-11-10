@@ -32,6 +32,8 @@ const blogPosts = await getCollection('blog');
           <h2 class="font-bold text-zinc-900 dark:text-zinc-100">{t(locale, 'footer.geometry_solvers')}</h2>
           <ul class="space-y-1.5 text-xs">
             <li><a href={getLocalizedPath('/', locale)} class="text-indigo-600 dark:text-indigo-400 hover:underline">{t(locale, 'site.title')}</a></li>
+            <li><a href={getLocalizedPath('/tools/exact-radical-solver/', locale)} class="text-indigo-600 dark:text-indigo-400 hover:underline">Exact Radical Form Hypotenuse Solver</a></li>
+            <li><a href={getLocalizedPath('/guides/find-missing-leg/', locale)} class="text-indigo-600 dark:text-indigo-400 hover:underline">How to Find Missing Leg a or b Guide</a></li>
             <li><a href={getLocalizedPath('/about-us/', locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">{t(locale, 'footer.about_us')}</a></li>
             <li><a href={getLocalizedPath('/contact-us/', locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">{t(locale, 'footer.contact_support')}</a></li>
             <li><a href={getLocalizedPath('/privacy/', locale)} class="text-zinc-600 dark:text-zinc-300 hover:underline">{t(locale, 'footer.privacy')}</a></li>
