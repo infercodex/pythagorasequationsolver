@@ -139,12 +139,12 @@ h1, h2 {
 .hero-gradient-text {
   background: linear-gradient(
     135deg,
-    #4338ca 0%,
-    #6366f1 20%,
-    #8b5cf6 40%,
-    #d97706 60%,
-    #6366f1 80%,
-    #4338ca 100%
+    #1e1b4b 0%,
+    #312e81 20%,
+    #3730a3 40%,
+    #4338ca 60%,
+    #581c87 80%,
+    #1e1b4b 100%
   );
   background-size: 300% 300%;
   animation: gradient-shift 6s ease infinite;
@@ -155,8 +155,6 @@ h1, h2 {
   padding-bottom: 0.2em;
   margin-bottom: -0.2em;
   display: inline-block;
-  /* Subtle drop shadow for light mode prominence */
-  filter: drop-shadow(0 2px 8px rgba(79, 70, 229, 0.18)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
 }
 
 .dark .hero-gradient-text {
