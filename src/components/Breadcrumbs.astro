@@ -1,5 +1,5 @@
 ---
-import { getLocalizedPath, type SupportedLocale } from '../utils/i18n';
+import { getLocalizedPath, t, type SupportedLocale } from '../utils/i18n';
 import { ChevronRight, Home } from 'lucide-react';
 
 interface Crumb {
@@ -47,7 +47,7 @@ const breadcrumbSchema = {
         class="flex items-center gap-1 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
       >
         <Home className="w-3.5 h-3.5" />
-        <span>Home</span>
+        <span>{t(locale, 'crumb.home')}</span>
       </a>
     </li>
     {crumbs.map((crumb, i) => (

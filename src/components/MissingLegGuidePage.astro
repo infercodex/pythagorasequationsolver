@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import { MissingLegWidget } from './calculator/MissingLegWidget';
-import { type SupportedLocale } from '../utils/i18n';
+import { t, type SupportedLocale } from '../utils/i18n';
 import {
   AlertTriangle,
   ArrowRight,
@@ -34,7 +34,7 @@ const triplesHref =
     ? '/tools/pythagorean-triples/'
     : `/${locale}/tools/pythagorean-triples/`;
 
-const crumbs = [{ name: 'Guides' }, { name: 'Find Missing Leg' }];
+const crumbs = [{ name: t(locale, 'nav.guides_menu') }, { name: t(locale, 'wave.missing.crumb') }];
 
 interface WorkedExample {
   number: number;
@@ -258,8 +258,8 @@ const breadcrumbSchema = {
 ---
 
 <BaseLayout
-  title="How to Find Leg a or b of a Right Triangle | Pythagorean Theorem Guide"
-  description="Learn how to find leg a of a right triangle with a = √(c² - b²). Complete guide to Pythagorean theorem solving for a or b with an inline calculator and 5 worked examples."
+  title={t(locale, 'wave.missing.title')}
+  description={t(locale, 'wave.missing.desc')}
   locale={locale}
 >
   <Fragment slot="head">
@@ -274,14 +274,17 @@ const breadcrumbSchema = {
     <!-- Hero & Opening Reverse Silo Section -->
     <header class="space-y-5 max-w-3xl">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-xs font-bold text-indigo-700 dark:text-indigo-300">
-        <span>Geometry Formula Guide</span>
+        <span>{t(locale, 'wave.missing.badge')}</span>
         <span aria-hidden="true">•</span>
         <span class="font-mono">a = √(c² - b²)</span>
       </div>
 
       <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
-        How to Find Missing Leg <span class="text-indigo-600 dark:text-indigo-400">a</span> or{' '}
-        <span class="text-emerald-600 dark:text-emerald-400">b</span> of a Right Triangle
+        {locale === 'en' ? (
+          <>How to Find Missing Leg <span class="text-indigo-600 dark:text-indigo-400">a</span> or{' '}<span class="text-emerald-600 dark:text-emerald-400">b</span> of a Right Triangle</>
+        ) : (
+          t(locale, 'wave.missing.h1')
+        )}
       </h1>
 
       <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
@@ -318,7 +321,7 @@ const breadcrumbSchema = {
         id="formula-derivation-heading"
         class="text-2xl font-extrabold text-zinc-900 dark:text-white tracking-tight"
       >
-        How to Find Leg a of a Right Triangle (Formula &amp; Proof)
+        {t(locale, 'wave.missing.formula_h2')}
       </h2>
       <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
         The standard Pythagorean identity <code class="font-mono">a² + b² = c²</code> isolates either perpendicular leg simply by subtracting the other squared leg from <code class="font-mono">c²</code> and taking the positive square root:

@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import { ErrorDiagnosticWidget } from './calculator/ErrorDiagnosticWidget';
 import { FaqAccordion } from './FaqAccordion';
-import { getLocalizedPath, type SupportedLocale } from '../utils/i18n';
+import { getLocalizedPath, t, type SupportedLocale } from '../utils/i18n';
 import { AlertTriangle, ArrowRight, BookOpen, CheckCircle2, XCircle } from 'lucide-react';
 
 interface Props {
@@ -22,7 +22,7 @@ const pageUrl = `${baseUrl}${pagePath}`;
 const missingLegHref = getLocalizedPath('/guides/find-missing-leg/', locale);
 const exactRadicalHref = getLocalizedPath('/tools/exact-radical-solver/', locale);
 
-const crumbs = [{ name: 'Guides' }, { name: 'Common Pythagorean Errors' }];
+const crumbs = [{ name: t(locale, 'nav.guides_menu') }, { name: t(locale, 'wave.errors.crumb') }];
 
 const errorComparisons = [
   {
@@ -114,8 +114,8 @@ const breadcrumbSchema = {
 ---
 
 <BaseLayout
-  title="Common Pythagorean Theorem Errors & Fixes | Interactive Homework Debugger"
-  description="Diagnose and fix the 4 most common Pythagorean theorem calculation mistakes—forgot square root, added instead of subtracting, negative radicands, and mixed units."
+  title={t(locale, 'wave.errors.title')}
+  description={t(locale, 'wave.errors.desc')}
   locale={locale}
   faqItems={paaFaqs}
 >
@@ -130,11 +130,11 @@ const breadcrumbSchema = {
     <header class="space-y-4 max-w-3xl">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200/70 dark:border-amber-800/70 text-xs font-bold text-amber-800 dark:text-amber-300">
         <AlertTriangle className="w-3.5 h-3.5 text-amber-500" />
-        <span>Calculation Troubleshooting Guide</span>
+        <span>{t(locale, 'wave.errors.badge')}</span>
       </div>
 
       <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
-        Common Pythagorean Theorem Errors &amp; How to Fix Them
+        {t(locale, 'wave.errors.h1')}
       </h1>
 
       <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
@@ -157,7 +157,7 @@ const breadcrumbSchema = {
           id="comparison-table-heading"
           class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight"
         >
-          4 Most Common Pythagorean Mistakes: Right vs. Wrong
+          {t(locale, 'wave.errors.table_h2')}
         </h2>
         <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
           Side-by-side diagnostic breakdown of why homework errors happen and the exact algebra fix.

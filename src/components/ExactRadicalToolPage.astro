@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import { ExactRadicalSolver } from './calculator/ExactRadicalSolver';
-import { type SupportedLocale } from '../utils/i18n';
+import { t, type SupportedLocale } from '../utils/i18n';
 import { ArrowRight, BookOpen, CheckCircle2, Compass } from 'lucide-react';
 
 interface Props {
@@ -16,8 +16,8 @@ const pagePath = locale === 'en' ? '/tools/exact-radical-solver/' : `/${locale}/
 const pageUrl = `${baseUrl}${pagePath}`;
 
 const crumbs = [
-  { name: 'Tools' },
-  { name: 'Exact Radical Solver' },
+  { name: t(locale, 'nav.tools_menu') },
+  { name: t(locale, 'wave.radical.crumb') },
 ];
 
 const softwareApplicationSchema = {
@@ -119,8 +119,8 @@ const triplesHref = locale === 'en' ? '/tools/pythagorean-triples/' : `/${locale
 ---
 
 <BaseLayout
-  title="Exact Radical Form Hypotenuse Solver | Step-by-Step Square Root Simplifier"
-  description="Solve right-triangle hypotenuses in exact simplified radical form (e.g. 3√5, √13) or decimal values with prime factorization and 5-step mathematical derivations."
+  title={t(locale, 'wave.radical.title')}
+  description={t(locale, 'wave.radical.desc')}
   locale={locale}
 >
   <Fragment slot="head">
@@ -135,13 +135,13 @@ const triplesHref = locale === 'en' ? '/tools/pythagorean-triples/' : `/${locale
     <!-- Header & Opening Paragraph -->
     <header class="space-y-4 max-w-3xl">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-xs font-bold text-indigo-700 dark:text-indigo-300">
-        <span>Exact Radical Geometry Tool</span>
+        <span>{t(locale, 'wave.radical.badge')}</span>
         <span aria-hidden="true">•</span>
         <span class="font-mono">c = √(a² + b²) = k√m</span>
       </div>
 
       <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
-        Exact Radical Form Hypotenuse Solver
+        {t(locale, 'wave.radical.h1')}
       </h1>
 
       <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">

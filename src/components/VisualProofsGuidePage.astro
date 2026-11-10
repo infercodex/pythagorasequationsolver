@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import { VisualProofSlider } from './calculator/VisualProofSlider';
-import { getLocalizedPath, type SupportedLocale } from '../utils/i18n';
+import { getLocalizedPath, t, type SupportedLocale } from '../utils/i18n';
 import { ArrowRight, CheckCircle2, Eye, Sparkles } from 'lucide-react';
 
 interface Props {
@@ -21,7 +21,7 @@ const pageUrl = `${baseUrl}${pagePath}`;
 const specialTrianglesHref = getLocalizedPath('/tools/special-right-triangles/', locale);
 const exactRadicalHref = getLocalizedPath('/tools/exact-radical-solver/', locale);
 
-const crumbs = [{ name: 'Guides' }, { name: 'Visual Proofs' }];
+const crumbs = [{ name: t(locale, 'nav.guides_menu') }, { name: t(locale, 'wave.visual.crumb') }];
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -97,8 +97,8 @@ const breadcrumbSchema = {
 ---
 
 <BaseLayout
-  title="Visual Proofs of the Pythagorean Theorem Without Words | Interactive Slider"
-  description="See why a² + b² = c² works visually in plain English. Drag our interactive geometric slider to morph 4 triangles between the (a+b)² squares and c² arrangement."
+  title={t(locale, 'wave.visual.title')}
+  description={t(locale, 'wave.visual.desc')}
   locale={locale}
 >
   <Fragment slot="head">
@@ -113,11 +113,11 @@ const breadcrumbSchema = {
     <header class="space-y-4 max-w-3xl">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-xs font-bold text-indigo-700 dark:text-indigo-300">
         <Eye className="w-3.5 h-3.5" />
-        <span>Geometry Intuitively Explained</span>
+        <span>{t(locale, 'wave.visual.badge')}</span>
       </div>
 
       <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
-        Visual Proofs of the Pythagorean Theorem Without Words
+        {t(locale, 'wave.visual.h1')}
       </h1>
 
       <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
@@ -140,7 +140,7 @@ const breadcrumbSchema = {
         id="plain-english-proof-heading"
         class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight"
       >
-        Plain-English Geometry: Why the Slider Proves a² + b² = c²
+        {t(locale, 'wave.visual.h2')}
       </h2>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
