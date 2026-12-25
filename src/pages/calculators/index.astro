@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const crumbs = [{ name: 'Pythagorean Calculators for Real Life' }];
+const items = [
+  {
+    "name": "3-4-5 Rule Carpentry Calculator",
+    "href": "/calculators/3-4-5-rule-carpentry/",
+    "text": "Square foundations, walls, and decks with the 3-4-5 rule."
+  },
+  {
+    "name": "TV Screen Dimensions Calculator",
+    "href": "/calculators/tv-screen-dimensions/",
+    "text": "Convert diagonal size and aspect ratio to width and height."
+  },
+  {
+    "name": "Ladder Safety Angle Calculator",
+    "href": "/calculators/ladder-safety-angle/",
+    "text": "Safe ladder placement angle and reach from base distance."
+  },
+  {
+    "name": "Master Pythagoras Solver",
+    "href": "/",
+    "text": "General right-triangle solver with full derivations."
+  }
+];
+---
+
+<BaseLayout title="Pythagorean Calculators for Real Life | Pythagoras Solver" description="Practical Pythagorean calculators: 3-4-5 carpentry squaring, TV screen dimensions, and ladder safety angle.">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <Breadcrumbs crumbs={crumbs} />
+    <div class="space-y-10 mt-6">
+      <div class="space-y-4 max-w-3xl">
+        <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">Pythagorean Calculators for Real Life</h1>
+        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">Practical Pythagorean calculators: 3-4-5 carpentry squaring, TV screen dimensions, and ladder safety angle.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {items.map((item) => (
+          <article class="p-6 rounded-3xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800/80 shadow-md hover:shadow-xl hover:border-indigo-400 dark:hover:border-indigo-600 transition-all duration-200">
+            <h2 class="text-lg font-bold text-zinc-900 dark:text-white leading-snug">
+              <a href={item.href} class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">{item.name}</a>
+            </h2>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mt-2">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

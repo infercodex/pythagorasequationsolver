@@ -1,0 +1,133 @@
+---
+title: "Distance Formula: The Pythagorean Theorem on a Coordinate Grid"
+seoTitle: "Distance Formula and the Pythagorean Theorem"
+description: "The distance formula d = √((x₂−x₁)² + (y₂−y₁)²) is just the Pythagorean theorem on a coordinate grid. Derivation, worked examples, 3D version, and FAQs."
+publishDate: 2026-12-25
+author: "Pythagoras Research Team"
+category: "Geometry Rules"
+readTime: "6 min read"
+---
+
+The **distance formula** finds the straight-line distance between two points on a coordinate grid:
+
+```
+d = √((x₂ − x₁)² + (y₂ − y₁)²)
+```
+
+It looks like a new formula to memorise, but it is not new at all — it is the [Pythagorean theorem formula](/blog/pythagorean-theorem-formula/) with the legs written in coordinate language. Once you see that, you never need to memorise it again.
+
+---
+
+## Deriving the Distance Formula from Pythagoras
+
+Take two points, `P₁ = (x₁, y₁)` and `P₂ = (x₂, y₂)`. Draw a horizontal line from one point and a vertical line from the other. They meet at a right angle, forming a right triangle whose hypotenuse is exactly the distance you want.
+
+- The horizontal leg has length `|x₂ − x₁|` — how far apart the points are in x.
+- The vertical leg has length `|y₂ − y₁|` — how far apart they are in y.
+- The hypotenuse is the distance `d`.
+
+Apply `a² + b² = c²`:
+
+```
+d² = (x₂ − x₁)² + (y₂ − y₁)²
+d  = √((x₂ − x₁)² + (y₂ − y₁)²)
+```
+
+That is the whole derivation. The subtractions simply measure the legs; the squaring removes any negative signs, so it does not matter which point you call first.
+
+---
+
+## Worked Example 1: A Clean Triple
+
+Find the distance between `(1, 2)` and `(4, 6)`.
+
+```
+Δx = 4 − 1 = 3
+Δy = 6 − 2 = 4
+d = √(3² + 4²) = √(9 + 16) = √25 = 5
+```
+
+The legs 3 and 4 give the classic 3-4-5 [Pythagorean triple](/blog/pythagorean-triples-complete-guide/). Many textbook problems are built this way — if your Δx and Δy look like a scaled triple, the distance will be a whole number.
+
+---
+
+## Worked Example 2: Negative Coordinates
+
+Find the distance between `(−3, 5)` and `(4, −2)`.
+
+```
+Δx = 4 − (−3) = 7
+Δy = −2 − 5 = −7
+d = √(7² + (−7)²) = √(49 + 49) = √98 = 7√2 ≈ 9.90
+```
+
+Subtracting a negative is the step to watch. The square then makes the sign irrelevant. Equal legs mean this is a [45-45-90 triangle](/blog/special-right-triangles-30-60-90-45-45-90/), so the distance is `leg × √2`.
+
+---
+
+## Worked Example 3: Map Distance
+
+On a city grid, a library sits at `(2, 3)` and a station at `(10, 9)`, with each grid unit representing 100 m. How far apart are they as the crow flies?
+
+```
+Δx = 8,  Δy = 6
+d = √(64 + 36) = √100 = 10 units = 1,000 m
+```
+
+Walking the streets would take `8 + 6 = 14` units. The diagonal shortcut is the hypotenuse — the same saving as in our [word problems collection](/blog/pythagorean-theorem-word-problems/).
+
+---
+
+## The 3D Distance Formula
+
+In three dimensions, add the z-difference under the root:
+
+```
+d = √((x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²)
+```
+
+This is Pythagoras applied twice: once across the floor, once combining the floor diagonal with the height. It is how game engines, GPS systems, and robotics compute positions in space. Try it in the [3D Pythagoras solver](/tools/3d-pythagoras-solver/) and read [the 3D theorem explained](/blog/3d-pythagorean-theorem-explained/).
+
+---
+
+## Distance Formula vs Midpoint Formula
+
+Students often confuse the two coordinate formulas:
+
+| Formula | Finds | Operation |
+|---------|-------|-----------|
+| Distance | Length between points | Subtract, square, add, root |
+| Midpoint | Point halfway between | Add coordinates, divide by 2 |
+
+Distance answers "how far"; midpoint answers "where in the middle." They are frequently used together, for example to find a circle's radius (distance from centre to a point on the circle) — which is why the circle equation `(x − h)² + (y − k)² = r²` is also Pythagoras in disguise.
+
+---
+
+## Common Mistakes
+
+- **Subtracting in mismatched order:** `(x₂ − x₁)` and `(y₁ − y₂)` still works after squaring, but mixing x and y values does not. Keep x with x, y with y.
+- **Forgetting a square:** `√(Δx + Δy)` is wrong; each difference is squared before adding.
+- **Rooting each term separately:** `√(9 + 16) = 5`, not `3 + 4 = 7`. Add first, root last.
+- **Dropping the root:** `d² = 50` means `d = √50 ≈ 7.07`, not 50.
+
+More of these are dissected in [common Pythagorean errors](/guides/common-pythagorean-errors/).
+
+---
+
+## Frequently Asked Questions
+
+### What is the distance formula?
+`d = √((x₂ − x₁)² + (y₂ − y₁)²)` — the straight-line distance between points `(x₁, y₁)` and `(x₂, y₂)`.
+
+### How is the distance formula related to the Pythagorean theorem?
+The horizontal and vertical differences between the points are the legs of a right triangle; the distance is its hypotenuse. The formula is `a² + b² = c²` rewritten with coordinates.
+
+### Does the order of the points matter?
+No. Squaring removes the sign of each difference, so swapping the points gives the same distance.
+
+### What is the distance formula in 3D?
+`d = √((x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²)`, adding the z-difference as a third squared term.
+
+---
+
+Compute any pair of points instantly with the [Coordinate Distance Solver](/tools/coordinate-distance-solver/), or solve the underlying triangle with the [Pythagoras Equation Solver](/).

@@ -12,7 +12,7 @@ interface Props {
 
 const { locale = "en" } = Astro.props;
 
-const baseUrl = "https://www.pythagorasequationsolver.com";
+const baseUrl = "https://pythagorasequationsolver.com";
 const pagePath =
   locale === "en"
     ? "/tools/pythagorean-triples/"
@@ -59,7 +59,9 @@ const softwareApplicationSchema = {
 
 const mathSolverSchema = {
   "@context": "https://schema.org",
-  "@type": "MathSolver",
+  "@type": ["MathSolver", "LearningResource"],
+  usageInfo: `${baseUrl}/privacy/`,
+  inLanguage: locale,
   name: "Pythagorean Triples Validator",
   url: pageUrl,
   mathInput: [
@@ -70,7 +72,7 @@ const mathSolverSchema = {
   ],
   potentialAction: {
     "@type": "SolveMathAction",
-    target: `${pageUrl}`,
+    target: `${pageUrl}?a={a}&b={b}&c={c}`,
     "mathExpression-input": "required name=a, required name=b, required name=c",
     eduQuestionType: ["Pythagorean Triples", "Number Theory Geometry"],
   },
@@ -149,7 +151,7 @@ const breadcrumbSchema = {
         >) or a scaled multiple. For triangles with irrational radical sides or
         missing angles, switch to the main{" "}
         <a
-          href="https://www.pythagorasequationsolver.com/"
+          href="https://pythagorasequationsolver.com/"
           class="font-semibold text-indigo-600 dark:text-indigo-400 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-500 transition-colors"
           >Pythagoras equation solver</a
         >.

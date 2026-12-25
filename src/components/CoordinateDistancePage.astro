@@ -12,7 +12,7 @@ interface Props {
 
 const { locale = 'en' } = Astro.props;
 
-const baseUrl = 'https://www.pythagorasequationsolver.com';
+const baseUrl = 'https://pythagorasequationsolver.com';
 const pagePath =
   locale === 'en'
     ? '/tools/coordinate-distance-solver/'
@@ -56,7 +56,9 @@ const softwareApplicationSchema = {
 
 const mathSolverSchema = {
   '@context': 'https://schema.org',
-  '@type': 'MathSolver',
+  '@type': ['MathSolver', 'LearningResource'],
+  usageInfo: `${baseUrl}/privacy/`,
+  inLanguage: locale,
   name: '2D Coordinate Distance Formula Solver',
   url: pageUrl,
   mathInput: [
@@ -66,7 +68,7 @@ const mathSolverSchema = {
   ],
   potentialAction: {
     '@type': 'SolveMathAction',
-    target: pageUrl,
+    target: `${pageUrl}?x1={x1}&y1={y1}&x2={x2}&y2={y2}`,
     'mathExpression-input': 'required name=x1, required name=y1, required name=x2, required name=y2',
     eduQuestionType: ['Euclidean Distance Formula', 'Analytic Geometry'],
   },
@@ -127,7 +129,7 @@ const breadcrumbSchema = {
       <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
         Plot any two points <code class="font-mono">(x₁, y₁)</code> and <code class="font-mono">(x₂, y₂)</code> on the Cartesian plane to compute exact radical distance, midpoint, slope, and inclination angle. Looking for standard triangle side lengths or inverse trigonometry? Visit our root{' '}
         <a
-          href="https://www.pythagorasequationsolver.com/"
+          href="https://pythagorasequationsolver.com/"
           class="font-semibold text-indigo-600 dark:text-indigo-400 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-500 transition-colors"
         >Pythagoras equation solver</a>.
       </p>

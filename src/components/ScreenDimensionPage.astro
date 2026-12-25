@@ -14,7 +14,7 @@ interface Props {
 
 const { locale = 'en' } = Astro.props;
 
-const baseUrl = 'https://www.pythagorasequationsolver.com';
+const baseUrl = 'https://pythagorasequationsolver.com';
 const pagePath =
   locale === 'en'
     ? '/calculators/tv-screen-dimensions/'
@@ -71,7 +71,9 @@ const softwareApplicationSchema = {
 
 const mathSolverSchema = {
   '@context': 'https://schema.org',
-  '@type': 'MathSolver',
+  '@type': ['MathSolver', 'LearningResource'],
+  usageInfo: `${baseUrl}/privacy/`,
+  inLanguage: locale,
   name: 'Screen Width & Height Diagonal Solver',
   url: pageUrl,
   mathInput: [
@@ -81,7 +83,7 @@ const mathSolverSchema = {
   ],
   potentialAction: {
     '@type': 'SolveMathAction',
-    target: pageUrl,
+    target: `${pageUrl}?diagonal={diagonal}&ratioW={ratioW}&ratioH={ratioH}`,
     'mathExpression-input': 'required name=diagonal, required name=ratioW, required name=ratioH',
     eduQuestionType: ['Pythagorean Aspect Ratio', 'Display Geometry'],
   },
@@ -142,7 +144,7 @@ const breadcrumbSchema = {
       <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
         Convert any manufacturer diagonal measurement into true panel width, height, and viewable square area before buying mounts or media cabinets. Solving general triangles or missing legs? Try our root{' '}
         <a
-          href="https://www.pythagorasequationsolver.com/"
+          href="https://pythagorasequationsolver.com/"
           class="font-semibold text-indigo-600 dark:text-indigo-400 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-500 transition-colors"
         >Pythagoras equation solver</a>.
       </p>

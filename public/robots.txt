@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.pythagorasequationsolver.com/sitemap-index.xml
+Sitemap: https://pythagorasequationsolver.com/sitemap-index.xml
 

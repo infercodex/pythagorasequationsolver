@@ -12,7 +12,7 @@ interface Props {
 
 const { locale = 'en' } = Astro.props;
 
-const baseUrl = 'https://www.pythagorasequationsolver.com';
+const baseUrl = 'https://pythagorasequationsolver.com';
 const pagePath = locale === 'en' ? '/tools/exact-radical-solver/' : `/${locale}/tools/exact-radical-solver/`;
 const pageUrl = `${baseUrl}${pagePath}`;
 
@@ -50,13 +50,14 @@ const softwareApplicationSchema = {
 
 const mathSolverSchema = {
   '@context': 'https://schema.org',
-  '@type': 'MathSolver',
+  '@type': ['MathSolver', 'LearningResource'],
+  usageInfo: `${baseUrl}/privacy/`,
+  inLanguage: locale,
   name: 'Exact Radical Form Hypotenuse Solver',
   description:
     'Solves c = √(a² + b²) in exact simplified radical form (k√m) and decimal approximation using prime factorization.',
   url: pageUrl,
-  usageInfo: `${baseUrl}/terms/`,
-  mathInput: [
+    mathInput: [
     'Leg a (positive real or integer side length)',
     'Leg b (positive real or integer side length)',
     'c = √(a² + b²)',
@@ -159,7 +160,7 @@ const triplesHref = locale === 'en' ? '/tools/pythagorean-triples/' : `/${locale
       <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
         Compute the exact hypotenuse length in simplified radical form without losing precision to rounding decimals. Our specialized tool extends the main{' '}
         <a
-          href="https://www.pythagorasequationsolver.com/"
+          href="https://pythagorasequationsolver.com/"
           class="font-semibold text-indigo-600 dark:text-indigo-400 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-500 transition-colors"
         >Pythagoras equation solver</a>{' '}
         with prime factorization, largest perfect square extraction, and a complete 5-step symbolic derivation.

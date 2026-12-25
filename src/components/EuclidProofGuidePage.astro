@@ -12,7 +12,7 @@ interface Props {
 
 const { locale = 'en' } = Astro.props;
 
-const baseUrl = 'https://www.pythagorasequationsolver.com';
+const baseUrl = 'https://pythagorasequationsolver.com';
 const pagePath =
   locale === 'en' ? '/guides/euclids-proof/' : `/${locale}/guides/euclids-proof/`;
 const pageUrl = `${baseUrl}${pagePath}`;
@@ -137,7 +137,7 @@ const breadcrumbSchema = {
       <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
         Written around 300 BCE in Alexandria, Euclid’s <em>Elements</em> Book I, Proposition 47 proves <strong class="font-mono text-indigo-600 dark:text-indigo-400">a² + b² = c²</strong> purely by chopping the hypotenuse square into two rectangles matched identically to the leg squares—no algebraic numbers required. Looking to calculate numerical side lengths instead? Launch our{' '}
         <a
-          href="https://www.pythagorasequationsolver.com/"
+          href="https://pythagorasequationsolver.com/"
           class="font-semibold text-indigo-600 dark:text-indigo-400 underline decoration-indigo-500/40 underline-offset-4 hover:text-indigo-500 transition-colors"
         >Pythagoras equation solver</a>.
       </p>

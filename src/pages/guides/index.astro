@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const crumbs = [{ name: 'Pythagorean Theorem Guides' }];
+const items = [
+  {
+    "name": "Find a Missing Leg",
+    "href": "/guides/find-missing-leg/",
+    "text": "When to subtract squares instead of adding them, with examples."
+  },
+  {
+    "name": "Common Pythagorean Errors",
+    "href": "/guides/common-pythagorean-errors/",
+    "text": "The mistakes that cost marks, and how to check your answer."
+  },
+  {
+    "name": "Visual Proofs",
+    "href": "/guides/visual-proofs/",
+    "text": "See why a\u00b2 + b\u00b2 = c\u00b2 with area-based visual arguments."
+  },
+  {
+    "name": "Euclid's Proof",
+    "href": "/guides/euclids-proof/",
+    "text": "Elements Book I, Proposition 47 reconstructed step by step."
+  },
+  {
+    "name": "Blog & Articles",
+    "href": "/blog/",
+    "text": "Formula guide, history, word problems, triples, and applications."
+  }
+];
+---
+
+<BaseLayout title="Pythagorean Theorem Guides | Pythagoras Solver" description="Step-by-step Pythagorean theorem guides: find a missing leg, avoid common errors, and understand visual and Euclidean proofs.">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <Breadcrumbs crumbs={crumbs} />
+    <div class="space-y-10 mt-6">
+      <div class="space-y-4 max-w-3xl">
+        <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">Pythagorean Theorem Guides</h1>
+        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">Step-by-step Pythagorean theorem guides: find a missing leg, avoid common errors, and understand visual and Euclidean proofs.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {items.map((item) => (
+          <article class="p-6 rounded-3xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800/80 shadow-md hover:shadow-xl hover:border-indigo-400 dark:hover:border-indigo-600 transition-all duration-200">
+            <h2 class="text-lg font-bold text-zinc-900 dark:text-white leading-snug">
+              <a href={item.href} class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">{item.name}</a>
+            </h2>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mt-2">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
