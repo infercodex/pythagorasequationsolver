@@ -78,6 +78,21 @@ const { locale = 'en' } = Astro.props;
             </a>
           </li>
           <li>
+            <a href="/30-60-90-triangle-calculator/" class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              30-60-90 Triangle Calculator{locale !== 'en' ? ' (English)' : ''}
+            </a>
+          </li>
+          <li>
+            <a href="/45-45-90-triangle-calculator/" class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              45-45-90 Triangle Calculator{locale !== 'en' ? ' (English)' : ''}
+            </a>
+          </li>
+          <li>
+            <a href="/hypotenuse-calculator/" class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              Hypotenuse Calculator{locale !== 'en' ? ' (English)' : ''}
+            </a>
+          </li>
+          <li>
             <a href={getLocalizedPath('/calculators/3-4-5-rule-carpentry/', locale)} class="text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
               {t(locale, 'nav.calc_carpentry')}
             </a>

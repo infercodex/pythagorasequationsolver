@@ -1,0 +1,316 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RelatedReading from '../components/RelatedReading.astro';
+import ShareButtons from '../components/ShareButtons.astro';
+import AuthorBadge from '../components/AuthorBadge.astro';
+import { HypotenuseTool } from '../components/calculator/DedicatedCalculators';
+import { solveHypotenuse } from '../utils/dedicatedCalculators';
+import { formatNumber } from '../utils/pythagorasMath';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+
+const baseUrl = 'https://pythagorasequationsolver.com';
+const pagePath = '/hypotenuse-calculator/';
+const pageUrl = `${baseUrl}${pagePath}`;
+
+const title = 'Hypotenuse Calculator | Exact Radical, Steps & Angles';
+const description =
+  'Free hypotenuse calculator: find the hypotenuse from two legs, a leg and an acute angle, or a leg and area — exact radical form, angles and step-by-step working.';
+
+const faqItems = [
+  {
+    question: 'How do you calculate the hypotenuse?',
+    answer:
+      'Square both legs, add them, and take the square root: c = √(a² + b²). For legs 3 and 4, c = √(9 + 16) = √25 = 5. This calculator shows that working for any pair of legs.',
+  },
+  {
+    question: 'How do you find the hypotenuse with one leg and an angle?',
+    answer:
+      'Divide the leg by the cosine of the angle next to it, or by the sine of the angle opposite it. For example, a leg of 3 next to a 30° angle gives c = 3 ÷ cos 30° = 2√3 ≈ 3.4641.',
+  },
+  {
+    question: 'How do you find the hypotenuse from a leg and the area?',
+    answer:
+      'First recover the other leg: b = 2 × area ÷ a. Then apply Pythagoras, c = √(a² + b²). A leg of 3 with area 6 gives b = 4 and c = 5.',
+  },
+  {
+    question: 'Is the hypotenuse always the longest side?',
+    answer:
+      'Yes. The hypotenuse sits opposite the 90° angle, the largest angle in the triangle, so it is always longer than either leg. If a calculated hypotenuse comes out shorter than a leg, the inputs were mixed up.',
+  },
+  {
+    question: 'What if the hypotenuse is not a whole number?',
+    answer:
+      'Most are not. Legs 2 and 3 give c = √13 ≈ 3.6056. Keep the exact radical form for exact work and use the decimal for measuring — this calculator shows both, plus feet-and-inches when the unit is feet.',
+  },
+];
+
+const softwareApplicationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  datePublished: '2026-12-28T00:00:00Z',
+  dateModified: '2026-12-28T00:00:00Z',
+  author: {
+    '@type': 'Organization',
+    name: 'Pythagoras Equation Solver',
+    url: `${baseUrl}/about-us/`,
+  },
+  name: 'Hypotenuse Calculator',
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Web Browser',
+  url: pageUrl,
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
+const mathSolverSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['MathSolver', 'LearningResource'],
+  usageInfo: `${baseUrl}/privacy/`,
+  inLanguage: 'en',
+  name: 'Hypotenuse Calculator',
+  url: pageUrl,
+  mathInput: ['Leg a length', 'Leg b length'],
+  potentialAction: {
+    '@type': 'SolveMathAction',
+    target: `${pageUrl}?a={a}&b={b}`,
+    'mathExpression-input': 'required name=a',
+    eduQuestionType: ['Hypotenuse', 'Pythagorean Theorem'],
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+    { '@type': 'ListItem', position: 2, name: 'Calculators', item: `${baseUrl}/calculators/` },
+    { '@type': 'ListItem', position: 3, name: 'Hypotenuse Calculator', item: pageUrl },
+  ],
+};
+
+const crumbs = [
+  { name: 'Calculators', path: '/calculators/', absolute: true },
+  { name: 'Hypotenuse Calculator' },
+];
+
+const commonPairs: Array<[number, number]> = [
+  [3, 4],
+  [5, 12],
+  [8, 15],
+  [7, 24],
+  [20, 21],
+  [9, 12],
+  [2, 3],
+  [1, 1],
+];
+const commonRows = commonPairs.map(([a, b]) => solveHypotenuse({ kind: 'legs', a, b }));
+---
+
+<BaseLayout title={title} description={description} faqItems={faqItems}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(softwareApplicationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(mathSolverSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <Breadcrumbs crumbs={crumbs} includeSchema={false} />
+
+    <header class="space-y-4 max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200/70 dark:border-amber-800/70 text-xs font-bold text-amber-700 dark:text-amber-300">
+        <span>Right Triangle Calculators</span>
+        <span aria-hidden="true">•</span>
+        <span class="font-mono">c = √(a² + b²)</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
+        Hypotenuse Calculator
+      </h1>
+
+      <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        The hypotenuse is the longest side of a right triangle, opposite the 90° angle, and
+        Pythagoras gives it directly: <strong>c = √(a² + b²)</strong>. Enter two legs, one leg
+        with an acute angle, or one leg with the area, and this calculator returns the
+        hypotenuse in exact radical and decimal form, plus both angles and full working.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Legs, leg + angle, leg + area modes</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Exact radical + decimal</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Feet-and-inches output for builders</span>
+        </span>
+      </div>
+      <AuthorBadge compact />
+    </header>
+
+    <HypotenuseTool client:load />
+
+    <section aria-labelledby="formula-heading" class="space-y-4">
+      <h2 id="formula-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        <strong>Three ways to the hypotenuse</strong>
+      </h2>
+      <div class="overflow-x-auto rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-900/85 shadow-sm">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-zinc-50 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 uppercase text-xs font-bold border-b border-zinc-200/80 dark:border-zinc-800/80">
+            <tr>
+              <th class="px-4 py-3">You know</th>
+              <th class="px-4 py-3">Hypotenuse formula</th>
+              <th class="px-4 py-3">Example</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-200/60 dark:divide-zinc-800/60 font-mono">
+            <tr>
+              <td class="px-4 py-3 font-sans font-bold">Both legs a, b</td>
+              <td class="px-4 py-3">c = √(a² + b²)</td>
+              <td class="px-4 py-3">a=5, b=12 → c=13</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-sans font-bold">Leg a + adjacent angle θ</td>
+              <td class="px-4 py-3">c = a ÷ cos θ</td>
+              <td class="px-4 py-3">a=3, θ=30° → c=2√3</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-sans font-bold">Leg a + opposite angle θ</td>
+              <td class="px-4 py-3">c = a ÷ sin θ</td>
+              <td class="px-4 py-3">a=3, θ=60° → c=2√3</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-sans font-bold">Leg a + area A</td>
+              <td class="px-4 py-3">b = 2A ÷ a, then c = √(a² + b²)</td>
+              <td class="px-4 py-3">a=3, A=6 → b=4, c=5</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
+        Knowing the hypotenuse and one leg instead? That is the subtraction form,
+        a = √(c² − b²) — the
+        <a href="/guides/find-missing-leg/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">missing-leg guide</a>
+        walks through it, and the
+        <a href="/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Pythagorean theorem calculator</a>
+        solves any two known values in either direction.
+      </p>
+    </section>
+
+    <section aria-labelledby="common-heading" class="space-y-4">
+      <h2 id="common-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        <strong>Common leg pairs and their hypotenuses</strong>
+      </h2>
+      <div class="overflow-x-auto rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-900/85 shadow-sm">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-zinc-50 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 uppercase text-xs font-bold border-b border-zinc-200/80 dark:border-zinc-800/80">
+            <tr>
+              <th class="px-4 py-3">Leg a</th>
+              <th class="px-4 py-3">Leg b</th>
+              <th class="px-4 py-3">Hypotenuse (exact)</th>
+              <th class="px-4 py-3">Hypotenuse ≈</th>
+              <th class="px-4 py-3">Angle opp. a</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-200/60 dark:divide-zinc-800/60 font-mono">
+            {commonRows.map((r) => (
+              <tr>
+                <td class="px-4 py-3 font-bold">{r.legA.exact}</td>
+                <td class="px-4 py-3">{r.legB.exact}</td>
+                <td class="px-4 py-3">{r.hypotenuse.exact}</td>
+                <td class="px-4 py-3">{formatNumber(r.hypotenuse.decimal)}</td>
+                <td class="px-4 py-3">{formatNumber(r.angleA)}°</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
+        Whole-number rows like 3-4-5 and 5-12-13 are
+        <a href="/tools/pythagorean-triples/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Pythagorean triples</a>;
+        most leg pairs, like 2 and 3, give an irrational hypotenuse (√13) that only the exact
+        radical form captures precisely.
+      </p>
+    </section>
+
+    <section aria-labelledby="units-heading" class="space-y-4 max-w-3xl">
+      <h2 id="units-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        <strong>Units, diagonals and real measurements</strong>
+      </h2>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        The theorem is unit-blind: metres, centimetres, inches and feet all work, as long as
+        both legs use the <strong>same unit</strong> — mixing feet and inches in one
+        calculation is the practical version of the classroom errors in the
+        <a href="/guides/common-pythagorean-errors/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">common-errors guide</a>.
+        Choose feet above and the result is also shown in feet and inches to the nearest
+        1/16″, ready for a tape measure: a 3 ft by 4 ft corner brace needs a 5 ft diagonal,
+        and the
+        <a href="/calculators/3-4-5-rule-carpentry/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">3-4-5 carpentry calculator</a>
+        scales that check to foundations and decks. Every rectangle diagonal, ladder reach,
+        ramp length and screen size is a hypotenuse in disguise — the
+        <a href="/blog/real-world-applications-pythagoras/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">real-world applications</a>
+        article collects the patterns.
+      </p>
+      <ul class="space-y-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed list-disc pl-5">
+        <li>
+          <strong>Sanity-check the answer:</strong> the hypotenuse must be longer than each leg
+          but shorter than both legs added together.
+        </li>
+        <li>
+          <strong>Special angles stay exact:</strong> 30°, 45° and 60° in leg + angle mode
+          return radical forms like 2√3 or 5√2; other angles return decimals, because no
+          simple radical exists.
+        </li>
+        <li>
+          <strong>Equal legs?</strong> That is a
+          <a href="/45-45-90-triangle-calculator/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">45-45-90 triangle</a>
+          and the hypotenuse is leg × √2. One leg double the other’s ratio pattern points to
+          the <a href="/30-60-90-triangle-calculator/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">30-60-90 calculator</a>.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="faq-heading" class="space-y-4">
+      <h2 id="faq-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        <strong>Frequently asked questions</strong>
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {faqItems.map((item) => (
+          <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 p-5">
+            <h3 class="text-base font-bold text-zinc-900 dark:text-white"><strong>{item.question}</strong></h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <aside aria-label="Related calculators" class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <a href="/" class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm group flex items-start justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">General solver</span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Pythagorean Theorem Calculator</h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">Any two known sides or angles, full derivation and diagram.</p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+      <a href="/tools/exact-radical-solver/" class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-violet-400 dark:hover:border-violet-500 transition-all shadow-sm group flex items-start justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">Exact form</span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">Exact Radical Hypotenuse Solver</h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">Prime-factorization steps for simplifying √(a² + b²).</p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-violet-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+    </aside>
+  </div>
+  <ShareButtons title={title} />
+  <RelatedReading links={[
+    { href: '/blog/pythagorean-theorem-formula/', label: 'Pythagorean theorem formula explained', desc: 'The a² + b² = c² rule and its rearrangements, with examples.' },
+    { href: '/blog/pythagorean-theorem-word-problems/', label: 'Pythagorean theorem word problems', desc: 'Ladders, diagonals and distances — spot the hypotenuse first.' },
+    { href: '/blog/special-right-triangles-30-60-90-45-45-90/', label: 'Special right triangles shortcut formulas', desc: 'When the hypotenuse follows the 1 : √3 : 2 or 1 : 1 : √2 pattern.' },
+  ]} />
+</BaseLayout>

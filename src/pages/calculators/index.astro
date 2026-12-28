@@ -4,6 +4,9 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 
 const crumbs = [{ name: 'Pythagorean Calculators for Real Life' }];
 const items = [
+  { name: "30-60-90 Triangle Calculator", href: "/30-60-90-triangle-calculator/", text: "Solve the 1 : √3 : 2 triangle from any one side, area, perimeter or altitude." },
+  { name: "45-45-90 Triangle Calculator", href: "/45-45-90-triangle-calculator/", text: "Solve the 1 : 1 : √2 isosceles right triangle and square diagonals." },
+  { name: "Hypotenuse Calculator", href: "/hypotenuse-calculator/", text: "Hypotenuse from two legs, a leg and angle, or a leg and area." },
   { name: "3-4-5 Rule Carpentry Calculator", href: "/calculators/3-4-5-rule-carpentry/", text: "Square foundations, walls, and decks with the 3-4-5 rule." },
   { name: "TV Screen Dimensions Calculator", href: "/calculators/tv-screen-dimensions/", text: "Convert diagonal size and aspect ratio to width and height." },
   { name: "Ladder Safety Angle Calculator", href: "/calculators/ladder-safety-angle/", text: "Safe ladder placement angle and reach from base distance." },
@@ -17,13 +20,13 @@ const faqItems = [
 ];
 ---
 
-<BaseLayout title="Pythagorean Calculators for Real Life | Pythagoras Solver" description="Practical Pythagorean calculators: 3-4-5 carpentry squaring, TV screen dimensions, and ladder safety angle." faqItems={faqItems}>
+<BaseLayout title="Pythagorean Calculators for Real Life | Pythagoras Solver" description="Pythagorean calculators: 30-60-90 and 45-45-90 triangles, hypotenuse, 3-4-5 carpentry squaring, TV screen dimensions, and ladder safety angle." faqItems={faqItems}>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <Breadcrumbs crumbs={crumbs} />
     <div class="space-y-12 mt-6">
       <div class="space-y-4 max-w-3xl">
         <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">Pythagorean Calculators for Real Life</h1>
-        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">Practical Pythagorean calculators: 3-4-5 carpentry squaring, TV screen dimensions, and ladder safety angle. The same a² + b² = c², pointed at jobs around the house and site.</p>
+        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">Practical Pythagorean calculators: the special <a href="/30-60-90-triangle-calculator/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">30-60-90</a> and <a href="/45-45-90-triangle-calculator/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">45-45-90</a> triangles, a dedicated <a href="/hypotenuse-calculator/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">hypotenuse calculator</a>, plus 3-4-5 carpentry squaring, TV screen dimensions, and ladder safety angle. The same a² + b² = c², pointed at homework and jobs around the house and site.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {items.map((item) => (

@@ -11,6 +11,11 @@
 - 2D Coordinate Distance Solver: [https://pythagorasequationsolver.com/tools/coordinate-distance-solver/](https://pythagorasequationsolver.com/tools/coordinate-distance-solver/)
 - 3D Space Diagonal Solver: [https://pythagorasequationsolver.com/tools/3d-pythagoras-solver/](https://pythagorasequationsolver.com/tools/3d-pythagoras-solver/)
 
+## Dedicated Triangle Calculators (English)
+- 30-60-90 Triangle Calculator: [https://pythagorasequationsolver.com/30-60-90-triangle-calculator/](https://pythagorasequationsolver.com/30-60-90-triangle-calculator/)
+- 45-45-90 Triangle Calculator: [https://pythagorasequationsolver.com/45-45-90-triangle-calculator/](https://pythagorasequationsolver.com/45-45-90-triangle-calculator/)
+- Hypotenuse Calculator: [https://pythagorasequationsolver.com/hypotenuse-calculator/](https://pythagorasequationsolver.com/hypotenuse-calculator/)
+
 ## Real-World & Trade Calculators
 - Carpentry 3-4-5 Square-Up: [https://pythagorasequationsolver.com/calculators/3-4-5-rule-carpentry/](https://pythagorasequationsolver.com/calculators/3-4-5-rule-carpentry/)
 - TV Screen Dimensions & Aspect Ratio: [https://pythagorasequationsolver.com/calculators/tv-screen-dimensions/](https://pythagorasequationsolver.com/calculators/tv-screen-dimensions/)

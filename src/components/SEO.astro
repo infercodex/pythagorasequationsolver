@@ -41,7 +41,7 @@ const currentCanonical = canonical || `${siteUrl}${currentPath}`;
 const basePath = getLocalizedPath(currentPath, DEFAULT_LOCALE);
 const englishOnly =
   basePath.startsWith('/blog/') ||
-  ['/tools/', '/guides/', '/calculators/', '/about-us/', '/contact-us/', '/privacy/', '/terms/', '/sitemap/'].includes(basePath);
+  ['/tools/', '/guides/', '/calculators/', '/about-us/', '/contact-us/', '/privacy/', '/terms/', '/sitemap/', '/30-60-90-triangle-calculator/', '/45-45-90-triangle-calculator/', '/hypotenuse-calculator/'].includes(basePath);
 
 // Base WebApplication Schema
 const webApplicationSchema = {

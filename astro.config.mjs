@@ -31,7 +31,7 @@ export default defineConfig({
         const path = new URL(item.url).pathname;
         const englishOnly =
           path.startsWith('/blog/') ||
-          ['/tools/', '/guides/', '/calculators/', '/about-us/', '/contact-us/', '/privacy/', '/terms/', '/sitemap/'].includes(path);
+          ['/tools/', '/guides/', '/calculators/', '/about-us/', '/contact-us/', '/privacy/', '/terms/', '/sitemap/', '/30-60-90-triangle-calculator/', '/45-45-90-triangle-calculator/', '/hypotenuse-calculator/'].includes(path);
         if (englishOnly) {
           item.links = [
             { url: item.url, lang: 'en' },
@@ -44,7 +44,7 @@ export default defineConfig({
         const edited20261228 =
           path === '/' ||
           path.startsWith('/blog/') ||
-          ['/tools/', '/guides/', '/calculators/'].includes(path) ||
+          ['/tools/', '/guides/', '/calculators/', '/30-60-90-triangle-calculator/', '/45-45-90-triangle-calculator/', '/hypotenuse-calculator/'].includes(path) ||
           /^\/(tools|guides|calculators)\/[^/]+\/$/.test(path);
         item.lastmod = edited20261228 ? '2026-12-28' : '2026-11-10';
         return item;

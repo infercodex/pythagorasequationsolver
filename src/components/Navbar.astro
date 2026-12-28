@@ -100,6 +100,30 @@ const guidesItems = [
 
 const calculatorsItems = [
   {
+    label: `30-60-90 Triangle Calculator${locale !== 'en' ? ' (English)' : ''}`,
+    href: '/30-60-90-triangle-calculator/',
+    badge: '1:√3:2',
+    icon: '∡',
+    iconClass: 'nav-icon-emerald',
+    desc: 'Special right triangle, six modes',
+  },
+  {
+    label: `45-45-90 Triangle Calculator${locale !== 'en' ? ' (English)' : ''}`,
+    href: '/45-45-90-triangle-calculator/',
+    badge: '1:1:√2',
+    icon: '◣',
+    iconClass: 'nav-icon-indigo',
+    desc: 'Isosceles right triangle solver',
+  },
+  {
+    label: `Hypotenuse Calculator${locale !== 'en' ? ' (English)' : ''}`,
+    href: '/hypotenuse-calculator/',
+    badge: 'c=√(a²+b²)',
+    icon: '╱',
+    iconClass: 'nav-icon-amber',
+    desc: 'Legs, angle or area modes',
+  },
+  {
     label: t(locale, 'nav.calc_carpentry'),
     href: getLocalizedPath('/calculators/3-4-5-rule-carpentry/', locale),
     badge: '3-4-5',

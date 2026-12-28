@@ -1,0 +1,286 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RelatedReading from '../components/RelatedReading.astro';
+import ShareButtons from '../components/ShareButtons.astro';
+import AuthorBadge from '../components/AuthorBadge.astro';
+import { Triangle306090Tool } from '../components/calculator/DedicatedCalculators';
+import { solve306090 } from '../utils/dedicatedCalculators';
+import { formatNumber } from '../utils/pythagorasMath';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+
+const baseUrl = 'https://pythagorasequationsolver.com';
+const pagePath = '/30-60-90-triangle-calculator/';
+const pageUrl = `${baseUrl}${pagePath}`;
+
+const title = '30-60-90 Triangle Calculator | Exact Radicals & Steps';
+const description =
+  'Free 30-60-90 triangle calculator: enter any one side, area, perimeter or altitude and get all sides in exact radical form (1 : √3 : 2) with step-by-step working.';
+
+const faqItems = [
+  {
+    question: 'What is the ratio of a 30-60-90 triangle?',
+    answer:
+      'The sides are always in the ratio 1 : √3 : 2. If the short leg (opposite 30°) is x, the long leg (opposite 60°) is x√3 and the hypotenuse is 2x.',
+  },
+  {
+    question: 'How do you find the hypotenuse of a 30-60-90 triangle?',
+    answer:
+      'Double the short leg. The hypotenuse is exactly twice the side opposite the 30° angle, so if the short leg is 5, the hypotenuse is 10. If you know the long leg instead, divide it by √3 first to get the short leg.',
+  },
+  {
+    question: 'Which side is opposite the 30° angle?',
+    answer:
+      'The shortest side. The side opposite 30° is half the hypotenuse, and the side opposite 60° is the short leg times √3. Mixing these up is the most common 30-60-90 mistake.',
+  },
+  {
+    question: 'How do you find the area of a 30-60-90 triangle?',
+    answer:
+      'Area = (short leg × long leg) ÷ 2 = (x · x√3) ÷ 2 = (x²√3)/2, where x is the short leg. For a short leg of 5, the area is (25√3)/2 ≈ 21.6506.',
+  },
+  {
+    question: 'Can I solve a 30-60-90 triangle from its area or perimeter?',
+    answer:
+      'Yes. From area, the short leg is √(2 × area ÷ √3). From perimeter, the short leg is perimeter ÷ (3 + √3). This calculator accepts both, plus altitude to the hypotenuse.',
+  },
+];
+
+const softwareApplicationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  datePublished: '2026-12-28T00:00:00Z',
+  dateModified: '2026-12-28T00:00:00Z',
+  author: {
+    '@type': 'Organization',
+    name: 'Pythagoras Equation Solver',
+    url: `${baseUrl}/about-us/`,
+  },
+  name: '30-60-90 Triangle Calculator',
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Web Browser',
+  url: pageUrl,
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
+const mathSolverSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['MathSolver', 'LearningResource'],
+  usageInfo: `${baseUrl}/privacy/`,
+  inLanguage: 'en',
+  name: '30-60-90 Triangle Calculator',
+  url: pageUrl,
+  mathInput: [
+    'One known value: short leg, long leg, hypotenuse, area, perimeter or altitude',
+    'Mode name: shortLeg, longLeg, hypotenuse, area, perimeter or altitude',
+  ],
+  potentialAction: {
+    '@type': 'SolveMathAction',
+    target: `${pageUrl}?value={value}&mode={mode}`,
+    'mathExpression-input': 'required name=value',
+    eduQuestionType: ['30-60-90 Triangles', 'Special Right Triangles'],
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+    { '@type': 'ListItem', position: 2, name: 'Calculators', item: `${baseUrl}/calculators/` },
+    { '@type': 'ListItem', position: 3, name: '30-60-90 Triangle Calculator', item: pageUrl },
+  ],
+};
+
+const crumbs = [
+  { name: 'Calculators', path: '/calculators/', absolute: true },
+  { name: '30-60-90 Triangle Calculator' },
+];
+
+const commonRows = [1, 2, 3, 4, 5, 6, 10].map((s) => solve306090('shortLeg', s));
+---
+
+<BaseLayout title={title} description={description} faqItems={faqItems}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(softwareApplicationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(mathSolverSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <Breadcrumbs crumbs={crumbs} includeSchema={false} />
+
+    <header class="space-y-4 max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/70 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+        <span>Special Right Triangles</span>
+        <span aria-hidden="true">•</span>
+        <span class="font-mono">1 : √3 : 2</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
+        30-60-90 Triangle Calculator
+      </h1>
+
+      <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        A 30-60-90 triangle always has sides in the ratio <strong>1 : √3 : 2</strong> — the
+        short leg opposite 30°, the long leg opposite 60°, and a hypotenuse exactly twice the
+        short leg. Enter any one known value below and this calculator returns every side in
+        exact radical form, with area, perimeter, altitude and full step-by-step working.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Six input modes</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Exact radicals, not just decimals</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Free, no sign-up, runs in your browser</span>
+        </span>
+      </div>
+      <AuthorBadge compact />
+    </header>
+
+    <Triangle306090Tool client:load />
+
+    <section aria-labelledby="ratio-heading" class="space-y-4">
+      <h2 id="ratio-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        <strong>The 1 : √3 : 2 ratio, side by side</strong>
+      </h2>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
+        A 30-60-90 triangle is half of an equilateral triangle cut down the middle, which is
+        why the hypotenuse is exactly double the short leg. If the short leg is
+        <em>x</em>, every other quantity follows without Pythagoras:
+      </p>
+      <div class="overflow-x-auto rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-900/85 shadow-sm">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-zinc-50 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 uppercase text-xs font-bold border-b border-zinc-200/80 dark:border-zinc-800/80">
+            <tr>
+              <th class="px-4 py-3">Quantity</th>
+              <th class="px-4 py-3">Formula (short leg = x)</th>
+              <th class="px-4 py-3">If you know it, x =</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-200/60 dark:divide-zinc-800/60 font-mono">
+            <tr><td class="px-4 py-3 font-sans font-bold">Short leg a (opp 30°)</td><td class="px-4 py-3">x</td><td class="px-4 py-3">a</td></tr>
+            <tr><td class="px-4 py-3 font-sans font-bold">Long leg b (opp 60°)</td><td class="px-4 py-3">x√3</td><td class="px-4 py-3">b ÷ √3</td></tr>
+            <tr><td class="px-4 py-3 font-sans font-bold">Hypotenuse c (opp 90°)</td><td class="px-4 py-3">2x</td><td class="px-4 py-3">c ÷ 2</td></tr>
+            <tr><td class="px-4 py-3 font-sans font-bold">Area</td><td class="px-4 py-3">(x²√3) / 2</td><td class="px-4 py-3">√(2·Area ÷ √3)</td></tr>
+            <tr><td class="px-4 py-3 font-sans font-bold">Perimeter</td><td class="px-4 py-3">x(3 + √3)</td><td class="px-4 py-3">P ÷ (3 + √3)</td></tr>
+            <tr><td class="px-4 py-3 font-sans font-bold">Altitude to hypotenuse</td><td class="px-4 py-3">(x√3) / 2</td><td class="px-4 py-3">2h ÷ √3</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="common-heading" class="space-y-4">
+      <h2 id="common-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        <strong>Common 30-60-90 values</strong>
+      </h2>
+      <div class="overflow-x-auto rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-900/85 shadow-sm">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-zinc-50 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 uppercase text-xs font-bold border-b border-zinc-200/80 dark:border-zinc-800/80">
+            <tr>
+              <th class="px-4 py-3">Short leg</th>
+              <th class="px-4 py-3">Long leg (exact)</th>
+              <th class="px-4 py-3">Long leg ≈</th>
+              <th class="px-4 py-3">Hypotenuse</th>
+              <th class="px-4 py-3">Area (exact)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-200/60 dark:divide-zinc-800/60 font-mono">
+            {commonRows.map((r) => (
+              <tr>
+                <td class="px-4 py-3 font-bold">{r.shortLeg.exact}</td>
+                <td class="px-4 py-3">{r.longLeg.exact}</td>
+                <td class="px-4 py-3">{formatNumber(r.longLeg.decimal)}</td>
+                <td class="px-4 py-3">{r.hypotenuse.exact}</td>
+                <td class="px-4 py-3">{r.area.exact}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="mistakes-heading" class="space-y-4 max-w-3xl">
+      <h2 id="mistakes-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        <strong>Mistakes this calculator helps you avoid</strong>
+      </h2>
+      <ul class="space-y-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed list-disc pl-5">
+        <li>
+          <strong>Short leg opposite 30°, always.</strong> The smallest angle faces the shortest
+          side. If your “short leg” came out longer than the other leg, the two legs are swapped.
+        </li>
+        <li>
+          <strong>Doubling the wrong side.</strong> Only the short leg doubles to the hypotenuse.
+          Doubling the long leg overshoots by a factor of √3.
+        </li>
+        <li>
+          <strong>Dividing by √3 vs multiplying.</strong> Short → long multiplies by √3;
+          long → short divides by √3 (equivalently multiplies by √3/3). The step-by-step
+          working above shows which direction was used.
+        </li>
+        <li>
+          <strong>Exact form vs decimal.</strong> Homework usually wants 5√3, not 8.66. This
+          calculator keeps the exact radical first and shows the decimal underneath.
+        </li>
+      </ul>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        The same ratios give the exact trig values: sin 30° = 1/2, cos 30° = √3/2,
+        tan 30° = √3/3, and swapping the angles, sin 60° = √3/2, cos 60° = 1/2, tan 60° = √3.
+        For the other special family, use the
+        <a href="/45-45-90-triangle-calculator/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">45-45-90 triangle calculator</a>,
+        or solve both families together in the
+        <a href="/tools/special-right-triangles/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">special right triangles solver</a>.
+        Any right triangle that is not special belongs in the
+        <a href="/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Pythagorean theorem calculator</a>
+        or the dedicated
+        <a href="/hypotenuse-calculator/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">hypotenuse calculator</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="faq-heading" class="space-y-4">
+      <h2 id="faq-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        <strong>Frequently asked questions</strong>
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {faqItems.map((item) => (
+          <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 p-5">
+            <h3 class="text-base font-bold text-zinc-900 dark:text-white"><strong>{item.question}</strong></h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <aside aria-label="Related calculators" class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <a href="/45-45-90-triangle-calculator/" class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm group flex items-start justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Other special family</span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">45-45-90 Triangle Calculator</h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">The 1 : 1 : √2 isosceles right triangle, same six-mode pattern.</p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+      <a href="/tools/special-right-triangles/" class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-emerald-400 dark:hover:border-emerald-500 transition-all shadow-sm group flex items-start justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Both families together</span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Special Right Triangles Solver</h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">Switch between 30-60-90 and 45-45-90 in one tool, with the comparison table.</p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+    </aside>
+  </div>
+  <ShareButtons title={title} />
+  <RelatedReading links={[
+    { href: '/blog/special-right-triangles-30-60-90-45-45-90/', label: 'Special right triangles shortcut formulas', desc: 'Where the 1 : √3 : 2 and 1 : 1 : √2 ratios come from, with examples.' },
+    { href: '/blog/pythagorean-theorem-formula/', label: 'Pythagorean theorem formula explained', desc: 'The general a² + b² = c² rule behind the shortcuts.' },
+    { href: '/blog/pythagorean-theorem-word-problems/', label: 'Pythagorean theorem word problems', desc: 'Practice spotting the right triangle before you calculate.' },
+  ]} />
+</BaseLayout>

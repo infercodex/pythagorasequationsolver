@@ -1,0 +1,286 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RelatedReading from '../components/RelatedReading.astro';
+import ShareButtons from '../components/ShareButtons.astro';
+import AuthorBadge from '../components/AuthorBadge.astro';
+import { Triangle454590Tool } from '../components/calculator/DedicatedCalculators';
+import { solve454590 } from '../utils/dedicatedCalculators';
+import { formatNumber } from '../utils/pythagorasMath';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+
+const baseUrl = 'https://pythagorasequationsolver.com';
+const pagePath = '/45-45-90-triangle-calculator/';
+const pageUrl = `${baseUrl}${pagePath}`;
+
+const title = '45-45-90 Triangle Calculator | Exact Radicals & Steps';
+const description =
+  'Free 45-45-90 triangle calculator: enter a leg, hypotenuse, area, perimeter or altitude and get exact radical results (1 : 1 : √2) with step-by-step working.';
+
+const faqItems = [
+  {
+    question: 'What is the ratio of a 45-45-90 triangle?',
+    answer:
+      'The sides are always in the ratio 1 : 1 : √2. The two legs are equal, and the hypotenuse is one leg times √2.',
+  },
+  {
+    question: 'How do you find the hypotenuse of a 45-45-90 triangle?',
+    answer:
+      'Multiply a leg by √2. If each leg is 5, the hypotenuse is 5√2 ≈ 7.0711. Going the other way, divide the hypotenuse by √2 (or multiply by √2/2) to get each leg.',
+  },
+  {
+    question: 'How do you find the legs from the hypotenuse?',
+    answer:
+      'Leg = hypotenuse ÷ √2 = (hypotenuse × √2) ÷ 2. For a hypotenuse of 10, each leg is 5√2 ≈ 7.0711. The √2/2 form keeps the denominator rationalized, which is how exact answers are usually written.',
+  },
+  {
+    question: 'What is the area of a 45-45-90 triangle?',
+    answer:
+      'Area = leg² ÷ 2, because the legs are the base and height. It is also hypotenuse² ÷ 4. For legs of 6, the area is 18.',
+  },
+  {
+    question: 'Is a 45-45-90 triangle the same as half a square?',
+    answer:
+      'Yes. Cutting a square along its diagonal produces two 45-45-90 triangles: the square sides become the legs and the diagonal becomes the hypotenuse, which is why the diagonal of a square with side s is s√2.',
+  },
+];
+
+const softwareApplicationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  datePublished: '2026-12-28T00:00:00Z',
+  dateModified: '2026-12-28T00:00:00Z',
+  author: {
+    '@type': 'Organization',
+    name: 'Pythagoras Equation Solver',
+    url: `${baseUrl}/about-us/`,
+  },
+  name: '45-45-90 Triangle Calculator',
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Web Browser',
+  url: pageUrl,
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
+const mathSolverSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['MathSolver', 'LearningResource'],
+  usageInfo: `${baseUrl}/privacy/`,
+  inLanguage: 'en',
+  name: '45-45-90 Triangle Calculator',
+  url: pageUrl,
+  mathInput: [
+    'One known value: leg, hypotenuse, area, perimeter or altitude',
+    'Mode name: leg, hypotenuse, area, perimeter or altitude',
+  ],
+  potentialAction: {
+    '@type': 'SolveMathAction',
+    target: `${pageUrl}?value={value}&mode={mode}`,
+    'mathExpression-input': 'required name=value',
+    eduQuestionType: ['45-45-90 Triangles', 'Special Right Triangles'],
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+    { '@type': 'ListItem', position: 2, name: 'Calculators', item: `${baseUrl}/calculators/` },
+    { '@type': 'ListItem', position: 3, name: '45-45-90 Triangle Calculator', item: pageUrl },
+  ],
+};
+
+const crumbs = [
+  { name: 'Calculators', path: '/calculators/', absolute: true },
+  { name: '45-45-90 Triangle Calculator' },
+];
+
+const commonRows = [1, 2, 3, 4, 5, 6, 10].map((leg) => solve454590('leg', leg));
+---
+
+<BaseLayout title={title} description={description} faqItems={faqItems}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(softwareApplicationSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(mathSolverSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <Breadcrumbs crumbs={crumbs} includeSchema={false} />
+
+    <header class="space-y-4 max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800/70 text-xs font-bold text-indigo-700 dark:text-indigo-300">
+        <span>Special Right Triangles</span>
+        <span aria-hidden="true">•</span>
+        <span class="font-mono">1 : 1 : √2</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight leading-[1.12]">
+        45-45-90 Triangle Calculator
+      </h1>
+
+      <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        A 45-45-90 triangle is an isosceles right triangle — half a square cut along its
+        diagonal — so its sides always follow the ratio <strong>1 : 1 : √2</strong>: equal
+        legs, and a hypotenuse one leg times √2. Enter any one known value below to get every
+        side in exact radical form, with area, perimeter, altitude and step-by-step working.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Five input modes</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Rationalized exact radicals</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+          <span>Free, no sign-up, runs in your browser</span>
+        </span>
+      </div>
+      <AuthorBadge compact />
+    </header>
+
+    <Triangle454590Tool client:load />
+
+    <section aria-labelledby="ratio-heading" class="space-y-4">
+      <h2 id="ratio-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        <strong>The 1 : 1 : √2 ratio, side by side</strong>
+      </h2>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
+        Because the acute angles are equal, the legs opposite them are equal too. Call the leg
+        <em>L</em> and everything else is one multiplication away:
+      </p>
+      <div class="overflow-x-auto rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-900/85 shadow-sm">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-zinc-50 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 uppercase text-xs font-bold border-b border-zinc-200/80 dark:border-zinc-800/80">
+            <tr>
+              <th class="px-4 py-3">Quantity</th>
+              <th class="px-4 py-3">Formula (leg = L)</th>
+              <th class="px-4 py-3">If you know it, L =</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-200/60 dark:divide-zinc-800/60 font-mono">
+            <tr><td class="px-4 py-3 font-sans font-bold">Each leg a = b</td><td class="px-4 py-3">L</td><td class="px-4 py-3">a</td></tr>
+            <tr><td class="px-4 py-3 font-sans font-bold">Hypotenuse c</td><td class="px-4 py-3">L√2</td><td class="px-4 py-3">c ÷ √2 = (c√2)/2</td></tr>
+            <tr><td class="px-4 py-3 font-sans font-bold">Area</td><td class="px-4 py-3">L² / 2</td><td class="px-4 py-3">√(2·Area)</td></tr>
+            <tr><td class="px-4 py-3 font-sans font-bold">Perimeter</td><td class="px-4 py-3">L(2 + √2)</td><td class="px-4 py-3">P ÷ (2 + √2)</td></tr>
+            <tr><td class="px-4 py-3 font-sans font-bold">Altitude to hypotenuse</td><td class="px-4 py-3">L / √2 = (L√2)/2</td><td class="px-4 py-3">h√2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="common-heading" class="space-y-4">
+      <h2 id="common-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        <strong>Common 45-45-90 values</strong>
+      </h2>
+      <div class="overflow-x-auto rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-900/85 shadow-sm">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-zinc-50 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 uppercase text-xs font-bold border-b border-zinc-200/80 dark:border-zinc-800/80">
+            <tr>
+              <th class="px-4 py-3">Leg</th>
+              <th class="px-4 py-3">Hypotenuse (exact)</th>
+              <th class="px-4 py-3">Hypotenuse ≈</th>
+              <th class="px-4 py-3">Area</th>
+              <th class="px-4 py-3">Altitude (exact)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-200/60 dark:divide-zinc-800/60 font-mono">
+            {commonRows.map((r) => (
+              <tr>
+                <td class="px-4 py-3 font-bold">{r.leg.exact}</td>
+                <td class="px-4 py-3">{r.hypotenuse.exact}</td>
+                <td class="px-4 py-3">{formatNumber(r.hypotenuse.decimal)}</td>
+                <td class="px-4 py-3">{r.area.exact}</td>
+                <td class="px-4 py-3">{r.altitude.exact}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="diagonal-heading" class="space-y-4 max-w-3xl">
+      <h2 id="diagonal-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        <strong>The diagonal-of-a-square shortcut</strong>
+      </h2>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        The most-used 45-45-90 fact outside the classroom: <strong>the diagonal of a square
+        with side s is s√2</strong>, and a square whose diagonal is d has side (d√2)/2. That
+        covers floor tiles, picture frames, TV screens measured corner to corner, and checking
+        whether a “square” corner really is square — measure both diagonals; equal diagonals
+        mean true right angles. For screen sizes specifically, the
+        <a href="/calculators/tv-screen-dimensions/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">TV screen dimensions calculator</a>
+        converts diagonal and aspect ratio to width and height.
+      </p>
+      <ul class="space-y-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed list-disc pl-5">
+        <li>
+          <strong>Leg → hypotenuse multiplies by √2; hypotenuse → leg divides by √2.</strong>
+          Doing it backwards is the classic error — the hypotenuse must come out longest.
+        </li>
+        <li>
+          <strong>Rationalize the denominator.</strong> Write (10√2)/2 = 5√2, not 10/√2.
+          Exact answers on this page are already rationalized.
+        </li>
+        <li>
+          <strong>Exact trig values:</strong> sin 45° = cos 45° = √2/2 and tan 45° = 1 — the
+          only angle where sine and cosine match.
+        </li>
+      </ul>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        For the other special family, use the
+        <a href="/30-60-90-triangle-calculator/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">30-60-90 triangle calculator</a>,
+        or both together in the
+        <a href="/tools/special-right-triangles/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">special right triangles solver</a>.
+        Unequal legs belong in the
+        <a href="/hypotenuse-calculator/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">hypotenuse calculator</a>
+        or the general
+        <a href="/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Pythagorean theorem calculator</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="faq-heading" class="space-y-4">
+      <h2 id="faq-heading" class="text-2xl font-extrabold text-zinc-900 dark:text-white">
+        <strong>Frequently asked questions</strong>
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {faqItems.map((item) => (
+          <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 p-5">
+            <h3 class="text-base font-bold text-zinc-900 dark:text-white"><strong>{item.question}</strong></h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <aside aria-label="Related calculators" class="pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <a href="/30-60-90-triangle-calculator/" class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-emerald-400 dark:hover:border-emerald-500 transition-all shadow-sm group flex items-start justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Other special family</span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">30-60-90 Triangle Calculator</h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">The 1 : √3 : 2 half-equilateral triangle, six input modes.</p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+      <a href="/tools/special-right-triangles/" class="p-5 rounded-2xl bg-white/85 dark:bg-zinc-900/85 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all shadow-sm group flex items-start justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Both families together</span>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Special Right Triangles Solver</h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">Switch between 45-45-90 and 30-60-90 in one tool, with the comparison table.</p>
+        </div>
+        <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+      </a>
+    </aside>
+  </div>
+  <ShareButtons title={title} />
+  <RelatedReading links={[
+    { href: '/blog/special-right-triangles-30-60-90-45-45-90/', label: 'Special right triangles shortcut formulas', desc: 'Where the 1 : 1 : √2 and 1 : √3 : 2 ratios come from, with examples.' },
+    { href: '/blog/pythagorean-theorem-formula/', label: 'Pythagorean theorem formula explained', desc: 'The general a² + b² = c² rule behind the shortcuts.' },
+    { href: '/blog/pythagorean-theorem-word-problems/', label: 'Pythagorean theorem word problems', desc: 'Practice spotting the right triangle before you calculate.' },
+  ]} />
+</BaseLayout>
