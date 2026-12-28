@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AuthorBadge from '../../components/AuthorBadge.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
 import { Calendar, Clock, User, ArrowLeft, ArrowRight, Share2 } from 'lucide-react';
 
 export async function getStaticPaths() {
@@ -106,4 +107,5 @@ const otherPosts = allPosts.filter(p => p.id !== post.id).slice(0, 2);
       </div>
     )}
   </article>
+  <ShareButtons title={post.data.title} />
 </BaseLayout>

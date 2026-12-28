@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import RelatedReading from './RelatedReading.astro';
+import ShareButtons from './ShareButtons.astro';
 import AuthorBadge from './AuthorBadge.astro';
 import { ExactRadicalSolver } from './calculator/ExactRadicalSolver';
 import { t, type SupportedLocale } from '../utils/i18n';
@@ -236,6 +237,7 @@ const triplesHref = locale === 'en' ? '/tools/pythagorean-triples/' : `/${locale
       </div>
     </aside>
   </div>
+  <ShareButtons title={t(locale, 'wave.radical.title')} />
   <RelatedReading locale={locale} links={[
       { href: '/blog/pythagorean-theorem-formula/', label: 'Pythagorean theorem formula explained', desc: 'Why c = √(a² + b²), with worked examples and common mistakes.' },
       { href: '/blog/special-right-triangles-30-60-90-45-45-90/', label: 'Special right triangles: 30-60-90 and 45-45-90', desc: 'Shortcut ratios that produce exact radical answers.' },

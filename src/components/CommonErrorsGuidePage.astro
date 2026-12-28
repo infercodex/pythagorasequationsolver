@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import RelatedReading from './RelatedReading.astro';
+import ShareButtons from './ShareButtons.astro';
 import AuthorBadge from './AuthorBadge.astro';
 import { ErrorDiagnosticWidget } from './calculator/ErrorDiagnosticWidget';
 import { FaqAccordion } from './FaqAccordion';
@@ -254,6 +255,7 @@ const breadcrumbSchema = {
       </a>
     </div>
   </article>
+  <ShareButtons title={t(locale, 'wave.errors.title')} />
   <RelatedReading locale={locale} links={[
       { href: '/blog/pythagorean-theorem-formula/', label: 'Pythagorean theorem formula explained', desc: 'Worked examples that sidestep the classic mistakes.' },
       { href: '/blog/pythagorean-theorem-word-problems/', label: 'Pythagorean theorem word problems with solutions', desc: 'Practice spotting the hypotenuse before you calculate.' },

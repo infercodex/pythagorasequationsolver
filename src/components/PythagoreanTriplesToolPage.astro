@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "./Breadcrumbs.astro";
 import RelatedReading from './RelatedReading.astro';
+import ShareButtons from './ShareButtons.astro';
 import AuthorBadge from "./AuthorBadge.astro";
 import { TriplesExplorer } from "./calculator/TriplesExplorer";
 import { getLocalizedPath, t, type SupportedLocale } from "../utils/i18n";
@@ -249,6 +250,7 @@ const breadcrumbSchema = {
       </div>
     </aside>
   </div>
+  <ShareButtons title={t(locale, "wave.triples.title")} />
   <RelatedReading locale={locale} links={[
       { href: '/blog/pythagorean-triples-complete-guide/', label: 'The complete guide to Pythagorean triples', desc: 'Primitive triples, Euclid’s formula and a full list.' },
       { href: '/blog/converse-of-pythagorean-theorem/', label: 'Converse of the Pythagorean theorem', desc: 'Test whether three sides form a right, acute or obtuse triangle.' },

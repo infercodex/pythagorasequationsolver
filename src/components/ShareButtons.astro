@@ -1,0 +1,32 @@
+---
+interface Props { url?: string; title?: string }
+const { url = Astro.url.href, title = '' } = Astro.props;
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(title);
+const links = [
+  { name: 'X', href: `https://twitter.com/intent/tweet?url=${u}&text=${t}` },
+  { name: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+  { name: 'WhatsApp', href: `https://wa.me/?text=${t}%20${u}` },
+];
+---
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="text-sm font-bold text-zinc-700 dark:text-zinc-200 mr-1">Share</span>
+    {links.map((l) => (
+      <a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={`Share on ${l.name}`} class="px-3 py-1.5 rounded-full border border-zinc-300 dark:border-zinc-700 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">{l.name}</a>
+    ))}
+    <button type="button" data-copy-link={url} class="px-3 py-1.5 rounded-full border border-zinc-300 dark:border-zinc-700 text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Copy link</button>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('[data-copy-link]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.getAttribute('data-copy-link') || location.href);
+        const old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = old; }, 2000);
+      } catch {}
+    });
+  });
+</script>

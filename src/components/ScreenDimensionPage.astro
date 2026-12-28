@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import RelatedReading from './RelatedReading.astro';
+import ShareButtons from './ShareButtons.astro';
 import AuthorBadge from './AuthorBadge.astro';
 import { ScreenDimensionTool } from './calculator/ScreenDimensionTool';
 import { calculateScreenDimensions } from '../utils/screenSizeMath';
@@ -252,6 +253,7 @@ const breadcrumbSchema = {
       </a>
     </aside>
   </div>
+  <ShareButtons title={t(locale, 'wave.tv.title')} />
   <RelatedReading locale={locale} links={[
       { href: '/blog/real-world-applications-pythagoras/', label: '10 real-world applications of the Pythagorean theorem', desc: 'Why screen diagonals are a right-triangle problem.' },
       { href: '/blog/pythagorean-theorem-formula/', label: 'Pythagorean theorem formula explained', desc: 'The formula behind width, height and diagonal conversions.' },

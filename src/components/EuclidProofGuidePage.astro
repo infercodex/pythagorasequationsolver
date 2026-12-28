@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import RelatedReading from './RelatedReading.astro';
+import ShareButtons from './ShareButtons.astro';
 import AuthorBadge from './AuthorBadge.astro';
 import { EuclidProofStepper } from './calculator/EuclidProofStepper';
 import { getLocalizedPath, t, type SupportedLocale } from '../utils/i18n';
@@ -240,6 +241,7 @@ const breadcrumbSchema = {
       </a>
     </aside>
   </article>
+  <ShareButtons title={t(locale, 'wave.euclid.title')} />
   <RelatedReading locale={locale} links={[
       { href: '/blog/proofs-of-pythagorean-theorem/', label: '4 beautiful proofs of the Pythagorean theorem', desc: 'Euclid’s windmill alongside three other classic proofs.' },
       { href: '/blog/history-of-pythagorean-theorem/', label: 'History of the Pythagorean theorem', desc: 'How Elements Book I, Proposition 47 got its name.' },

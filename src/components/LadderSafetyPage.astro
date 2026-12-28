@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import RelatedReading from './RelatedReading.astro';
+import ShareButtons from './ShareButtons.astro';
 import AuthorBadge from './AuthorBadge.astro';
 import { LadderSafetyTool } from './calculator/LadderSafetyTool';
 import { getLocalizedPath, t, type SupportedLocale } from '../utils/i18n';
@@ -251,6 +252,7 @@ const safetySteps = [
       </a>
     </aside>
   </div>
+  <ShareButtons title={t(locale, 'wave.ladder.title')} />
   <RelatedReading locale={locale} links={[
       { href: '/blog/pythagorean-theorem-word-problems/', label: 'Pythagorean theorem word problems with solutions', desc: 'Classic ladder-against-a-wall problems with full solutions.' },
       { href: '/blog/real-world-applications-pythagoras/', label: '10 real-world applications of the Pythagorean theorem', desc: 'Safety, construction and surveying uses of the theorem.' },

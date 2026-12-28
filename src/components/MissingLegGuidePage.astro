@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import RelatedReading from './RelatedReading.astro';
+import ShareButtons from './ShareButtons.astro';
 import AuthorBadge from './AuthorBadge.astro';
 import { MissingLegWidget } from './calculator/MissingLegWidget';
 import { t, type SupportedLocale } from '../utils/i18n';
@@ -546,6 +547,7 @@ const breadcrumbSchema = {
       </a>
     </aside>
   </article>
+  <ShareButtons title={t(locale, 'wave.missing.title')} />
   <RelatedReading locale={locale} links={[
       { href: '/blog/pythagorean-theorem-word-problems/', label: 'Pythagorean theorem word problems with solutions', desc: 'Eight practice problems, including missing-leg setups.' },
       { href: '/blog/pythagorean-theorem-formula/', label: 'Pythagorean theorem formula explained', desc: 'Rearrange a² + b² = c² for any unknown side.' },
