@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import RelatedReading from './RelatedReading.astro';
 import AuthorBadge from './AuthorBadge.astro';
 import { ExactRadicalSolver } from './calculator/ExactRadicalSolver';
 import { t, type SupportedLocale } from '../utils/i18n';
@@ -17,23 +18,19 @@ const pagePath = locale === 'en' ? '/tools/exact-radical-solver/' : `/${locale}/
 const pageUrl = `${baseUrl}${pagePath}`;
 
 const crumbs = [
-  { name: t(locale, 'nav.tools_menu') },
+  { name: t(locale, 'nav.tools_menu'), path: '/tools/', absolute: true },
   { name: t(locale, 'wave.radical.crumb') },
 ];
 
 const softwareApplicationSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  datePublished: '2026-01-15T00:00:00Z',
-  dateModified: '2026-11-10T00:00:00Z',
+  datePublished: '2026-11-10T00:00:00Z',
+  dateModified: '2026-12-28T00:00:00Z',
   author: {
     '@type': 'Organization',
-    name: 'Pythagoras Equation Solver Editorial Team',
+    name: 'Pythagoras Equation Solver',
     url: `${baseUrl}/about-us/`,
-  },
-  reviewedBy: {
-    '@type': 'Person',
-    name: 'Academic Mathematics Review Board',
   },
   name: 'Exact Radical Form Hypotenuse Solver',
   applicationCategory: 'EducationalApplication',
@@ -116,7 +113,7 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 2,
       name: 'Tools',
-      item: `${baseUrl}/#calculator`,
+      item: `${baseUrl}/tools/`,
     },
     {
       '@type': 'ListItem',
@@ -239,4 +236,8 @@ const triplesHref = locale === 'en' ? '/tools/pythagorean-triples/' : `/${locale
       </div>
     </aside>
   </div>
+  <RelatedReading locale={locale} links={[
+      { href: '/blog/pythagorean-theorem-formula/', label: 'Pythagorean theorem formula explained', desc: 'Why c = √(a² + b²), with worked examples and common mistakes.' },
+      { href: '/blog/special-right-triangles-30-60-90-45-45-90/', label: 'Special right triangles: 30-60-90 and 45-45-90', desc: 'Shortcut ratios that produce exact radical answers.' },
+    ]} />
 </BaseLayout>

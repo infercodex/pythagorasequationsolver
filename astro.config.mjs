@@ -18,7 +18,37 @@ export default defineConfig({
     react(),
     mdx(),
     sitemap({
-      lastmod: new Date(),
+      // Locale blog posts are verbatim English duplicates (301 to English via
+      // vercel.json) and locale legal pages are noindex boilerplate: keep both
+      // out of the sitemap so crawl budget goes to real pages.
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        const localeBlog = /^\/(hi|es|ru|fr|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)\/blog\//.test(path);
+        const localeLegal = /^\/(hi|es|ru|fr|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)\/(about-us|contact-us|privacy|terms|sitemap)\/$/.test(path);
+        return !localeBlog && !localeLegal;
+      },
+      serialize: (item) => {
+        const path = new URL(item.url).pathname;
+        const englishOnly =
+          path.startsWith('/blog/') ||
+          ['/tools/', '/guides/', '/calculators/', '/about-us/', '/contact-us/', '/privacy/', '/terms/', '/sitemap/'].includes(path);
+        if (englishOnly) {
+          item.links = [
+            { url: item.url, lang: 'en' },
+            { url: item.url, lang: 'x-default' },
+          ];
+        }
+        // Per-page lastmod: structural/content edits landed 2026-12-28 on the
+        // homepage, hubs, blog and English spokes; untouched pages keep the
+        // 2026-11-10 launch date. No uniform build timestamp.
+        const edited20261228 =
+          path === '/' ||
+          path.startsWith('/blog/') ||
+          ['/tools/', '/guides/', '/calculators/'].includes(path) ||
+          /^\/(tools|guides|calculators)\/[^/]+\/$/.test(path);
+        item.lastmod = edited20261228 ? '2026-12-28' : '2026-11-10';
+        return item;
+      },
       i18n: {
         defaultLocale: 'en',
         locales: {

@@ -1,0 +1,41 @@
+---
+import type { SupportedLocale } from '../utils/i18n';
+
+interface RelatedLink {
+  href: string;
+  label: string;
+  desc: string;
+}
+
+interface Props {
+  locale?: SupportedLocale;
+  links: RelatedLink[];
+}
+
+// Blog posts exist only in English, so related-reading links render on
+// English pages only (locale copies of posts 301 to the English original).
+const { locale = 'en', links } = Astro.props;
+---
+
+{locale === 'en' && links.length > 0 && (
+  <aside class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-14" aria-label="Related reading">
+    <div class="rounded-3xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 shadow-sm p-6 sm:p-8">
+      <h2 class="text-lg sm:text-xl font-extrabold text-zinc-900 dark:text-white mb-4">
+        <strong>Related reading</strong>
+      </h2>
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="block rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-4 hover:border-indigo-400 dark:hover:border-indigo-600 transition-colors"
+            >
+              <span class="block text-sm font-bold text-indigo-700 dark:text-indigo-300">{link.label}</span>
+              <span class="block text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed mt-1">{link.desc}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </aside>
+)}

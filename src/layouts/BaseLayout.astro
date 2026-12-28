@@ -17,6 +17,7 @@ interface Props {
   canonical?: string;
   type?: "website" | "article";
   faqItems?: Array<{ question: string; answer: string }>;
+  noindex?: boolean;
   articleMeta?: {
     publishedTime: string;
     modifiedTime?: string;
@@ -33,6 +34,7 @@ const {
   type = "website",
   faqItems,
   articleMeta,
+  noindex = false,
 } = Astro.props;
 
 const meta = LOCALES_META[locale] || LOCALES_META[DEFAULT_LOCALE];
@@ -79,6 +81,8 @@ const speculationRules = {
       fetchpriority="high"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/og-image.png" />
     <meta name="generator" content={Astro.generator} />
     <script
       type="speculationrules"
@@ -106,6 +110,7 @@ const speculationRules = {
       type={type}
       faqItems={faqItems}
       articleMeta={articleMeta}
+      noindex={noindex}
     />
     <slot name="head" />
   </head>

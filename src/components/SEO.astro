@@ -9,6 +9,7 @@ interface Props {
   image?: string;
   type?: 'website' | 'article';
   faqItems?: Array<{ question: string; answer: string }>;
+  noindex?: boolean;
   articleMeta?: {
     publishedTime: string;
     modifiedTime?: string;
@@ -25,14 +26,24 @@ const {
   image = 'https://pythagorasequationsolver.com/og-image.png',
   type = 'website',
   faqItems = [],
-  articleMeta
+  articleMeta,
+  noindex = false
 } = Astro.props;
 
 const siteUrl = 'https://pythagorasequationsolver.com';
 const currentPath = Astro.url.pathname;
 const currentCanonical = canonical || `${siteUrl}${currentPath}`;
 
-// Base WebApplication Schema with Recency & Institutional E-E-A-T
+// English-only sections: blog posts exist only in English (locale copies 301
+// to English), hubs exist only in English, and locale legal pages are noindex
+// boilerplate. Their hreflang cluster is en + x-default only; emitting locale
+// alternates would point at redirects, 404s or noindex duplicates.
+const basePath = getLocalizedPath(currentPath, DEFAULT_LOCALE);
+const englishOnly =
+  basePath.startsWith('/blog/') ||
+  ['/tools/', '/guides/', '/calculators/', '/about-us/', '/contact-us/', '/privacy/', '/terms/', '/sitemap/'].includes(basePath);
+
+// Base WebApplication Schema
 const webApplicationSchema = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
@@ -42,16 +53,12 @@ const webApplicationSchema = {
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
-  "datePublished": "2026-01-15T00:00:00Z",
-  "dateModified": "2026-11-10T00:00:00Z",
+  "datePublished": "2026-11-10T00:00:00Z",
+  "dateModified": "2026-12-28T00:00:00Z",
   "author": {
     "@type": "Organization",
-    "name": "Pythagoras Equation Solver Editorial Team",
+    "name": "Pythagoras Equation Solver",
     "url": `${siteUrl}/about-us/`
-  },
-  "reviewedBy": {
-    "@type": "Person",
-    "name": "Academic Mathematics Review Board"
   },
   "offers": {
     "@type": "Offer",
@@ -70,19 +77,13 @@ const webApplicationSchema = {
   ]
 };
 
-// Organization Schema (Email-free public ContactPoint + Verified Socials)
+// Organization Schema (no sameAs: no verified social profiles exist yet)
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Pythagoras Equation Solver",
   "url": siteUrl,
   "logo": `${siteUrl}/favicon.svg`,
-  "sameAs": [
-    "https://github.com/pythagorasequationsolver",
-    "https://www.linkedin.com/company/pythagoras-equation-solver",
-    "https://x.com/pythagorassolve",
-    "https://www.youtube.com/@pythagorasequationsolver"
-  ],
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "Customer Support",
@@ -113,12 +114,8 @@ const articleSchema = type === 'article' && articleMeta ? {
   "image": image,
   "author": {
     "@type": "Organization",
-    "name": articleMeta.author || "Pythagoras Equation Solver Editorial Team",
+    "name": articleMeta.author || "Pythagoras Equation Solver",
     "url": `${siteUrl}/about-us/`
-  },
-  "reviewedBy": {
-    "@type": "Person",
-    "name": "Academic Mathematics Review Board"
   },
   "publisher": organizationSchema,
   "datePublished": articleMeta.publishedTime,
@@ -133,16 +130,21 @@ const articleSchema = type === 'article' && articleMeta ? {
 <meta name="description" content={description} />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="canonical" href={currentCanonical} />
+{noindex && <meta name="robots" content="noindex, follow" />}
 
 <!-- Multilingual Alternate Links (hreflang) -->
-<link rel="alternate" hreflang="x-default" href={`${siteUrl}${getLocalizedPath(currentPath, DEFAULT_LOCALE)}`} />
-{SUPPORTED_LOCALES.map((loc) => (
-  <link
-    rel="alternate"
-    hreflang={loc}
-    href={`${siteUrl}${getLocalizedPath(currentPath, loc)}`}
-  />
-))}
+<link rel="alternate" hreflang="x-default" href={`${siteUrl}${basePath}`} />
+{englishOnly ? (
+  <link rel="alternate" hreflang="en" href={`${siteUrl}${basePath}`} />
+) : (
+  SUPPORTED_LOCALES.map((loc) => (
+    <link
+      rel="alternate"
+      hreflang={loc}
+      href={`${siteUrl}${getLocalizedPath(currentPath, loc)}`}
+    />
+  ))
+)}
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={type} />

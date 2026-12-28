@@ -4,41 +4,27 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 
 const crumbs = [{ name: 'Pythagorean Theorem Guides' }];
 const items = [
-  {
-    "name": "Find a Missing Leg",
-    "href": "/guides/find-missing-leg/",
-    "text": "When to subtract squares instead of adding them, with examples."
-  },
-  {
-    "name": "Common Pythagorean Errors",
-    "href": "/guides/common-pythagorean-errors/",
-    "text": "The mistakes that cost marks, and how to check your answer."
-  },
-  {
-    "name": "Visual Proofs",
-    "href": "/guides/visual-proofs/",
-    "text": "See why a\u00b2 + b\u00b2 = c\u00b2 with area-based visual arguments."
-  },
-  {
-    "name": "Euclid's Proof",
-    "href": "/guides/euclids-proof/",
-    "text": "Elements Book I, Proposition 47 reconstructed step by step."
-  },
-  {
-    "name": "Blog & Articles",
-    "href": "/blog/",
-    "text": "Formula guide, history, word problems, triples, and applications."
-  }
+  { name: "Find a Missing Leg", href: "/guides/find-missing-leg/", text: "When to subtract squares instead of adding them, with examples." },
+  { name: "Common Pythagorean Errors", href: "/guides/common-pythagorean-errors/", text: "The mistakes that cost marks, and how to check your answer." },
+  { name: "Visual Proofs", href: "/guides/visual-proofs/", text: "See why a² + b² = c² with area-based visual arguments." },
+  { name: "Euclid's Proof", href: "/guides/euclids-proof/", text: "Elements Book I, Proposition 47 reconstructed step by step." },
+  { name: "Blog & Articles", href: "/blog/", text: "Formula guide, history, word problems, triples, and applications." }
+];
+const faqItems = [
+  { question: "How do I find a missing leg?", answer: "Subtract the known leg's square from the hypotenuse's square, then take the square root: a = √(c² − b²). The hypotenuse must be longer than either leg." },
+  { question: "What is the most common Pythagorean mistake?", answer: "Adding squares when solving for a leg, and forgetting the final square root. Both are covered with checks in the common errors guide." },
+  { question: "Which proof is easiest to understand?", answer: "The visual rearrangement proof: four copies of the triangle inside a square leave exactly c² of uncovered area. Euclid's proof is the most rigorous." },
+  { question: "Do the guides include calculators?", answer: "Yes. Each guide pairs the explanation with an interactive solver so you can test the method on your own numbers." }
 ];
 ---
 
-<BaseLayout title="Pythagorean Theorem Guides | Pythagoras Solver" description="Step-by-step Pythagorean theorem guides: find a missing leg, avoid common errors, and understand visual and Euclidean proofs.">
+<BaseLayout title="Pythagorean Theorem Guides | Pythagoras Solver" description="Step-by-step Pythagorean theorem guides: find a missing leg, avoid common errors, and understand visual and Euclidean proofs." faqItems={faqItems}>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <Breadcrumbs crumbs={crumbs} />
-    <div class="space-y-10 mt-6">
+    <div class="space-y-12 mt-6">
       <div class="space-y-4 max-w-3xl">
         <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">Pythagorean Theorem Guides</h1>
-        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">Step-by-step Pythagorean theorem guides: find a missing leg, avoid common errors, and understand visual and Euclidean proofs.</p>
+        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">Step-by-step Pythagorean theorem guides: find a missing leg, avoid common errors, and understand visual and Euclidean proofs. Read the idea first, then check yourself with the matching calculator.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {items.map((item) => (
@@ -49,6 +35,54 @@ const items = [
             <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mt-2">{item.text}</p>
           </article>
         ))}
+      </div>
+      <div class="space-y-4 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>How to use these guides</strong></h2>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">If a problem gives you the hypotenuse and one leg, the <a href="/guides/find-missing-leg/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">missing-leg guide</a> is the one you want: the single most common slip is adding squares when the algebra demands subtracting them, a = √(c² − b²). The <a href="/guides/common-pythagorean-errors/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">common errors guide</a> catalogues the other mark-losers — forgetting the square root, squaring a sum as if it were a sum of squares, and picking the wrong side as hypotenuse — each with a quick sanity check.</p>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">For the why behind the formula, start with the <a href="/guides/visual-proofs/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">visual proofs</a>, where rearranging four copies of the triangle makes a² + b² = c² visible as areas, then read <a href="/guides/euclids-proof/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Euclid's windmill proof</a> from Elements Book I, Proposition 47. The blog's <a href="/blog/proofs-of-pythagorean-theorem/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">four proofs compared</a> puts Garfield's trapezoid and Einstein's similar-triangles argument alongside them.</p>
+      </div>
+      <div class="space-y-4 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>From reading to solving</strong></h2>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">Guides stick when you immediately test them. After the missing-leg guide, run your numbers through the <a href="/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Pythagorean theorem calculator</a> and compare each step; after the proofs, try the <a href="/blog/pythagorean-theorem-word-problems/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">word problems with solutions</a> to see the theorem dressed as ladders, ramps and diagonals. The <a href="/blog/history-of-pythagorean-theorem/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">history of the theorem</a> — Babylonian triples a millennium before Pythagoras, Chinese gougu, and Euclid's Elements — explains why a result this old still anchors every geometry course.</p>
+      </div>
+      <div class="space-y-4 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>A sensible reading order</strong></h2>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">New to the theorem? Read the formula guide first for the rearrangements, then the missing-leg guide for the subtraction case, then attempt the word problems before opening their solutions. If proofs are the goal, visual first and Euclid second gives intuition before rigor; the history article then explains why Babylonian scribes were listing triples more than a thousand years before Pythagoras gave the theorem its name.</p>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">Teachers can assign in the same order: concept, method, practice, proof. Every guide states its formula in plain text as well as symbols, works at least one example in full, and links to the calculator that performs the same steps, so students can check arithmetic without skipping the reasoning. Nothing here needs an account, and every page works on a phone.</p>
+      </div>
+      <div class="space-y-4 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>Checking your own work</strong></h2>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">Three habits catch almost every error before it costs marks. First, label the hypotenuse before touching numbers: it is always opposite the right angle and always the longest side, so any answer that breaks that rule is wrong. Second, estimate before calculating — legs of 6 and 8 must give a hypotenuse near 10, not 14 or 100 — because squaring mistakes usually produce answers that are wildly out of range. Third, substitute back: square your three sides and confirm a² + b² really equals c² within rounding. The calculators on this site show each algebraic step precisely so this checking loop becomes automatic, and the guides above name the exact step where each classic mistake creeps in.</p>
+      </div>
+      <div class="space-y-4 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>Keep exploring</strong></h2>
+        <ul class="space-y-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed list-disc pl-5">
+          <li><a href="/tools/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">All Pythagorean theorem tools</a> — exact radical, triples, special triangles, distance and 3D solvers</li>
+          <li><a href="/calculators/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">All real-world calculators</a> — carpentry squaring, TV dimensions and ladder safety</li>
+          <li><a href="/blog/pythagorean-theorem-formula/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Pythagorean theorem formula explained</a> — the core a² + b² = c² guide with examples</li>
+          <li><a href="/blog/converse-of-pythagorean-theorem/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Converse of the Pythagorean theorem</a> — right, acute or obtuse from three sides</li>
+        </ul>
+      </div>
+      <div class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>Frequently asked questions</strong></h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 p-5">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white"><strong>How do I find a missing leg?</strong></h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">Subtract the known leg's square from the hypotenuse's square, then take the square root: a = √(c² − b²). The hypotenuse must be longer than either leg.</p>
+        </div>
+        <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 p-5">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white"><strong>What is the most common Pythagorean mistake?</strong></h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">Adding squares when solving for a leg, and forgetting the final square root. Both are covered with checks in the common errors guide.</p>
+        </div>
+        <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 p-5">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white"><strong>Which proof is easiest to understand?</strong></h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">The visual rearrangement proof: four copies of the triangle inside a square leave exactly c² of uncovered area. Euclid's proof is the most rigorous.</p>
+        </div>
+        <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 p-5">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white"><strong>Do the guides include calculators?</strong></h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">Yes. Each guide pairs the explanation with an interactive solver so you can test the method on your own numbers.</p>
+        </div>
+        </div>
       </div>
     </div>
   </div>

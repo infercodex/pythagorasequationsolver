@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import RelatedReading from './RelatedReading.astro';
 import AuthorBadge from './AuthorBadge.astro';
 import { ScreenDimensionTool } from './calculator/ScreenDimensionTool';
 import { calculateScreenDimensions } from '../utils/screenSizeMath';
@@ -25,7 +26,7 @@ const exactRadicalHref = getLocalizedPath('/tools/exact-radical-solver/', locale
 const specialTrianglesHref = getLocalizedPath('/tools/special-right-triangles/', locale);
 
 const crumbs = [
-  { name: t(locale, 'nav.calculators_menu') },
+  { name: t(locale, 'nav.calculators_menu'), path: '/calculators/', absolute: true },
   { name: t(locale, 'wave.tv.crumb') },
 ];
 
@@ -45,16 +46,12 @@ const referenceDiagonals = [43, 50, 55, 65, 75, 85].map((diag) => {
 const softwareApplicationSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  datePublished: '2026-01-15T00:00:00Z',
-  dateModified: '2026-11-10T00:00:00Z',
+  datePublished: '2026-11-10T00:00:00Z',
+  dateModified: '2026-12-28T00:00:00Z',
   author: {
     '@type': 'Organization',
-    name: 'Pythagoras Equation Solver Editorial Team',
+    name: 'Pythagoras Equation Solver',
     url: `${baseUrl}/about-us/`,
-  },
-  reviewedBy: {
-    '@type': 'Person',
-    name: 'Academic Mathematics Review Board',
   },
   name: 'TV Screen Size & Aspect Ratio Dimensions Calculator',
   applicationCategory: 'UtilitiesApplication',
@@ -255,5 +252,9 @@ const breadcrumbSchema = {
       </a>
     </aside>
   </div>
+  <RelatedReading locale={locale} links={[
+      { href: '/blog/real-world-applications-pythagoras/', label: '10 real-world applications of the Pythagorean theorem', desc: 'Why screen diagonals are a right-triangle problem.' },
+      { href: '/blog/pythagorean-theorem-formula/', label: 'Pythagorean theorem formula explained', desc: 'The formula behind width, height and diagonal conversions.' },
+    ]} />
 </BaseLayout>
 

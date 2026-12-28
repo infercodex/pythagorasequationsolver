@@ -21,3 +21,16 @@
 - Common Pythagorean Calculation Mistakes: [https://pythagorasequationsolver.com/guides/common-pythagorean-errors/](https://pythagorasequationsolver.com/guides/common-pythagorean-errors/)
 - Bhaskara Visual Proof Without Words: [https://pythagorasequationsolver.com/guides/visual-proofs/](https://pythagorasequationsolver.com/guides/visual-proofs/)
 - Euclid's Windmill Proof (Elements I.47): [https://pythagorasequationsolver.com/guides/euclids-proof/](https://pythagorasequationsolver.com/guides/euclids-proof/)
+
+## Hubs
+- All Tools & Solvers: [https://pythagorasequationsolver.com/tools/](https://pythagorasequationsolver.com/tools/)
+- All Guides: [https://pythagorasequationsolver.com/guides/](https://pythagorasequationsolver.com/guides/)
+- All Real-World Calculators: [https://pythagorasequationsolver.com/calculators/](https://pythagorasequationsolver.com/calculators/)
+
+## Articles (English)
+- Pythagorean Theorem Formula Explained: [https://pythagorasequationsolver.com/blog/pythagorean-theorem-formula/](https://pythagorasequationsolver.com/blog/pythagorean-theorem-formula/)
+- Pythagorean Theorem Word Problems: [https://pythagorasequationsolver.com/blog/pythagorean-theorem-word-problems/](https://pythagorasequationsolver.com/blog/pythagorean-theorem-word-problems/)
+- Distance Formula and the Pythagorean Theorem: [https://pythagorasequationsolver.com/blog/distance-formula-pythagorean-theorem/](https://pythagorasequationsolver.com/blog/distance-formula-pythagorean-theorem/)
+- History of the Pythagorean Theorem: [https://pythagorasequationsolver.com/blog/history-of-pythagorean-theorem/](https://pythagorasequationsolver.com/blog/history-of-pythagorean-theorem/)
+- Special Right Triangles 30-60-90 and 45-45-90: [https://pythagorasequationsolver.com/blog/special-right-triangles-30-60-90-45-45-90/](https://pythagorasequationsolver.com/blog/special-right-triangles-30-60-90-45-45-90/)
+- Pythagorean Triples Complete Guide: [https://pythagorasequationsolver.com/blog/pythagorean-triples-complete-guide/](https://pythagorasequationsolver.com/blog/pythagorean-triples-complete-guide/)

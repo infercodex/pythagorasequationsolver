@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import RelatedReading from './RelatedReading.astro';
 import AuthorBadge from './AuthorBadge.astro';
 import { VisualProofSlider } from './calculator/VisualProofSlider';
 import { getLocalizedPath, t, type SupportedLocale } from '../utils/i18n';
@@ -22,7 +23,7 @@ const pageUrl = `${baseUrl}${pagePath}`;
 const specialTrianglesHref = getLocalizedPath('/tools/special-right-triangles/', locale);
 const exactRadicalHref = getLocalizedPath('/tools/exact-radical-solver/', locale);
 
-const crumbs = [{ name: t(locale, 'nav.guides_menu') }, { name: t(locale, 'wave.visual.crumb') }];
+const crumbs = [{ name: t(locale, 'nav.guides_menu'), path: '/guides/', absolute: true }, { name: t(locale, 'wave.visual.crumb') }];
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -32,16 +33,12 @@ const articleSchema = {
     'Understand why a² + b² = c² intuitively using an interactive Bhaskara rearrangement slider that morphs four right triangles between the (a+b)² and c² square configurations.',
   url: pageUrl,
   mainEntityOfPage: pageUrl,
-  datePublished: '2026-01-15T00:00:00Z',
-  dateModified: '2026-11-10T00:00:00Z',
+  datePublished: '2026-11-10T00:00:00Z',
+  dateModified: '2026-12-28T00:00:00Z',
   author: {
     '@type': 'Organization',
-    name: 'Pythagoras Equation Solver Editorial Team',
+    name: 'Pythagoras Equation Solver',
     url: `${baseUrl}/about-us/`,
-  },
-  reviewedBy: {
-    '@type': 'Person',
-    name: 'Academic Mathematics Review Board',
   },
 };
 
@@ -234,5 +231,9 @@ const breadcrumbSchema = {
       </a>
     </aside>
   </article>
+  <RelatedReading locale={locale} links={[
+      { href: '/blog/proofs-of-pythagorean-theorem/', label: '4 beautiful proofs of the Pythagorean theorem', desc: 'Visual rearrangement, Garfield, Einstein and Euclid compared.' },
+      { href: '/blog/history-of-pythagorean-theorem/', label: 'History of the Pythagorean theorem', desc: 'From Babylonian tablets to Pythagoras and beyond.' },
+    ]} />
 </BaseLayout>
 

@@ -9,6 +9,55 @@ import { Sparkles, ArrowRight, ShieldCheck, CheckCircle2, BookOpen, Layers, Comp
 
 const locale = DEFAULT_LOCALE;
 
+const mathSolverSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['MathSolver', 'LearningResource'],
+  usageInfo: 'https://pythagorasequationsolver.com/privacy/',
+  inLanguage: 'en',
+  name: 'Pythagorean Theorem Calculator',
+  description:
+    'Solves any right triangle from two known sides using a² + b² = c², with exact radical and decimal results, angles, area and step-by-step working.',
+  url: 'https://pythagorasequationsolver.com/',
+  mathInput: [
+    'Leg a (positive side length)',
+    'Leg b (positive side length)',
+    'Hypotenuse c (positive side length, longer than either leg)',
+    'a² + b² = c²',
+  ],
+  potentialAction: {
+    '@type': 'SolveMathAction',
+    target: 'https://pythagorasequationsolver.com/?a={a}&b={b}',
+    'mathExpression-input': 'required name=a, required name=b',
+    eduQuestionType: ['Pythagorean Theorem', 'Hypotenuse', 'Missing Leg'],
+  },
+  step: [
+    {
+      '@type': 'HowToStep',
+      position: 1,
+      name: 'Formula',
+      text: 'Start from the Pythagorean theorem a² + b² = c², where c is the hypotenuse.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 2,
+      name: 'Substitution',
+      text: 'Substitute the two known side lengths into the formula.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 3,
+      name: 'Solve',
+      text: 'Isolate the unknown side: c = √(a² + b²) for the hypotenuse, or a = √(c² − b²) for a missing leg.',
+    },
+    {
+      '@type': 'HowToStep',
+      position: 4,
+      name: 'Exact and decimal result',
+      text: 'Simplify the square root to exact radical form and give the decimal approximation with angles, area and perimeter.',
+    },
+  ],
+};
+
 const faqItems = [
   {
     question: "What is the Pythagorean Theorem formula?",
@@ -39,6 +88,14 @@ const faqItems = [
     answer: "In three-dimensional space, the interior diagonal connecting opposite corners of a rectangular box or room is calculated by extending Pythagoras: <strong>D = √(x² + y² + z²)</strong> or <strong>D = √(Length² + Width² + Height²)</strong>. This is derived by applying the 2D theorem across the floor base, and then vertically to the ceiling corner."
   },
   {
+    question: "How does this hypotenuse calculator work?",
+    answer: "Enter the two legs <strong>a</strong> and <strong>b</strong> and the calculator applies <code>c = √(a² + b²)</code>, showing the hypotenuse as an exact simplified radical and a decimal, with every step of the working. You can also enter the hypotenuse plus one leg to solve for the missing leg instead, and optionally add an acute angle or the triangle area as an extra constraint."
+  },
+  {
+    question: "Is this also a right triangle calculator for angles and area?",
+    answer: "Yes. From any two known sides the solver derives the third side, both acute angles, area, perimeter, altitude to the hypotenuse and inradius, and draws the triangle to scale. Separate tabs cover Pythagorean triples, 3D space diagonals, coordinate distance and the converse test for right, acute or obtuse triangles."
+  },
+  {
     question: "Does the Pythagorean Theorem work on all triangles?",
     answer: "No. The standard Pythagorean theorem only holds for <strong>right-angled triangles (containing one 90° angle)</strong>. For non-right triangles (oblique triangles), you must use the generalized version known as the <strong>Law of Cosines</strong>: <code>c² = a² + b² - 2ab·cos(C)</code>."
   }
@@ -46,11 +103,14 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="Pythagoras Equation Solver | Fast Triangle Calculator"
-  description="Solve right triangle sides, angles, area, and exact radicals with our fast Pythagoras equation solver. Free interactive steps and 3D space diagonals."
+  title="Pythagorean Theorem Calculator & Solver | Find Any Side"
+  description="Free Pythagorean theorem calculator: find the hypotenuse or a missing leg with exact radicals, angles, area and step-by-step working. No sign-up."
   locale={locale}
   faqItems={faqItems}
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(mathSolverSchema)} />
+  </Fragment>
   <!-- Hero Section -->
   <section class="relative pt-12 pb-10 sm:pt-16 sm:pb-14 px-4 sm:px-6 lg:px-8 text-center max-w-5xl mx-auto">
     <!-- Minimalist Badge -->
@@ -63,12 +123,12 @@ const faqItems = [
 
     <!-- Main Headline with Hero Gradient Effect -->
     <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.25] pb-1 mb-6 font-display hero-gradient-text">
-      Pythagoras Equation Solver
+      Pythagorean Theorem Calculator
     </h1>
 
     <!-- Subtitle -->
     <p class="text-base sm:text-lg lg:text-xl text-zinc-600 dark:text-zinc-300 max-w-3xl mx-auto leading-relaxed mb-8 font-normal">
-      Apply the Pythagorean theorem formula to calculate a right triangle hypotenuse, solve missing side lengths, extract exact radicals, and visualize geometric proofs with real-time step-by-step derivations.
+      The Pythagoras Equation Solver: apply the Pythagorean theorem formula to calculate a right triangle hypotenuse, solve missing side lengths, extract exact radicals, and visualize geometric proofs with real-time step-by-step derivations.
     </p>
 
     <!-- Key feature highlights with interactive pill badges -->
@@ -99,6 +159,24 @@ const faqItems = [
   <!-- Interactive Master Calculator Section -->
   <section id="calculator" class="px-4 sm:px-6 lg:px-8 pb-20">
     <MasterPythagorasSolver client:load locale={locale} />
+  </section>
+
+  <!-- Hub navigation: tools, guides, real-world calculators -->
+  <section class="px-4 sm:px-6 lg:px-8 pb-16" aria-label="Explore tools, guides and calculators">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+      <a href="/tools/" class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-indigo-400 dark:hover:border-indigo-600 transition-colors group">
+        <h2 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400"><strong>All Pythagorean theorem tools</strong></h2>
+        <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed mt-2">Exact radical solver, triples validator, special right triangles, coordinate distance and 3D space diagonal — every solver in one place.</p>
+      </a>
+      <a href="/guides/" class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-emerald-400 dark:hover:border-emerald-600 transition-colors group">
+        <h2 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400"><strong>All Pythagorean theorem guides</strong></h2>
+        <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed mt-2">Find a missing leg, avoid common errors, and understand visual and Euclidean proofs step by step.</p>
+      </a>
+      <a href="/calculators/" class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-amber-400 dark:hover:border-amber-600 transition-colors group">
+        <h2 class="text-base font-bold text-zinc-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400"><strong>All real-world calculators</strong></h2>
+        <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed mt-2">3-4-5 carpentry squaring, TV screen dimensions and ladder safety angle for practical jobs.</p>
+      </a>
+    </div>
   </section>
 
   <!-- Comprehensive Mathematical Knowledge Guide (SEO Authority Content) -->
@@ -257,7 +335,29 @@ const faqItems = [
         </div>
       </div>
 
-      <!-- Section 5: Featured Educational Articles -->
+      <!-- Section 5: Hypotenuse / right-triangle intent -->
+      <div class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-zinc-100">
+          <strong>Hypotenuse Calculator and Right Triangle Calculator in One</strong>
+        </h2>
+        <div class="prose prose-zinc dark:prose-invert max-w-none text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-300 space-y-4">
+          <p>
+            As a <strong>hypotenuse calculator</strong>, the solver above takes the two legs and returns
+            <code>c = √(a² + b²)</code> in exact radical and decimal form — for example, legs 5 and 12 give
+            √(25 + 144) = √169 = 13. As a <strong>right triangle calculator</strong>, it works in reverse too:
+            enter the hypotenuse and one leg to recover the missing leg with <code>a = √(c² − b²)</code>, then
+            reads off both acute angles, area, perimeter and altitude from the completed triangle.
+          </p>
+          <p>
+            Need a specialist instead? The <a href="/tools/exact-radical-solver/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">exact radical hypotenuse solver</a> shows
+            prime-factorization steps, the <a href="/tools/special-right-triangles/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">special right triangles calculator</a> handles
+            30-60-90 and 45-45-90 shortcuts, and the <a href="/guides/find-missing-leg/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">missing-leg guide</a> explains
+            when to subtract squares instead of adding them.
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 6: Featured Educational Articles -->
       <div class="space-y-6 pt-6">
         <div class="flex items-center justify-between">
           <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">
@@ -298,6 +398,30 @@ const faqItems = [
             <p class="text-xs text-zinc-500 mt-2 line-clamp-2">
               Master primitive integer right triangles (3-4-5, 5-12-13) and Euclid's generative formula a = m² - n², b = 2mn, c = m² + n².
             </p>
+          </a>
+
+          <a href="/blog/pythagorean-theorem-formula/" class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover:border-indigo-400 dark:hover:border-indigo-600 transition-all shadow-sm group">
+            <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider block mb-1">Geometry Rules</span>
+            <h4 class="text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Pythagorean Theorem Formula: a² + b² = c² Explained with Examples</h4>
+            <p class="text-xs text-zinc-500 mt-2 line-clamp-2">Find the hypotenuse or a missing leg step by step, with worked examples and common mistakes.</p>
+          </a>
+
+          <a href="/blog/pythagorean-theorem-word-problems/" class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover:border-amber-400 dark:hover:border-amber-600 transition-all shadow-sm group">
+            <span class="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider block mb-1">Practice Problems</span>
+            <h4 class="text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">Pythagorean Theorem Word Problems: 8 Practice Problems with Solutions</h4>
+            <p class="text-xs text-zinc-500 mt-2 line-clamp-2">Ladders, ramps and diagonals — set up and solve real word problems with full working.</p>
+          </a>
+
+          <a href="/blog/distance-formula-pythagorean-theorem/" class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover:border-teal-400 dark:hover:border-teal-600 transition-all shadow-sm group">
+            <span class="text-[11px] font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider block mb-1">Coordinate Geometry</span>
+            <h4 class="text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">Distance Formula: The Pythagorean Theorem on a Coordinate Grid</h4>
+            <p class="text-xs text-zinc-500 mt-2 line-clamp-2">Why the distance between two points is just Pythagoras with Δx and Δy as the legs.</p>
+          </a>
+
+          <a href="/blog/history-of-pythagorean-theorem/" class="p-5 rounded-2xl bg-white dark:bg-zinc-850 border border-zinc-200 dark:border-zinc-700 hover:border-violet-400 dark:hover:border-violet-600 transition-all shadow-sm group">
+            <span class="text-[11px] font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wider block mb-1">History</span>
+            <h4 class="text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">History of the Pythagorean Theorem: From Babylon to Pythagoras</h4>
+            <p class="text-xs text-zinc-500 mt-2 line-clamp-2">Babylonian tablets, Chinese gougu, Euclid and how the theorem got its name.</p>
           </a>
         </div>
       </div>

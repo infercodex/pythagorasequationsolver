@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
+import RelatedReading from './RelatedReading.astro';
 import AuthorBadge from './AuthorBadge.astro';
 import { CoordinateDistanceTool } from './calculator/CoordinateDistanceTool';
 import { getLocalizedPath, t, type SupportedLocale } from '../utils/i18n';
@@ -23,23 +24,19 @@ const exactRadicalHref = getLocalizedPath('/tools/exact-radical-solver/', locale
 const space3dHref = getLocalizedPath('/tools/3d-pythagoras-solver/', locale);
 
 const crumbs = [
-  { name: t(locale, 'nav.tools_menu') },
+  { name: t(locale, 'nav.tools_menu'), path: '/tools/', absolute: true },
   { name: t(locale, 'wave.coord.crumb') },
 ];
 
 const softwareApplicationSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  datePublished: '2026-01-15T00:00:00Z',
-  dateModified: '2026-11-10T00:00:00Z',
+  datePublished: '2026-11-10T00:00:00Z',
+  dateModified: '2026-12-28T00:00:00Z',
   author: {
     '@type': 'Organization',
-    name: 'Pythagoras Equation Solver Editorial Team',
+    name: 'Pythagoras Equation Solver',
     url: `${baseUrl}/about-us/`,
-  },
-  reviewedBy: {
-    '@type': 'Person',
-    name: 'Academic Mathematics Review Board',
   },
   name: 'Coordinate Distance & Midpoint Solver',
   applicationCategory: 'EducationalApplication',
@@ -88,7 +85,7 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 2,
       name: 'Tools',
-      item: `${baseUrl}/#calculator`,
+      item: `${baseUrl}/tools/`,
     },
     {
       '@type': 'ListItem',
@@ -210,5 +207,9 @@ const breadcrumbSchema = {
       </a>
     </aside>
   </div>
+  <RelatedReading locale={locale} links={[
+      { href: '/blog/distance-formula-pythagorean-theorem/', label: 'Distance formula and the Pythagorean theorem', desc: 'How the coordinate distance formula is Pythagoras in disguise.' },
+      { href: '/blog/3d-pythagorean-theorem-explained/', label: 'The 3D Pythagorean theorem explained', desc: 'Extend distance into three dimensions with space diagonals.' },
+    ]} />
 </BaseLayout>
 

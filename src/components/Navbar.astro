@@ -126,7 +126,7 @@ const calculatorsItems = [
 ];
 
 const directLinks = [
-  { label: t(locale, 'nav.blog'), href: getLocalizedPath('/blog/', locale), icon: '✦' },
+  { label: t(locale, 'nav.blog'), href: '/blog/', icon: '✦' },
   { label: t(locale, 'nav.about'), href: getLocalizedPath('/about-us/', locale), icon: 'ℹ' },
   { label: t(locale, 'nav.contact'), href: getLocalizedPath('/contact-us/', locale), icon: '✉' },
 ];
@@ -184,6 +184,14 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
           <div class="px-3 pt-1 pb-2 border-b border-zinc-100 dark:border-zinc-800 mb-1">
             <p class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Tools & Solvers</p>
           </div>
+          <a href="/tools/" role="menuitem" class="flex items-center gap-3 px-3 py-2.5 mx-1 mb-1 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100/80 dark:hover:bg-indigo-950/70 transition-all duration-150">
+            <span class="flex-1 min-w-0">
+              <span class="block text-xs font-bold leading-tight">All Pythagorean Theorem Tools{locale !== 'en' ? ' (English)' : ''}</span>
+              <span class="block text-[10px] text-indigo-500/80 dark:text-indigo-400/80 mt-0.5">Browse every solver in one place</span>
+            </span>
+            <span aria-hidden="true" class="text-xs font-black">→</span>
+          </a>
+
           {toolsItems.map((item) => {
             const active = currentPath === item.href;
             return (
@@ -243,6 +251,14 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
           <div class="px-3 pt-1 pb-2 border-b border-zinc-100 dark:border-zinc-800 mb-1">
             <p class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Real-World Calculators</p>
           </div>
+          <a href="/calculators/" role="menuitem" class="flex items-center gap-3 px-3 py-2.5 mx-1 mb-1 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100/80 dark:hover:bg-indigo-950/70 transition-all duration-150">
+            <span class="flex-1 min-w-0">
+              <span class="block text-xs font-bold leading-tight">All Real-World Calculators{locale !== 'en' ? ' (English)' : ''}</span>
+              <span class="block text-[10px] text-indigo-500/80 dark:text-indigo-400/80 mt-0.5">Carpentry, TV size and ladder safety</span>
+            </span>
+            <span aria-hidden="true" class="text-xs font-black">→</span>
+          </a>
+
           {calculatorsItems.map((item) => {
             const active = currentPath === item.href;
             return (
@@ -299,6 +315,14 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
           <div class="px-3 pt-1 pb-2 border-b border-zinc-100 dark:border-zinc-800 mb-1">
             <p class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Learning Guides</p>
           </div>
+          <a href="/guides/" role="menuitem" class="flex items-center gap-3 px-3 py-2.5 mx-1 mb-1 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100/80 dark:hover:bg-indigo-950/70 transition-all duration-150">
+            <span class="flex-1 min-w-0">
+              <span class="block text-xs font-bold leading-tight">All Pythagorean Theorem Guides{locale !== 'en' ? ' (English)' : ''}</span>
+              <span class="block text-[10px] text-indigo-500/80 dark:text-indigo-400/80 mt-0.5">Missing leg, errors and proofs</span>
+            </span>
+            <span aria-hidden="true" class="text-xs font-black">→</span>
+          </a>
+
           {guidesItems.map((item) => {
             const active = currentPath === item.href;
             return (
@@ -384,7 +408,7 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
     <div class="px-3 pt-3 pb-2">
       <div class="flex items-center gap-2 px-1 mb-2">
         <span class="text-indigo-500 font-black text-sm">∑</span>
-        <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">{t(locale, 'nav.tools_menu')}</span>
+        <a href="/tools/" class="text-[10px] font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 hover:underline">{t(locale, 'nav.tools_menu')}{locale !== 'en' ? ' (English)' : ''} →</a>
       </div>
       <div class="grid grid-cols-2 gap-1.5">
         {toolsItems.map((item) => (
@@ -403,7 +427,7 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
     <div class="px-3 pt-1 pb-2 border-t border-zinc-100 dark:border-zinc-800">
       <div class="flex items-center gap-2 px-1 mb-2 mt-2">
         <span class="text-amber-500 font-black text-sm">⊾</span>
-        <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">{t(locale, 'nav.calculators_menu')}</span>
+        <a href="/calculators/" class="text-[10px] font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400 hover:underline">{t(locale, 'nav.calculators_menu')}{locale !== 'en' ? ' (English)' : ''} →</a>
       </div>
       <div class="grid grid-cols-2 gap-1.5">
         {calculatorsItems.map((item) => (
@@ -422,7 +446,7 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
     <div class="px-3 pt-1 pb-2 border-t border-zinc-100 dark:border-zinc-800">
       <div class="flex items-center gap-2 px-1 mb-2 mt-2">
         <span class="text-emerald-500 font-black text-sm">◈</span>
-        <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">{t(locale, 'nav.guides_menu')}</span>
+        <a href="/guides/" class="text-[10px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 hover:underline">{t(locale, 'nav.guides_menu')}{locale !== 'en' ? ' (English)' : ''} →</a>
       </div>
       <div class="grid grid-cols-2 gap-1.5">
         {guidesItems.map((item) => (
@@ -472,7 +496,7 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
     </a>
     <!-- Tools -->
     <a
-      href={getLocalizedPath('/tools/exact-radical-solver/', locale)}
+      href="/tools/"
       class={`flex flex-col items-center justify-center flex-1 gap-0.5 rounded-xl mx-0.5 my-1.5 text-[10px] font-bold transition-colors min-h-0 ${
         isToolsActive && currentPath !== getLocalizedPath('/', locale)
           ? 'bg-indigo-600 text-white shadow-md'
@@ -485,7 +509,7 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
     </a>
     <!-- Guides -->
     <a
-      href={getLocalizedPath('/guides/find-missing-leg/', locale)}
+      href="/guides/"
       class={`flex flex-col items-center justify-center flex-1 gap-0.5 rounded-xl mx-0.5 my-1.5 text-[10px] font-bold transition-colors min-h-0 ${
         isGuidesActive
           ? 'bg-emerald-600 text-white shadow-md'
@@ -496,18 +520,18 @@ const isGuidesActive = guidesItems.some((item) => currentPath === item.href);
       <span class="text-base leading-none">◈</span>
       <span>Guides</span>
     </a>
-    <!-- Blog -->
+    <!-- Calculators -->
     <a
-      href={getLocalizedPath('/blog/', locale)}
+      href="/calculators/"
       class={`flex flex-col items-center justify-center flex-1 gap-0.5 rounded-xl mx-0.5 my-1.5 text-[10px] font-bold transition-colors min-h-0 ${
-        currentPath === getLocalizedPath('/blog/', locale)
-          ? 'bg-violet-600 text-white shadow-md'
+        isCalculatorsActive
+          ? 'bg-amber-600 text-white shadow-md'
           : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-800 dark:hover:text-zinc-200'
       }`}
-      aria-label="Blog"
+      aria-label="Calculators"
     >
-      <span class="text-base leading-none">✦</span>
-      <span>Blog</span>
+      <span class="text-base leading-none">⊾</span>
+      <span>Calculators</span>
     </a>
     <!-- Menu -->
     <button

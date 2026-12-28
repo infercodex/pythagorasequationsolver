@@ -4,46 +4,28 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 
 const crumbs = [{ name: 'Pythagorean Theorem Tools & Solvers' }];
 const items = [
-  {
-    "name": "Master Pythagoras Solver",
-    "href": "/",
-    "text": "Solve any right triangle from two known sides with step-by-step working."
-  },
-  {
-    "name": "Exact Radical Solver",
-    "href": "/tools/exact-radical-solver/",
-    "text": "Hypotenuse in exact simplified radical form k\u221am plus decimal."
-  },
-  {
-    "name": "Pythagorean Triples Validator",
-    "href": "/tools/pythagorean-triples/",
-    "text": "Test integer triples and generate them with Euclid's formula."
-  },
-  {
-    "name": "Special Right Triangles Calculator",
-    "href": "/tools/special-right-triangles/",
-    "text": "45-45-90 and 30-60-90 triangles solved from any one side."
-  },
-  {
-    "name": "Coordinate Distance Solver",
-    "href": "/tools/coordinate-distance-solver/",
-    "text": "Distance between two points using the Pythagorean distance formula."
-  },
-  {
-    "name": "3D Space Diagonal Solver",
-    "href": "/tools/3d-pythagoras-solver/",
-    "text": "Space diagonal of a box: \u221a(x\u00b2 + y\u00b2 + z\u00b2)."
-  }
+  { name: "Master Pythagoras Solver", href: "/", text: "Solve any right triangle from two known sides with step-by-step working." },
+  { name: "Exact Radical Solver", href: "/tools/exact-radical-solver/", text: "Hypotenuse in exact simplified radical form k√m plus decimal." },
+  { name: "Pythagorean Triples Validator", href: "/tools/pythagorean-triples/", text: "Test integer triples and generate them with Euclid's formula." },
+  { name: "Special Right Triangles Calculator", href: "/tools/special-right-triangles/", text: "45-45-90 and 30-60-90 triangles solved from any one side." },
+  { name: "Coordinate Distance Solver", href: "/tools/coordinate-distance-solver/", text: "Distance between two points using the Pythagorean distance formula." },
+  { name: "3D Space Diagonal Solver", href: "/tools/3d-pythagoras-solver/", text: "Space diagonal of a box: √(x² + y² + z²)." }
+];
+const faqItems = [
+  { question: "What is the Pythagorean theorem formula?", answer: "For a right triangle with legs a and b and hypotenuse c (the side opposite the 90° angle): a² + b² = c². The hypotenuse is c = √(a² + b²); a missing leg is a = √(c² − b²)." },
+  { question: "Which tool finds a missing leg?", answer: "The homepage calculator and the missing-leg guide. Enter the hypotenuse and the known leg; the solver subtracts squares instead of adding them and takes the square root." },
+  { question: "Are these calculators free?", answer: "Yes. Every tool on this page is free, runs in your browser, and needs no account or sign-up." },
+  { question: "Can I get exact answers instead of decimals?", answer: "Yes. The exact radical solver returns simplified forms like 5√2 alongside the decimal, with prime-factorization steps." }
 ];
 ---
 
-<BaseLayout title="Pythagorean Theorem Tools & Solvers | Pythagoras Solver" description="Free interactive Pythagorean theorem tools: exact radical solver, triples validator, special right triangles, coordinate distance, and 3D space diagonal.">
+<BaseLayout title="Pythagorean Theorem Tools & Solvers | Pythagoras Solver" description="Free interactive Pythagorean theorem tools: exact radical solver, triples validator, special right triangles, coordinate distance, and 3D space diagonal." faqItems={faqItems}>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <Breadcrumbs crumbs={crumbs} />
-    <div class="space-y-10 mt-6">
+    <div class="space-y-12 mt-6">
       <div class="space-y-4 max-w-3xl">
         <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">Pythagorean Theorem Tools & Solvers</h1>
-        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">Free interactive Pythagorean theorem tools: exact radical solver, triples validator, special right triangles, coordinate distance, and 3D space diagonal.</p>
+        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">Free interactive Pythagorean theorem tools: exact radical solver, triples validator, special right triangles, coordinate distance, and 3D space diagonal. Every tool shows its working, runs in your browser, and needs no sign-up.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {items.map((item) => (
@@ -54,6 +36,51 @@ const items = [
             <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mt-2">{item.text}</p>
           </article>
         ))}
+      </div>
+      <div class="space-y-4 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>Which solver should you use?</strong></h2>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">Start with the <a href="/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Pythagorean theorem calculator</a> on the homepage when you know any two sides of a right triangle: it finds the third side, both acute angles, area, perimeter and altitude, and draws the triangle to scale. Reach for a specialist tool when your problem has a particular shape — exact radical answers for homework that bans decimals, integer triples for number-theory questions, fixed angle ratios for 30-60-90 and 45-45-90 triangles, coordinates for grid distance, or three dimensions for the diagonal of a room or box.</p>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">All of these tools are the same theorem wearing different clothes. The <a href="/blog/pythagorean-theorem-formula/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Pythagorean theorem formula guide</a> explains the shared core: in a right triangle with legs a and b and hypotenuse c, a² + b² = c². Solve for the hypotenuse with c = √(a² + b²), or rearrange to a = √(c² − b²) when a leg is missing.</p>
+      </div>
+      <div class="space-y-4 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>Exact radicals vs decimals</strong></h2>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">A decimal like 7.0711 is an approximation; the exact answer √50 = 5√2 is precise and is what most algebra courses expect. The <a href="/tools/exact-radical-solver/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">exact radical solver</a> factors the radicand into primes, extracts the largest perfect square, and shows each step, so you can copy the method into your own working. When the sides form a <a href="/blog/pythagorean-triples-complete-guide/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Pythagorean triple</a> such as 3-4-5 or 5-12-13, the radical collapses to a whole number — the triples validator checks that instantly and generates new triples with Euclid's formula.</p>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">Special right triangles are the other place exact forms matter: a 45-45-90 triangle has sides in the ratio 1 : 1 : √2, and a 30-60-90 triangle follows 1 : √3 : 2. The <a href="/blog/special-right-triangles-30-60-90-45-45-90/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">special right triangles guide</a> derives both ratios so the calculator's answers never feel like magic.</p>
+      </div>
+      <div class="space-y-4 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>Choosing by what you know</strong></h2>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">Two sides known is the classic case, but problems arrive in other shapes. One side plus an acute angle needs trigonometry layered on Pythagoras; one side plus the area uses A = ½ab to recover the other leg first. The homepage solver accepts optional angle and area constraints alongside sides, so mixed problems still solve in one pass. Coordinates change the inputs, not the theorem: the horizontal and vertical differences between two points are simply the legs of a right triangle, which is why the distance formula is Pythagoras with Δx and Δy substituted in.</p>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">Three dimensions work the same way twice. The floor diagonal of a box comes from its length and width; that diagonal and the height then form a second right triangle whose hypotenuse is the space diagonal, √(x² + y² + z²). Keeping the stages separate — as the 3D solver does — makes errors easy to spot, because each stage must produce a value longer than either input and shorter than their sum.</p>
+      </div>
+      <div class="space-y-4 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>Keep exploring</strong></h2>
+        <ul class="space-y-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed list-disc pl-5">
+          <li><a href="/guides/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">All Pythagorean theorem guides</a> — missing leg, common errors and proofs explained</li>
+          <li><a href="/calculators/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">All real-world calculators</a> — carpentry squaring, TV dimensions and ladder safety</li>
+          <li><a href="/blog/pythagorean-theorem-word-problems/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Pythagorean theorem word problems</a> — eight practice problems with full solutions</li>
+          <li><a href="/blog/history-of-pythagorean-theorem/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">History of the Pythagorean theorem</a> — from Babylonian tablets to Euclid</li>
+        </ul>
+      </div>
+      <div class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>Frequently asked questions</strong></h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 p-5">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white"><strong>What is the Pythagorean theorem formula?</strong></h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">For a right triangle with legs a and b and hypotenuse c (the side opposite the 90° angle): a² + b² = c². The hypotenuse is c = √(a² + b²); a missing leg is a = √(c² − b²).</p>
+        </div>
+        <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 p-5">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white"><strong>Which tool finds a missing leg?</strong></h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">The homepage calculator and the missing-leg guide. Enter the hypotenuse and the known leg; the solver subtracts squares instead of adding them and takes the square root.</p>
+        </div>
+        <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 p-5">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white"><strong>Are these calculators free?</strong></h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">Yes. Every tool on this page is free, runs in your browser, and needs no account or sign-up.</p>
+        </div>
+        <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 p-5">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white"><strong>Can I get exact answers instead of decimals?</strong></h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">Yes. The exact radical solver returns simplified forms like 5√2 alongside the decimal, with prime-factorization steps.</p>
+        </div>
+        </div>
       </div>
     </div>
   </div>

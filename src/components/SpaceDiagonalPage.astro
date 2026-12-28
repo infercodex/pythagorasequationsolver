@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "./Breadcrumbs.astro";
+import RelatedReading from './RelatedReading.astro';
 import AuthorBadge from "./AuthorBadge.astro";
 import { SpaceDiagonalTool } from "./calculator/SpaceDiagonalTool";
 import { getLocalizedPath, t, type SupportedLocale } from "../utils/i18n";
@@ -26,23 +27,19 @@ const coordHref = getLocalizedPath(
 );
 
 const crumbs = [
-  { name: t(locale, "nav.tools_menu") },
+  { name: t(locale, 'nav.tools_menu'), path: '/tools/', absolute: true },
   { name: t(locale, "wave.space3d.crumb") },
 ];
 
 const softwareApplicationSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  datePublished: "2026-01-15T00:00:00Z",
-  dateModified: "2026-11-10T00:00:00Z",
+  datePublished: "2026-11-10T00:00:00Z",
+  dateModified: "2026-12-28T00:00:00Z",
   author: {
     "@type": "Organization",
-    name: "Pythagoras Equation Solver Editorial Team",
+    name: "Pythagoras Equation Solver",
     url: `${baseUrl}/about-us/`,
-  },
-  reviewedBy: {
-    "@type": "Person",
-    name: "Academic Mathematics Review Board",
   },
   name: "3D Space Diagonal Solver",
   applicationCategory: "EducationalApplication",
@@ -92,7 +89,7 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 2,
       name: "Tools",
-      item: `${baseUrl}/#calculator`,
+      item: `${baseUrl}/tools/`,
     },
     {
       "@type": "ListItem",
@@ -263,4 +260,8 @@ const breadcrumbSchema = {
       </a>
     </aside>
   </div>
+  <RelatedReading locale={locale} links={[
+      { href: '/blog/3d-pythagorean-theorem-explained/', label: 'The 3D Pythagorean theorem explained', desc: 'Space diagonals and distance in three dimensions, step by step.' },
+      { href: '/blog/real-world-applications-pythagoras/', label: '10 real-world applications of the Pythagorean theorem', desc: 'Where the theorem earns its keep outside the classroom.' },
+    ]} />
 </BaseLayout>

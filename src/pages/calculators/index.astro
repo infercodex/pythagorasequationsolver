@@ -4,36 +4,26 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 
 const crumbs = [{ name: 'Pythagorean Calculators for Real Life' }];
 const items = [
-  {
-    "name": "3-4-5 Rule Carpentry Calculator",
-    "href": "/calculators/3-4-5-rule-carpentry/",
-    "text": "Square foundations, walls, and decks with the 3-4-5 rule."
-  },
-  {
-    "name": "TV Screen Dimensions Calculator",
-    "href": "/calculators/tv-screen-dimensions/",
-    "text": "Convert diagonal size and aspect ratio to width and height."
-  },
-  {
-    "name": "Ladder Safety Angle Calculator",
-    "href": "/calculators/ladder-safety-angle/",
-    "text": "Safe ladder placement angle and reach from base distance."
-  },
-  {
-    "name": "Master Pythagoras Solver",
-    "href": "/",
-    "text": "General right-triangle solver with full derivations."
-  }
+  { name: "3-4-5 Rule Carpentry Calculator", href: "/calculators/3-4-5-rule-carpentry/", text: "Square foundations, walls, and decks with the 3-4-5 rule." },
+  { name: "TV Screen Dimensions Calculator", href: "/calculators/tv-screen-dimensions/", text: "Convert diagonal size and aspect ratio to width and height." },
+  { name: "Ladder Safety Angle Calculator", href: "/calculators/ladder-safety-angle/", text: "Safe ladder placement angle and reach from base distance." },
+  { name: "Master Pythagoras Solver", href: "/", text: "General right-triangle solver with full derivations." }
+];
+const faqItems = [
+  { question: "How does the 3-4-5 rule square a corner?", answer: "Mark 3 units on one side and 4 on the adjacent side from the corner. If the diagonal between the marks is exactly 5 units, the corner is a true 90° right angle, since 3² + 4² = 5²." },
+  { question: "How do I get TV width and height from the diagonal?", answer: "For a 16:9 screen, width = diagonal × 16/√(16² + 9²) and height = diagonal × 9/√(16² + 9²). The TV calculator does this for any size and aspect ratio." },
+  { question: "What is the safe ladder angle?", answer: "About 75.5° from the ground, from the 4:1 rule: place the base one unit away from the wall for every four units of height to the support point." },
+  { question: "Are these calculators free?", answer: "Yes, all of them — no sign-up, and they run entirely in your browser." }
 ];
 ---
 
-<BaseLayout title="Pythagorean Calculators for Real Life | Pythagoras Solver" description="Practical Pythagorean calculators: 3-4-5 carpentry squaring, TV screen dimensions, and ladder safety angle.">
+<BaseLayout title="Pythagorean Calculators for Real Life | Pythagoras Solver" description="Practical Pythagorean calculators: 3-4-5 carpentry squaring, TV screen dimensions, and ladder safety angle." faqItems={faqItems}>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <Breadcrumbs crumbs={crumbs} />
-    <div class="space-y-10 mt-6">
+    <div class="space-y-12 mt-6">
       <div class="space-y-4 max-w-3xl">
         <h1 class="text-3xl sm:text-5xl font-black text-zinc-900 dark:text-white tracking-tight">Pythagorean Calculators for Real Life</h1>
-        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">Practical Pythagorean calculators: 3-4-5 carpentry squaring, TV screen dimensions, and ladder safety angle.</p>
+        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed">Practical Pythagorean calculators: 3-4-5 carpentry squaring, TV screen dimensions, and ladder safety angle. The same a² + b² = c², pointed at jobs around the house and site.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {items.map((item) => (
@@ -44,6 +34,54 @@ const items = [
             <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mt-2">{item.text}</p>
           </article>
         ))}
+      </div>
+      <div class="space-y-4 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>Pythagoras on the job</strong></h2>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">Builders have squared corners with the 3-4-5 rule for centuries: mark 3 units along one edge and 4 along the other, and the diagonal must measure exactly 5 for a true right angle — because 3² + 4² = 5². The <a href="/calculators/3-4-5-rule-carpentry/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">carpentry calculator</a> scales that triple to your foundation, wall or deck and tells you how far out of square a measured diagonal is. It is the <a href="/blog/pythagorean-triples-complete-guide/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Pythagorean triples</a> idea with a tape measure.</p>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">Screens are sold by diagonal, but furniture cares about width and height. With a 16:9 aspect ratio the diagonal is the hypotenuse of a triangle whose legs are in proportion, so width and height fall out of the theorem directly — the <a href="/calculators/tv-screen-dimensions/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">TV dimensions calculator</a> does that conversion for any diagonal and ratio. Ladders are the safety-critical case: the 4:1 rule (base one unit out for every four units up) fixes the angle at about 75.5°, and the <a href="/calculators/ladder-safety-angle/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">ladder safety calculator</a> turns wall height into base distance and required ladder length.</p>
+      </div>
+      <div class="space-y-4 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>When the general solver is better</strong></h2>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">If your problem does not match a trade template — a ramp, a kite string, a diagonal brace — the <a href="/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Pythagorean theorem calculator</a> on the homepage handles any two known sides and shows the working. The blog's <a href="/blog/real-world-applications-pythagoras/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">10 real-world applications</a> and <a href="/blog/pythagorean-theorem-word-problems/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">word problems with solutions</a> show how to spot the right triangle hiding in a practical question before you calculate anything.</p>
+      </div>
+      <div class="space-y-4 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>Accuracy notes for practical work</strong></h2>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">Real measurements carry error, so treat calculator output as a target, not a guarantee. For squaring, measure both diagonals of a rectangle: equal diagonals mean square corners, and the 3-4-5 check tells you which way to nudge. For screens, remember the advertised diagonal excludes the bezel, so add the frame before fitting a cabinet. For ladders, the 4:1 angle assumes firm, level footing and a support point at the stated height; extension above the roof edge is for handhold, not for standing.</p>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">Units cancel out of the theorem — metres, feet and inches all satisfy a² + b² = c² as long as every side uses the same unit. Mixing units is the practical version of the classroom errors in the common-errors guide: convert first, calculate second, and sanity-check that the hypotenuse is the longest side in the answer.</p>
+      </div>
+      <div class="space-y-4 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>Why diagonals run the real world</strong></h2>
+        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">Any rectangle hides two right triangles, which is why its diagonal is the most useful single measurement on a job: it checks squareness, sizes bracing, and sets out foundations. Surveyors chain triangles across fields, navigators resolve courses into north and east legs, and screen makers quote the one number that fixes width and height together. Once you start seeing the hidden right triangle — in a ladder, a ramp, a roof pitch or a phone screen — a² + b² = c² stops being a classroom formula and becomes the default way to turn two easy measurements into the one you actually need.</p>
+      </div>
+      <div class="space-y-4 max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>Keep exploring</strong></h2>
+        <ul class="space-y-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed list-disc pl-5">
+          <li><a href="/tools/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">All Pythagorean theorem tools</a> — exact radical, triples, special triangles, distance and 3D solvers</li>
+          <li><a href="/guides/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">All Pythagorean theorem guides</a> — missing leg, common errors and proofs explained</li>
+          <li><a href="/blog/real-world-applications-pythagoras/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">10 real-world applications</a> — construction, navigation, design and more</li>
+          <li><a href="/blog/pythagorean-theorem-word-problems/" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Word problems with solutions</a> — practice the setup before the calculation</li>
+        </ul>
+      </div>
+      <div class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white"><strong>Frequently asked questions</strong></h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 p-5">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white"><strong>How does the 3-4-5 rule square a corner?</strong></h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">Mark 3 units on one side and 4 on the adjacent side from the corner. If the diagonal between the marks is exactly 5 units, the corner is a true 90° right angle, since 3² + 4² = 5².</p>
+        </div>
+        <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 p-5">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white"><strong>How do I get TV width and height from the diagonal?</strong></h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">For a 16:9 screen, width = diagonal × 16/√(16² + 9²) and height = diagonal × 9/√(16² + 9²). The TV calculator does this for any size and aspect ratio.</p>
+        </div>
+        <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 p-5">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white"><strong>What is the safe ladder angle?</strong></h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">About 75.5° from the ground, from the 4:1 rule: place the base one unit away from the wall for every four units of height to the support point.</p>
+        </div>
+        <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 p-5">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-white"><strong>Are these calculators free?</strong></h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mt-2">Yes, all of them — no sign-up, and they run entirely in your browser.</p>
+        </div>
+        </div>
       </div>
     </div>
   </div>

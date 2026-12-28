@@ -61,7 +61,16 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
           {SUPPORTED_LOCALES.map((loc) => {
             const meta = LOCALES_META[loc];
             const isSelected = loc === currentLocale;
-            const targetUrl = getLocalizedPath(activePath || currentPath, loc);
+            // Blog posts, hubs and legal pages exist only in English; switching
+            // language from them goes to that locale's home instead of a
+            // redirected / 404 / noindex locale copy.
+            const englishPath = getLocalizedPath(activePath || currentPath, 'en');
+            const englishOnly =
+              englishPath.startsWith('/blog/') ||
+              ['/tools/', '/guides/', '/calculators/', '/about-us/', '/contact-us/', '/privacy/', '/terms/', '/sitemap/'].includes(englishPath);
+            const targetUrl = englishOnly && loc !== 'en'
+              ? getLocalizedPath('/', loc)
+              : getLocalizedPath(activePath || currentPath, loc);
 
             return (
               <a
