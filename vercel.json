@@ -3,7 +3,12 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.pythagorasequationsolver.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pythagorasequationsolver.com"
+        }
+      ],
       "destination": "https://pythagorasequationsolver.com/:path*",
       "permanent": true
     },
@@ -15,6 +20,1991 @@
     {
       "source": "/:locale(hi|es|ru|fr|de|it|pt|bn|ja|ko|ms|pl|id|ar|bg|tr|sv)/blog/",
       "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/find-leg-pythagorean-theorem/",
+      "destination": "/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/pythagorean-theorem-calculator/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pythagorean-theorem-calculator/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pythagorean-triples/",
+      "destination": "/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/euclid-proof-pythagorean-theorem/",
+      "destination": "/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/visual-proofs-pythagorean-theorem/",
+      "destination": "/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/find-leg-pythagorean-theorem/",
+      "destination": "/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/pythagorean-theorem-common-errors/",
+      "destination": "/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/3d-pythagorean-theorem-calculator/",
+      "destination": "/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/pythagorean-theorem-calculator/",
+      "destination": "/hi/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/3d-pythagorean-theorem-calculator/",
+      "destination": "/hi/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/pythagorean-triples/",
+      "destination": "/hi/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/euclid-proof-pythagorean-theorem/",
+      "destination": "/hi/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/visual-proofs-pythagorean-theorem/",
+      "destination": "/hi/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/find-leg-pythagorean-theorem/",
+      "destination": "/hi/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/pythagorean-theorem-common-errors/",
+      "destination": "/hi/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/hi/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/hi/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/hi/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/guides/find-leg-pythagorean-theorem/",
+      "destination": "/hi/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/hi/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/hi/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/es/pythagorean-theorem-calculator/",
+      "destination": "/es/",
+      "permanent": true
+    },
+    {
+      "source": "/es/3d-pythagorean-theorem-calculator/",
+      "destination": "/es/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/es/pythagorean-triples/",
+      "destination": "/es/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/es/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/es/euclid-proof-pythagorean-theorem/",
+      "destination": "/es/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/es/visual-proofs-pythagorean-theorem/",
+      "destination": "/es/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/es/find-leg-pythagorean-theorem/",
+      "destination": "/es/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/es/pythagorean-theorem-common-errors/",
+      "destination": "/es/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/es/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/es/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/es/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/es/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/es/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/es/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/es/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/es/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/es/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/es/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/es/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/es/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/es/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/es/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/es/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/es/guides/find-leg-pythagorean-theorem/",
+      "destination": "/es/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/es/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/es/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/pythagorean-theorem-calculator/",
+      "destination": "/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/3d-pythagorean-theorem-calculator/",
+      "destination": "/ru/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/pythagorean-triples/",
+      "destination": "/ru/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/euclid-proof-pythagorean-theorem/",
+      "destination": "/ru/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/visual-proofs-pythagorean-theorem/",
+      "destination": "/ru/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/find-leg-pythagorean-theorem/",
+      "destination": "/ru/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/pythagorean-theorem-common-errors/",
+      "destination": "/ru/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/ru/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/ru/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/ru/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/guides/find-leg-pythagorean-theorem/",
+      "destination": "/ru/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/ru/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/pythagorean-theorem-calculator/",
+      "destination": "/fr/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/3d-pythagorean-theorem-calculator/",
+      "destination": "/fr/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/pythagorean-triples/",
+      "destination": "/fr/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/euclid-proof-pythagorean-theorem/",
+      "destination": "/fr/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/visual-proofs-pythagorean-theorem/",
+      "destination": "/fr/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/find-leg-pythagorean-theorem/",
+      "destination": "/fr/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/pythagorean-theorem-common-errors/",
+      "destination": "/fr/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/fr/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/fr/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/fr/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/guides/find-leg-pythagorean-theorem/",
+      "destination": "/fr/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/fr/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/fr/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/de/pythagorean-theorem-calculator/",
+      "destination": "/de/",
+      "permanent": true
+    },
+    {
+      "source": "/de/3d-pythagorean-theorem-calculator/",
+      "destination": "/de/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/de/pythagorean-triples/",
+      "destination": "/de/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/de/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/de/euclid-proof-pythagorean-theorem/",
+      "destination": "/de/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/de/visual-proofs-pythagorean-theorem/",
+      "destination": "/de/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/de/find-leg-pythagorean-theorem/",
+      "destination": "/de/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/de/pythagorean-theorem-common-errors/",
+      "destination": "/de/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/de/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/de/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/de/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/de/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/de/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/de/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/de/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/de/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/de/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/de/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/de/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/de/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/de/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/de/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/de/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/de/guides/find-leg-pythagorean-theorem/",
+      "destination": "/de/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/de/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/de/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/it/pythagorean-theorem-calculator/",
+      "destination": "/it/",
+      "permanent": true
+    },
+    {
+      "source": "/it/3d-pythagorean-theorem-calculator/",
+      "destination": "/it/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/it/pythagorean-triples/",
+      "destination": "/it/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/it/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/it/euclid-proof-pythagorean-theorem/",
+      "destination": "/it/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/it/visual-proofs-pythagorean-theorem/",
+      "destination": "/it/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/it/find-leg-pythagorean-theorem/",
+      "destination": "/it/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/it/pythagorean-theorem-common-errors/",
+      "destination": "/it/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/it/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/it/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/it/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/it/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/it/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/it/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/it/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/it/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/it/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/it/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/it/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/it/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/it/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/it/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/it/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/it/guides/find-leg-pythagorean-theorem/",
+      "destination": "/it/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/it/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/it/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/pythagorean-theorem-calculator/",
+      "destination": "/pt/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/3d-pythagorean-theorem-calculator/",
+      "destination": "/pt/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/pythagorean-triples/",
+      "destination": "/pt/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/euclid-proof-pythagorean-theorem/",
+      "destination": "/pt/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/visual-proofs-pythagorean-theorem/",
+      "destination": "/pt/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/find-leg-pythagorean-theorem/",
+      "destination": "/pt/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/pythagorean-theorem-common-errors/",
+      "destination": "/pt/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/pt/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/pt/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/pt/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/guides/find-leg-pythagorean-theorem/",
+      "destination": "/pt/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/pt/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/pythagorean-theorem-calculator/",
+      "destination": "/bn/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/3d-pythagorean-theorem-calculator/",
+      "destination": "/bn/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/pythagorean-triples/",
+      "destination": "/bn/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/euclid-proof-pythagorean-theorem/",
+      "destination": "/bn/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/visual-proofs-pythagorean-theorem/",
+      "destination": "/bn/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/find-leg-pythagorean-theorem/",
+      "destination": "/bn/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/pythagorean-theorem-common-errors/",
+      "destination": "/bn/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/bn/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/bn/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/bn/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/guides/find-leg-pythagorean-theorem/",
+      "destination": "/bn/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/bn/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/bn/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/pythagorean-theorem-calculator/",
+      "destination": "/ja/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/3d-pythagorean-theorem-calculator/",
+      "destination": "/ja/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/pythagorean-triples/",
+      "destination": "/ja/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/euclid-proof-pythagorean-theorem/",
+      "destination": "/ja/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/visual-proofs-pythagorean-theorem/",
+      "destination": "/ja/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/find-leg-pythagorean-theorem/",
+      "destination": "/ja/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/pythagorean-theorem-common-errors/",
+      "destination": "/ja/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/ja/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/ja/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/ja/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/guides/find-leg-pythagorean-theorem/",
+      "destination": "/ja/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/ja/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/pythagorean-theorem-calculator/",
+      "destination": "/ko/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/3d-pythagorean-theorem-calculator/",
+      "destination": "/ko/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/pythagorean-triples/",
+      "destination": "/ko/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/euclid-proof-pythagorean-theorem/",
+      "destination": "/ko/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/visual-proofs-pythagorean-theorem/",
+      "destination": "/ko/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/find-leg-pythagorean-theorem/",
+      "destination": "/ko/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/pythagorean-theorem-common-errors/",
+      "destination": "/ko/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/ko/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/ko/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/ko/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/guides/find-leg-pythagorean-theorem/",
+      "destination": "/ko/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/ko/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/pythagorean-theorem-calculator/",
+      "destination": "/ms/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/3d-pythagorean-theorem-calculator/",
+      "destination": "/ms/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/pythagorean-triples/",
+      "destination": "/ms/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/euclid-proof-pythagorean-theorem/",
+      "destination": "/ms/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/visual-proofs-pythagorean-theorem/",
+      "destination": "/ms/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/find-leg-pythagorean-theorem/",
+      "destination": "/ms/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/pythagorean-theorem-common-errors/",
+      "destination": "/ms/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/ms/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/ms/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/ms/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/guides/find-leg-pythagorean-theorem/",
+      "destination": "/ms/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/ms/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/ms/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/pythagorean-theorem-calculator/",
+      "destination": "/pl/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/3d-pythagorean-theorem-calculator/",
+      "destination": "/pl/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/pythagorean-triples/",
+      "destination": "/pl/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/euclid-proof-pythagorean-theorem/",
+      "destination": "/pl/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/visual-proofs-pythagorean-theorem/",
+      "destination": "/pl/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/find-leg-pythagorean-theorem/",
+      "destination": "/pl/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/pythagorean-theorem-common-errors/",
+      "destination": "/pl/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/pl/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/pl/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/pl/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/guides/find-leg-pythagorean-theorem/",
+      "destination": "/pl/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/pl/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/pl/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/id/pythagorean-theorem-calculator/",
+      "destination": "/id/",
+      "permanent": true
+    },
+    {
+      "source": "/id/3d-pythagorean-theorem-calculator/",
+      "destination": "/id/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/id/pythagorean-triples/",
+      "destination": "/id/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/id/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/id/euclid-proof-pythagorean-theorem/",
+      "destination": "/id/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/id/visual-proofs-pythagorean-theorem/",
+      "destination": "/id/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/id/find-leg-pythagorean-theorem/",
+      "destination": "/id/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/id/pythagorean-theorem-common-errors/",
+      "destination": "/id/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/id/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/id/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/id/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/id/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/id/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/id/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/id/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/id/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/id/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/id/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/id/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/id/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/id/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/id/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/id/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/id/guides/find-leg-pythagorean-theorem/",
+      "destination": "/id/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/id/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/id/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/pythagorean-theorem-calculator/",
+      "destination": "/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/3d-pythagorean-theorem-calculator/",
+      "destination": "/ar/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/pythagorean-triples/",
+      "destination": "/ar/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/euclid-proof-pythagorean-theorem/",
+      "destination": "/ar/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/visual-proofs-pythagorean-theorem/",
+      "destination": "/ar/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/find-leg-pythagorean-theorem/",
+      "destination": "/ar/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/pythagorean-theorem-common-errors/",
+      "destination": "/ar/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/ar/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/ar/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/ar/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/guides/find-leg-pythagorean-theorem/",
+      "destination": "/ar/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/ar/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/pythagorean-theorem-calculator/",
+      "destination": "/bg/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/3d-pythagorean-theorem-calculator/",
+      "destination": "/bg/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/pythagorean-triples/",
+      "destination": "/bg/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/euclid-proof-pythagorean-theorem/",
+      "destination": "/bg/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/visual-proofs-pythagorean-theorem/",
+      "destination": "/bg/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/find-leg-pythagorean-theorem/",
+      "destination": "/bg/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/pythagorean-theorem-common-errors/",
+      "destination": "/bg/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/bg/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/bg/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/bg/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/guides/find-leg-pythagorean-theorem/",
+      "destination": "/bg/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/bg/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/bg/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/pythagorean-theorem-calculator/",
+      "destination": "/tr/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/3d-pythagorean-theorem-calculator/",
+      "destination": "/tr/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/pythagorean-triples/",
+      "destination": "/tr/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/euclid-proof-pythagorean-theorem/",
+      "destination": "/tr/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/visual-proofs-pythagorean-theorem/",
+      "destination": "/tr/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/find-leg-pythagorean-theorem/",
+      "destination": "/tr/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/pythagorean-theorem-common-errors/",
+      "destination": "/tr/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/tr/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/tr/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/tr/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/guides/find-leg-pythagorean-theorem/",
+      "destination": "/tr/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/tr/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/pythagorean-theorem-calculator/",
+      "destination": "/sv/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/3d-pythagorean-theorem-calculator/",
+      "destination": "/sv/tools/3d-pythagoras-solver/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/pythagorean-triples/",
+      "destination": "/sv/tools/pythagorean-triples/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/special-right-triangles-pythagorean-theorem/",
+      "destination": "/blog/special-right-triangles-30-60-90-45-45-90/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/euclid-proof-pythagorean-theorem/",
+      "destination": "/sv/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/visual-proofs-pythagorean-theorem/",
+      "destination": "/sv/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/find-leg-pythagorean-theorem/",
+      "destination": "/sv/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/pythagorean-theorem-common-errors/",
+      "destination": "/sv/guides/common-pythagorean-errors/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/pythagorean-theorem-real-world-applications/",
+      "destination": "/blog/real-world-applications-pythagoras/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/pythagorean-theorem-proofs/",
+      "destination": "/blog/proofs-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/3d-pythagorean-theorem-explained/",
+      "destination": "/blog/3d-pythagorean-theorem-explained/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/pythagorean-theorem-tv-size-calculator/",
+      "destination": "/sv/calculators/tv-screen-dimensions/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/pythagorean-theorem-formula/",
+      "destination": "/blog/pythagorean-theorem-formula/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/history-of-pythagorean-theorem/",
+      "destination": "/blog/history-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/pythagorean-theorem-word-problems/",
+      "destination": "/blog/pythagorean-theorem-word-problems/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/distance-formula-pythagorean-theorem/",
+      "destination": "/blog/distance-formula-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/converse-of-pythagorean-theorem/",
+      "destination": "/blog/converse-of-pythagorean-theorem/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/guides/pythagorean-triples-complete-guide/",
+      "destination": "/blog/pythagorean-triples-complete-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/guides/euclid-proof-pythagorean-theorem/",
+      "destination": "/sv/guides/euclids-proof/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/guides/visual-proofs-pythagorean-theorem/",
+      "destination": "/sv/guides/visual-proofs/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/guides/find-leg-pythagorean-theorem/",
+      "destination": "/sv/guides/find-missing-leg/",
+      "permanent": true
+    },
+    {
+      "source": "/sv/tools/3d-pythagorean-theorem-calculator/",
+      "destination": "/sv/tools/3d-pythagoras-solver/",
       "permanent": true
     },
     {
